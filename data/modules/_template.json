@@ -1,0 +1,8 @@
+{
+  "flashcards": [
+    {"q": "Question or term", "a": "Answer or definition"}
+  ],
+  "quiz": [
+    {"q": "Question text", "options": ["Option A", "Option B", "Option C", "Option D"], "answer": 1, "explain": "Why option B is correct."}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "flashcards": [
+    {"q": "SAMPLE: What is OneLake?", "a": "The single, unified data lake built into every Microsoft Fabric tenant. Replace this sample with your own content."},
+    {"q": "SAMPLE: Which open table format do Fabric lakehouse tables use?", "a": "Delta Parquet."}
+  ],
+  "quiz": [
+    {"q": "SAMPLE: How many OneLakes does a Fabric tenant have?", "options": ["One per workspace", "One per tenant", "One per lakehouse", "One per capacity"], "answer": 1, "explain": "OneLake is a single logical data lake for the whole tenant. Replace this sample."}
+  ]
+}

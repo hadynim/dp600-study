@@ -1,0 +1,29 @@
+[
+ {"id":"explore-data-stores","title":"Explore analytics data stores in Microsoft Fabric","summary":"OneLake, lakehouses, warehouses and Real-Time Intelligence.","modules":[
+  {"id":"intro-end-to-end-analytics","title":"Introduction to end-to-end analytics using Microsoft Fabric"},
+  {"id":"discover-onelake","title":"Discover and connect to data in OneLake"},
+  {"id":"lakehouses","title":"Get started with lakehouses in Microsoft Fabric"},
+  {"id":"data-warehouses","title":"Get started with data warehouses in Microsoft Fabric"},
+  {"id":"real-time-intelligence","title":"Get started with Real-Time Intelligence in Microsoft Fabric"}]},
+ {"id":"design-transform-data","title":"Design and transform analytics data in Microsoft Fabric","summary":"Pick data stores, model dimensions, and transform data.","modules":[
+  {"id":"choose-data-stores","title":"Choose data stores in Microsoft Fabric"},
+  {"id":"dimensional-models","title":"Design dimensional models for analytics in Microsoft Fabric"},
+  {"id":"dataflows-gen2","title":"Transform data using Dataflows Gen2 in Microsoft Fabric"},
+  {"id":"notebooks","title":"Transform data using notebooks in Microsoft Fabric"},
+  {"id":"t-sql","title":"Transform data using T-SQL in Microsoft Fabric"}]},
+ {"id":"semantic-models","title":"Design and manage semantic models in Microsoft Fabric","summary":"DAX, scale, performance, security and lifecycle.","modules":[
+  {"id":"dax-calculations","title":"Create DAX calculations in semantic models"},
+  {"id":"models-for-scale","title":"Design semantic models for scale in Microsoft Fabric"},
+  {"id":"model-performance","title":"Optimize semantic model performance"},
+  {"id":"model-security","title":"Enforce semantic model security"},
+  {"id":"model-lifecycle","title":"Manage the semantic model development lifecycle"}]},
+ {"id":"ai-ready-data","title":"Prepare AI-ready analytics data in Microsoft Fabric","summary":"Semantic layer for AI and Fabric IQ.","modules":[
+  {"id":"semantic-layer-ai","title":"Prepare the semantic layer for AI in Microsoft Fabric"},
+  {"id":"fabric-iq-fundamentals","title":"Understand Microsoft Fabric IQ fundamentals"},
+  {"id":"fabric-iq-ontology","title":"Create an ontology with Fabric IQ"}]},
+ {"id":"secure-govern","title":"Secure and govern analytics data in Microsoft Fabric","summary":"Access control, warehouse security and Purview.","modules":[
+  {"id":"secure-data-access","title":"Secure data access in Microsoft Fabric"},
+  {"id":"secure-warehouse","title":"Secure a Microsoft Fabric data warehouse"},
+  {"id":"purview-governance","title":"Govern data in Microsoft Fabric with Purview"},
+  {"id":"govern-analytics-data","title":"Govern analytics data in Microsoft Fabric"}]}
+]
