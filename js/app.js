@@ -111,7 +111,7 @@ function quizView(title,back,all){
         if(right)score++;else{b.classList.add('bad');missed.push(q)}
         const sh=el('div',`sheet ${right?'good':'wrong'}`),inn=el('div','in');
         inn.append(el('h3','',right?'Correct!':'Not quite'),el('p','',q.explain||''),btn(i+1<cur.length?'Continue':'See score',()=>{i++;step()}));
-        sh.append(inn);box.append(sh)};
+        sh.append(inn);box.append(sh);sh.scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'})};
       return b});
     box.append(...opts);
   };
