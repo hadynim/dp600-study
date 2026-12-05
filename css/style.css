@@ -26,6 +26,10 @@ a.tile:active{transform:scale(.97)}
 .list{margin-top:1.25rem;background:var(--surface);border-radius:22px;overflow:hidden}
 .list .tile.row{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-radius:0;background:transparent;border-bottom:.5px solid var(--sep);font-weight:500;padding:1rem 1.25rem}
 .list .tile.row:last-child{border-bottom:0}
+.list .tile.row::before{content:"";flex:0 0 1rem;color:var(--ok);font-weight:800}
+.list .tile.row.done::before{content:"\2713"}
+.list .tile.row span{flex:1}
+.timer{display:block;margin:.5rem 0 0;font-variant-numeric:tabular-nums}
 .list .tile.row::after{content:"\203A";color:var(--muted);font-size:1.5rem;line-height:1}
 .list a.tile.row:hover{transform:none;box-shadow:none;background:var(--sep)}
 .list a.tile.row:active{transform:none;background:var(--sep)}
