@@ -58,7 +58,7 @@ function moduleView(p,m,d){
   const paint=()=>{const v=isDone(m.id);dn.className=v?'btn':'btn ghost';dn.textContent=v?'Done \u2713':'Mark as done'};
   dn.onclick=()=>{setDone(m.id,!isDone(m.id));paint()};paint();
   const a=el('div','actions');a.style.justifyContent='flex-start';a.append(dn);
-  page(backBtn(`#/path/${p.id}`,`Back to ${p.title}`),el('h1','',m.title),g,a);
+  page(backBtn(`#/path/${p.id}`,`Back to ${p.title}`),el('h1','',m.title),g,...(d?.quiz?.length&&d?.flashcards?.length?[a]:[]));
 }
 
 function flashView(m,cards){
