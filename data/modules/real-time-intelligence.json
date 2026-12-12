@@ -1,0 +1,450 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 1: What is real-time data analytics?",
+      "q": "What is the typical latency for real-time analytics, and why is it also called near real-time analytics?",
+      "a": "Seconds to minutes of event occurrence; it is called near real-time because processing and network latency always exist."
+    },
+    {
+      "unit": "Unit 1: What is real-time data analytics?",
+      "q": "How do events and streams differ in real-time analytics?",
+      "a": "An event is a single record of an occurrence; a stream is a continuous, time-ordered sequence of events."
+    },
+    {
+      "unit": "Unit 1: What is real-time data analytics?",
+      "q": "What does stream processing do as events flow from sources to destinations?",
+      "a": "It filters, aggregates, joins with other sources, and detects patterns with minimal latency."
+    },
+    {
+      "unit": "Unit 1: What is real-time data analytics?",
+      "q": "Why does real-time analytics require specialized low-latency storage?",
+      "a": "To handle high-velocity data writes while still delivering fast query responses."
+    },
+    {
+      "unit": "Unit 1: What is real-time data analytics?",
+      "q": "What role does automated decision making play in a real-time analytics solution?",
+      "a": "It uses event-driven rules and triggers to send alerts, initiate actions, or start workflows from live conditions."
+    },
+    {
+      "unit": "Unit 2: Real-Time Intelligence in Microsoft Fabric",
+      "q": "How do Eventhouses store real-time data and connect to the rest of Microsoft Fabric?",
+      "a": "They store time-series data in fast-ingestion KQL databases whose storage integrates with OneLake for other Fabric tools."
+    },
+    {
+      "unit": "Unit 2: Real-Time Intelligence in Microsoft Fabric",
+      "q": "Which two query languages are supported inside a KQL Queryset?",
+      "a": "KQL (Kusto Query Language) and T-SQL.\n\nExam tip: KQL Querysets let you save, organize in tabs, and share queries."
+    },
+    {
+      "unit": "Unit 2: Real-Time Intelligence in Microsoft Fabric",
+      "q": "How do Real-Time Dashboards keep visualizations up to date?",
+      "a": "They connect directly to KQL databases and refresh automatically as new data arrives."
+    },
+    {
+      "unit": "Unit 2: Real-Time Intelligence in Microsoft Fabric",
+      "q": "What types of automated actions can Activator trigger when streaming rules are met?",
+      "a": "Send notifications, trigger Power Automate workflows, or execute Fabric data pipelines or notebooks."
+    },
+    {
+      "unit": "Unit 2: Real-Time Intelligence in Microsoft Fabric",
+      "q": "What four categories organize data-in-motion in the Fabric Real-Time hub?",
+      "a": "Data sources, Azure sources, Fabric events, and Azure events."
+    },
+    {
+      "unit": "Unit 2: Real-Time Intelligence in Microsoft Fabric",
+      "q": "How do Fabric events and Azure events differ in the Real-Time hub?",
+      "a": "Fabric events track workspace item changes, OneLake actions, and job status; Azure events track services like Azure Blob Storage."
+    },
+    {
+      "unit": "Unit 2: Real-Time Intelligence in Microsoft Fabric",
+      "q": "How do you open the Real-Time hub in the Microsoft Fabric portal?",
+      "a": "Select the Real-Time icon in the main Fabric menu bar."
+    },
+    {
+      "unit": "Unit 3: Ingest and transform real-time data",
+      "q": "What are the three main components of a Fabric Eventstream?",
+      "a": "Sources where data originates, optional transformations for processing, and destinations where processed data is routed."
+    },
+    {
+      "unit": "Unit 3: Ingest and transform real-time data",
+      "q": "Which external non-Microsoft streaming sources can connect to an Eventstream?",
+      "a": "Apache Kafka, Google Cloud Pub/Sub, and MQTT (in preview)."
+    },
+    {
+      "unit": "Unit 3: Ingest and transform real-time data",
+      "q": "Which Fabric storage items can act as Eventstream destinations, and what handles alerts?",
+      "a": "KQL databases in an Eventhouse or Lakehouses store data, while Fabric Activator handles alerts.\n\nExam tip: Derived streams and custom endpoints are also supported destinations."
+    },
+    {
+      "unit": "Unit 3: Ingest and transform real-time data",
+      "q": "How is direct ingestion into a KQL database configured?",
+      "a": "Using connectors or the Get data option inside the KQL database.\n\nExam tip: Supported sources include local files, Azure storage, Amazon S3, Event Hubs, and OneLake."
+    },
+    {
+      "unit": "Unit 3: Ingest and transform real-time data",
+      "q": "When do Eventstream transformations run compared to KQL database update policies?",
+      "a": "Eventstream transformations run during stream processing before routing; update policies run after data lands in a KQL table."
+    },
+    {
+      "unit": "Unit 3: Ingest and transform real-time data",
+      "q": "How does a KQL update policy automate transformations in an Eventhouse?",
+      "a": "When new data is written to a table, the update policy automatically runs a query and saves results to a destination table."
+    },
+    {
+      "unit": "Unit 3: Ingest and transform real-time data",
+      "q": "How can you reshape raw events inside an Eventstream before routing them?",
+      "a": "Use stream transformations like filter, aggregate, join, expand, manage fields, or SQL code."
+    },
+    {
+      "unit": "Unit 4: Store and query real-time data",
+      "q": "What two primary item types can you create inside an Eventhouse?",
+      "a": "KQL databases and KQL querysets."
+    },
+    {
+      "unit": "Unit 4: Store and query real-time data",
+      "q": "How do KQL databases optimize incoming streaming data for fast queries?",
+      "a": "They optimize for time-series data, index incoming data by ingestion time, and partition it."
+    },
+    {
+      "unit": "Unit 4: Store and query real-time data",
+      "q": "Which other Microsoft services share the same KQL language used in Fabric Eventhouses?",
+      "a": "Azure Data Explorer, Azure Monitor Log Analytics, and Microsoft Sentinel."
+    },
+    {
+      "unit": "Unit 4: Store and query real-time data",
+      "q": "How do materialized views and stored functions differ in a KQL database?",
+      "a": "Materialized views precalculate and store summary results for speed; stored functions save frequently used query logic for reuse."
+    },
+    {
+      "unit": "Unit 4: Store and query real-time data",
+      "q": "Which KQL pipe operators filter recent time windows, aggregate values, and choose output columns?",
+      "a": "where (with ago()), summarize, and project.\n\nExam tip: take returns a sample count of rows, like stock | take 10."
+    },
+    {
+      "unit": "Unit 4: Store and query real-time data",
+      "q": "Can KQL databases in Eventhouses be queried with T-SQL and Copilot?",
+      "a": "Yes. They support a subset of common T-SQL expressions, and Copilot for Real-Time Intelligence generates query code."
+    },
+    {
+      "unit": "Unit 5: Visualize real-time data",
+      "q": "What are the two ways to create a Real-Time Dashboard in Fabric?",
+      "a": "Create one in a workspace and configure its source, or create one directly from a KQL queryset in an Eventhouse."
+    },
+    {
+      "unit": "Unit 5: Visualize real-time data",
+      "q": "What visualization type does a Real-Time Dashboard tile display by default?",
+      "a": "A table, which you can customize by editing the tile."
+    },
+    {
+      "unit": "Unit 5: Visualize real-time data",
+      "q": "How can users explore data inside published Real-Time Dashboard tiles?",
+      "a": "Drill into data, filter and aggregate visually, and change visualization types."
+    },
+    {
+      "unit": "Unit 5: Visualize real-time data",
+      "q": "Can you use Power BI to visualize data stored in a KQL database?",
+      "a": "Yes, you can create Power BI reports directly from KQL database data."
+    },
+    {
+      "unit": "Unit 6: Automate actions",
+      "q": "What are the four core concepts that Activator operates on?",
+      "a": "Events, Objects, Properties, and Rules."
+    },
+    {
+      "unit": "Unit 6: Automate actions",
+      "q": "In Activator, how do Objects and Properties differ?",
+      "a": "Objects represent business entities like sensors or orders; Properties map event fields to attributes of an object's state."
+    },
+    {
+      "unit": "Unit 6: Automate actions",
+      "q": "What triggers an automated action in Activator?",
+      "a": "A Rule whose condition evaluates object property values and detects that a threshold or pattern is met."
+    },
+    {
+      "unit": "Unit 6: Automate actions",
+      "q": "What kinds of targets can Activator trigger when an alert condition is met?",
+      "a": "Email notifications, Power Automate workflows, Fabric data pipelines, or Spark notebooks."
+    },
+    {
+      "unit": "Unit 6: Automate actions",
+      "q": "How can Activator connect to Real-Time Dashboards as well as Eventstreams?",
+      "a": "Activator can trigger actions like running a Spark notebook when a Real-Time Dashboard updates or stream values deviate."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 1: What is real-time data analytics?",
+      "type": "single_mcq",
+      "q": "You are explaining real-time analytics architecture to stakeholders who ask why dashboards reflect sensor events within seconds to minutes rather than instantaneously. What causes this near real-time behavior?",
+      "options": [
+        "Lack of automated alerting tools",
+        "Processing and network latency",
+        "Daily batch scheduling delays",
+        "Manual dashboard refresh limits"
+      ],
+      "answer": 1,
+      "explain": "Why: Real-time analytics is also called near real-time because some degree of processing and network latency is always involved. Why not: Automated alerting, daily batch schedules, and manual refreshes do not cause inherent streaming latency."
+    },
+    {
+      "unit": "Unit 2: Real-Time Intelligence in Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "You open the Fabric Real-Time hub and want to subscribe to system-generated notifications whenever files change in OneLake or a Fabric job status changes. Under which category should you look?",
+      "options": [
+        "Azure sources",
+        "Azure events",
+        "Data sources",
+        "Fabric events"
+      ],
+      "answer": 3,
+      "explain": "Why: The Fabric events category lets you subscribe to OneLake file/folder actions, Fabric job status changes, and workspace item changes. Why not: Azure sources and Azure events cover Azure services like IoT Hub or Blob Storage; Data sources covers streaming feeds."
+    },
+    {
+      "unit": "Unit 3: Ingest and transform real-time data",
+      "type": "single_mcq",
+      "q": "You need to ingest telemetry from Apache Kafka and filter out noisy records during stream processing before the data reaches a Lakehouse. Which Real-Time Intelligence component should you use?",
+      "options": [
+        "An Eventstream",
+        "A KQL update policy",
+        "A materialized view",
+        "A stored function"
+      ],
+      "answer": 0,
+      "explain": "Why: Eventstreams connect to external sources like Apache Kafka, transform events during stream processing, and route them to destinations such as a Lakehouse. Why not: Update policies, materialized views, and stored functions run inside KQL databases after data lands."
+    },
+    {
+      "unit": "Unit 3: Ingest and transform real-time data",
+      "type": "single_mcq",
+      "q": "Your team uses Get data to ingest JSON logs directly into a raw landing table in an Eventhouse KQL database. Whenever new rows land, you need a query to automatically transform and save them into a curated table. What should you configure?",
+      "options": [
+        "Eventstream filter operator",
+        "Real-Time Dashboard tile",
+        "KQL update policy",
+        "KQL queryset tab"
+      ],
+      "answer": 2,
+      "explain": "Why: Update policies trigger automatically when new data is written to a KQL table, transforming ingested data into a destination table. Why not: Eventstream operators run before landing; dashboard tiles visualize data; queryset tabs hold saved queries."
+    },
+    {
+      "unit": "Unit 4: Store and query real-time data",
+      "type": "single_mcq",
+      "q": "Analysts frequently run the same expensive hourly aggregation query over millions of events in your KQL database, and query speed is slowing down. Which management-command object precalculates and stores summary results for faster queries?",
+      "options": [
+        "Stored function",
+        "Materialized view",
+        "Update policy",
+        "KQL queryset"
+      ],
+      "answer": 1,
+      "explain": "Why: Materialized views precalculate and store summary results in a KQL database so repeated queries run faster. Why not: Stored functions save reusable logic without storing summaries; update policies transform incoming rows; querysets only store query scripts."
+    },
+    {
+      "unit": "Unit 4: Store and query real-time data",
+      "type": "single_mcq",
+      "q": "You are designing a solution in an Eventhouse and want to explain why its KQL databases return fast analytical results over high-velocity time-series streams. How do KQL databases organize incoming data?",
+      "options": [
+        "Indexed by row size and unpartitioned",
+        "Sorted alphabetically by table name",
+        "Compressed without any time indexing",
+        "Indexed by ingestion time and partitioned"
+      ],
+      "answer": 3,
+      "explain": "Why: KQL databases are optimized for time-series data and index incoming data by ingestion time and partition it for optimal performance. Why not: Sorting by table name, indexing by row size, and skipping time indexing do not match KQL database architecture."
+    },
+    {
+      "unit": "Unit 5: Visualize real-time data",
+      "type": "single_mcq",
+      "q": "You pin a KQL query from a queryset to create a new Real-Time Dashboard tile and have not edited its display settings yet. How does the tile render the query results by default?",
+      "options": [
+        "A table",
+        "A line chart",
+        "A bar chart",
+        "A KPI card"
+      ],
+      "answer": 0,
+      "explain": "Why: By default, each Real-Time Dashboard tile displays KQL query results as a table until you edit the tile to customize it. Why not: Line charts, bar charts, and KPI cards require editing the tile visualization type."
+    },
+    {
+      "unit": "Unit 6: Automate actions",
+      "type": "single_mcq",
+      "q": "You are configuring Activator on an Eventstream of grocery freezer sensor readings. Each event payload contains a freezer_id and a temperature field representing the freezer's current state. What does the temperature field represent in Activator?",
+      "options": [
+        "Event",
+        "Object",
+        "Property",
+        "Rule"
+      ],
+      "answer": 2,
+      "explain": "Why: Properties map fields from event data to represent an aspect of a business object's state, such as temperature. Why not: An Event is the whole stream record; an Object is the entity like the freezer; a Rule defines the trigger condition."
+    },
+    {
+      "unit": "Unit 6: Automate actions",
+      "type": "single_mcq",
+      "q": "In Activator, you configure a threshold so that whenever a freezer's temperature rises above a safe limit, a store manager receives an immediate alert to move perishable food. Which Activator concept defines this condition and action?",
+      "options": [
+        "Event",
+        "Rule",
+        "Object",
+        "Property"
+      ],
+      "answer": 1,
+      "explain": "Why: Rules define the conditions on object property values that trigger automated actions when met. Why not: Events are incoming records; Objects are business entities; Properties are the mapped fields representing state."
+    },
+    {
+      "unit": "Unit 2: Real-Time Intelligence in Microsoft Fabric",
+      "type": "multi_select",
+      "q": "You are working inside a KQL Queryset in a Fabric Eventhouse and collaborating with engineers who prefer different query syntaxes. Which two query languages can you run inside a KQL Queryset? (Choose two.)",
+      "options": [
+        "Kusto Query Language (KQL)",
+        "Data Analysis Expressions (DAX)",
+        "PySpark DataFrames",
+        "Transact-SQL (T-SQL)",
+        "Scala"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explain": "Why: A KQL Queryset supports Kusto Query Language (KQL) as well as a subset of Transact-SQL (T-SQL). Why not: DAX is used in semantic models; PySpark DataFrames and Scala run in Spark notebooks rather than KQL Querysets."
+    },
+    {
+      "unit": "Unit 2: Real-Time Intelligence in Microsoft Fabric",
+      "type": "multi_select",
+      "q": "You want Activator to automatically respond whenever streaming metrics cross a threshold rather than just displaying numbers on a dashboard. Which two automated actions can Activator initiate? (Choose two.)",
+      "options": [
+        "Format OneLake storage partitions manually",
+        "Trigger automated workflows in Power Automate",
+        "Install connectors in Apache Kafka clusters",
+        "Edit KQL queryset tabs interactively",
+        "Execute Fabric data pipelines or notebooks"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "explain": "Why: Activator can send notifications, trigger workflows in Power Automate, and execute Fabric data pipelines or notebooks. Why not: Activator does not format OneLake partitions, install Kafka connectors, or interactively edit queryset tabs."
+    },
+    {
+      "unit": "Unit 3: Ingest and transform real-time data",
+      "type": "multi_select",
+      "q": "Your organization runs streaming workloads outside Azure and wants to ingest those non-Microsoft streams directly into a Fabric Eventstream. Which two external sources are supported? (Choose two.)",
+      "options": [
+        "Apache Kafka",
+        "Azure Event Hubs",
+        "Google Cloud Pub/Sub",
+        "Azure Service Bus",
+        "OneLake workspace changes"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: Eventstreams list Apache Kafka, Google Cloud Pub/Sub, and MQTT (preview) as external non-Microsoft sources. Why not: Azure Event Hubs and Azure Service Bus are Microsoft/Azure sources; OneLake workspace changes are Fabric events."
+    },
+    {
+      "unit": "Unit 3: Ingest and transform real-time data",
+      "type": "multi_select",
+      "q": "You have built an Eventstream that filters incoming IoT events and now need to persist the processed data so both real-time KQL queries and batch analytics can use it. Which two storage destinations can an Eventstream write to? (Choose two.)",
+      "options": [
+        "A KQL queryset tab",
+        "A Real-Time hub category",
+        "A KQL database in an Eventhouse",
+        "A stored function",
+        "A Lakehouse"
+      ],
+      "answer": [
+        2,
+        4
+      ],
+      "explain": "Why: An Eventstream can route processed data to a KQL database in an Eventhouse or to a Lakehouse (as well as derived streams, Activator, or custom endpoints). Why not: Queryset tabs, hub categories, and stored functions are not Eventstream storage destinations."
+    },
+    {
+      "unit": "Unit 5: Visualize real-time data",
+      "type": "multi_select",
+      "q": "You have stored live operational events in an Eventhouse KQL database and want to build visual reports or dashboards for business users. Which two approaches are supported? (Choose two.)",
+      "options": [
+        "Generate visualizations directly from an Eventstream without storage",
+        "Create a Real-Time Dashboard directly from a KQL queryset",
+        "Publish charts straight from an Azure Blob Storage event",
+        "Create Power BI reports from KQL database data",
+        "Export materialized views to local CSV files for rendering"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explain": "Why: You can create a Real-Time Dashboard directly from a KQL queryset in an Eventhouse or build Power BI reports from KQL database data. Why not: Real-Time Dashboards query KQL databases rather than raw Eventstreams, Blob events, or local CSV exports."
+    },
+    {
+      "unit": "Unit 3: Ingest and transform real-time data",
+      "type": "build_list",
+      "q": "You are building an end-to-end streaming solution from external telemetry into an automatically updating Real-Time Dashboard. Order the required steps.",
+      "options": [
+        "Apply filter and reshape transformations inside the Eventstream",
+        "Create a Real-Time Dashboard with tiles fed by KQL queries",
+        "Connect an Eventstream to a streaming source such as Kafka or Event Hubs",
+        "Route the transformed events to a KQL database destination in an Eventhouse"
+      ],
+      "answer": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "explain": "Why: Events must enter an Eventstream from a source, pass through stream transformations, land in a KQL database destination, and then power KQL-backed Real-Time Dashboard tiles."
+    },
+    {
+      "unit": "Unit 6: Automate actions",
+      "type": "build_list",
+      "q": "You want Activator to automatically send alerts or run a workflow when incoming stream data violates a business threshold. Order the required steps.",
+      "options": [
+        "Map event fields to Object Properties in Activator",
+        "Ingest continuous event records through an Eventstream",
+        "Trigger notifications, Power Automate flows, or Fabric notebooks and pipelines",
+        "Define an Activator Rule specifying the threshold condition on those Properties"
+      ],
+      "answer": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "explain": "Why: Stream events must arrive first so fields can be mapped to Object Properties, after which Rules evaluate those Properties and trigger automated actions when conditions are met."
+    },
+    {
+      "unit": "Unit 4: Store and query real-time data",
+      "type": "matching",
+      "q": "Match each Real-Time Intelligence component or KQL database feature to its purpose.",
+      "options": [
+        "Eventstream -> Captures, transforms, and routes streaming data in motion",
+        "Eventhouse -> Hosts KQL databases optimized for time-series streaming data",
+        "Materialized view -> Precalculates and stores summary results for faster queries",
+        "Stored function -> Saves frequently used KQL query logic for reuse"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Eventstreams handle ingestion and routing; Eventhouses host KQL databases; materialized views store precalculated summaries; stored functions encapsulate reusable query logic."
+    },
+    {
+      "unit": "Unit 6: Automate actions",
+      "type": "matching",
+      "q": "Match each Activator concept to what it represents.",
+      "options": [
+        "Event -> A single stream record capturing an occurrence at a point in time",
+        "Object -> A business entity such as a sensor or sales order",
+        "Property -> A mapped event field representing an aspect of object state",
+        "Rule -> A condition on property values that triggers an automated action"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Events are point-in-time records; Objects are business entities; Properties track entity state fields; Rules define trigger conditions and actions."
+    }
+  ]
+}
