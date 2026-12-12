@@ -1,0 +1,445 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 1: Understand data warehouses",
+      "q": "How do fact tables and dimension tables differ in dimensional modeling?",
+      "a": "Fact tables store numerical event data across many rows; dimension tables hold descriptive attributes with fewer rows to provide context."
+    },
+    {
+      "unit": "Unit 1: Understand data warehouses",
+      "q": "Why do dimension tables often include both a surrogate key and an alternate key?",
+      "a": "Surrogate keys are warehouse-generated integers ensuring internal consistency, while alternate keys come from the source system for traceability."
+    },
+    {
+      "unit": "Unit 1: Understand data warehouses",
+      "q": "What does a time dimension enable in a data warehouse?",
+      "a": "Aggregating event data across temporal intervals such as year, quarter, month, and day."
+    },
+    {
+      "unit": "Unit 1: Understand data warehouses",
+      "q": "Why are slowly changing dimensions (SCDs) important in a data warehouse?",
+      "a": "They track changes to dimension attributes over time, like customer addresses or product prices, keeping historical analysis accurate."
+    },
+    {
+      "unit": "Unit 1: Understand data warehouses",
+      "q": "Why is dimension data typically denormalized in a data warehouse?",
+      "a": "To reduce the number of joins required when querying analytical data."
+    },
+    {
+      "unit": "Unit 1: Understand data warehouses",
+      "q": "How does a star schema differ from a snowflake schema?",
+      "a": "In a star schema, dimensions link directly to the fact table; in a snowflake schema, shared dimensions split into normalized tables."
+    },
+    {
+      "unit": "Unit 1: Understand data warehouses",
+      "q": "What are the four typical stages of building a modern data warehouse?",
+      "a": "Data ingestion, data storage, data processing, and data analysis and delivery."
+    },
+    {
+      "unit": "Unit 2: Understand data warehouses in Fabric",
+      "q": "What underlying format and T-SQL capabilities does a Fabric data warehouse provide?",
+      "a": "Data is stored in open Delta format on OneLake with full ACID-compliant DDL and DML T-SQL support.\n\nExam tip: Compute scales automatically and independently from storage."
+    },
+    {
+      "unit": "Unit 2: Understand data warehouses in Fabric",
+      "q": "How do you query across a warehouse and a lakehouse in a single T-SQL query without copying data?",
+      "a": "Use cross-database querying with three-part naming (database.schema.table)."
+    },
+    {
+      "unit": "Unit 2: Understand data warehouses in Fabric",
+      "q": "How do external SQL tools like SSMS and Azure Data Studio connect to a Fabric data warehouse?",
+      "a": "Through standard TDS connections."
+    },
+    {
+      "unit": "Unit 2: Understand data warehouses in Fabric",
+      "q": "What can a Fabric data warehouse do that a lakehouse SQL analytics endpoint cannot?",
+      "a": "Write data using INSERT, UPDATE, DELETE, and MERGE, and create native tables using DDL statements.\n\nExam tip: Both support reading data and creating views and stored procedures."
+    },
+    {
+      "unit": "Unit 2: Understand data warehouses in Fabric",
+      "q": "How do COPY INTO and OPENROWSET differ when loading or reading files in a Fabric warehouse?",
+      "a": "COPY INTO bulk-loads CSV or Parquet files into tables, while OPENROWSET queries external or OneLake files directly without creating tables first."
+    },
+    {
+      "unit": "Unit 2: Understand data warehouses in Fabric",
+      "q": "Which T-SQL data types are recommended for keys, international text, and financial values?",
+      "a": "INT for key columns, NVARCHAR for text with special characters, and DECIMAL for precise financial values."
+    },
+    {
+      "unit": "Unit 2: Understand data warehouses in Fabric",
+      "q": "Why land raw data in staging tables before inserting into final fact and dimension tables?",
+      "a": "Staging tables act as a temporary holding area so source data stays intact while applying business rules and key lookups."
+    },
+    {
+      "unit": "Unit 2: Understand data warehouses in Fabric",
+      "q": "What is a zero-copy table clone, and what is it used for?",
+      "a": "CREATE TABLE ... AS CLONE OF copies only metadata while referencing the same OneLake files.\n\nExam tip: Used for dev/test, recovery after failed releases, and historical point-in-time reporting."
+    },
+    {
+      "unit": "Unit 3: Query and transform data",
+      "q": "How do the SQL query editor and Visual query editor differ in a Fabric warehouse?",
+      "a": "The SQL query editor uses T-SQL with IntelliSense and Copilot; the Visual query editor provides a no-code Power Query diagram experience."
+    },
+    {
+      "unit": "Unit 3: Query and transform data",
+      "q": "How do views and stored procedures differ in a Fabric data warehouse?",
+      "a": "Views save a query you reference like a table; stored procedures store repeatable T-SQL transformation logic executed on demand."
+    },
+    {
+      "unit": "Unit 3: Query and transform data",
+      "q": "How do well-named views improve AI-powered analytics in Fabric?",
+      "a": "Copilot and Fabric IQ data agents query views like tables, so standardized views improve natural-language query accuracy."
+    },
+    {
+      "unit": "Unit 3: Query and transform data",
+      "q": "What assistance does Copilot for Data Warehouse provide in the SQL query editor?",
+      "a": "It generates SQL from natural language, completes code as you type, and explains or fixes existing queries."
+    },
+    {
+      "unit": "Unit 4: Model data in a warehouse",
+      "q": "What three cleanup steps should you take in the warehouse model view before publishing?",
+      "a": "Hide internal ETL objects like staging tables and surrogate keys, rename abbreviated columns to business names, and add descriptions."
+    },
+    {
+      "unit": "Unit 4: Model data in a warehouse",
+      "q": "Why do clear column names and descriptions in model view matter for Copilot and Fabric IQ data agents?",
+      "a": "They rely on table names, column names, and descriptions to interpret natural language and generate accurate SQL or DAX."
+    },
+    {
+      "unit": "Unit 4: Model data in a warehouse",
+      "q": "What are the standard cardinality and cross-filter direction for star schema relationships?",
+      "a": "Many-to-one cardinality from fact to dimension, with single-direction cross-filtering so the dimension filters the fact table."
+    },
+    {
+      "unit": "Unit 4: Model data in a warehouse",
+      "q": "How do views and measures complement each other to standardize warehouse consumption?",
+      "a": "Views standardize T-SQL joins, filters, and columns; measures standardize reusable DAX calculations for reports and dashboards."
+    },
+    {
+      "unit": "Unit 4: Model data in a warehouse",
+      "q": "Where do you create reusable DAX measures in a warehouse, and why?",
+      "a": "Directly in the warehouse model view, establishing a single source of truth updated in one place."
+    },
+    {
+      "unit": "Unit 4: Model data in a warehouse",
+      "q": "Which storage mode do semantic models created from a Fabric warehouse use?",
+      "a": "Direct Lake mode, which reads OneLake Parquet files directly without copying data or needing scheduled refreshes."
+    },
+    {
+      "unit": "Unit 5: Secure and monitor a warehouse",
+      "q": "What do the Read, ReadData, and ReadAll item permissions grant on a Fabric warehouse?",
+      "a": "Read connects via SQL endpoint, ReadData queries tables and views, and ReadAll reads raw OneLake Parquet files."
+    },
+    {
+      "unit": "Unit 5: Secure and monitor a warehouse",
+      "q": "What happens if a user tries to connect to the SQL analytics endpoint without Read permission?",
+      "a": "The connection fails, because Read is the minimum required permission."
+    },
+    {
+      "unit": "Unit 5: Secure and monitor a warehouse",
+      "q": "What four granular T-SQL security features can restrict warehouse visibility without changing underlying tables?",
+      "a": "Object-level security, row-level security (RLS), column-level security (CLS), and dynamic data masking.\n\nExam tip: T-SQL policies are enforced across all access paths, including Copilot and data agents."
+    },
+    {
+      "unit": "Unit 5: Secure and monitor a warehouse",
+      "q": "How does row-level security differ from dynamic data masking?",
+      "a": "RLS restricts which rows a user sees via WHERE predicates; dynamic data masking masks sensitive values for non-privileged users."
+    },
+    {
+      "unit": "Unit 5: Secure and monitor a warehouse",
+      "q": "How many days of historical query data does Query insights retain?",
+      "a": "30 days."
+    },
+    {
+      "unit": "Unit 5: Secure and monitor a warehouse",
+      "q": "What are the three Query insights system views in a Fabric warehouse?",
+      "a": "queryinsights.exec_requests_history, queryinsights.long_running_queries, and queryinsights.exec_sessions_history."
+    },
+    {
+      "unit": "Unit 5: Secure and monitor a warehouse",
+      "q": "When should you query sys.dm_exec_requests instead of Query insights?",
+      "a": "When monitoring currently running queries and active sessions in real time rather than completed historical queries."
+    },
+    {
+      "unit": "Unit 5: Secure and monitor a warehouse",
+      "q": "Which workspace role is required to run the KILL command on a session?",
+      "a": "Workspace Admin.\n\nExam tip: Members, Contributors, and Viewers see only their own queries, not other users' queries."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 1: Understand data warehouses",
+      "type": "single_mcq",
+      "q": "You are designing a dimension table for customers in a data warehouse. You already have a warehouse-generated integer primary key, and now you need a second key column to trace each record back to its ID in the transactional source system. Which type of key should you include?",
+      "options": [
+        "Surrogate key",
+        "Alternate key",
+        "Time dimension key",
+        "Slowly changing key"
+      ],
+      "answer": 1,
+      "explain": "Why: An alternate key is a natural or business key from the transactional source system that maintains traceability. Why not: Surrogate keys are warehouse-generated integers for internal consistency; time dimension and slowly changing keys are not standard terms for source traceability keys."
+    },
+    {
+      "unit": "Unit 1: Understand data warehouses",
+      "type": "single_mcq",
+      "q": "In your warehouse model, DimProduct splits into separate DimCategory and DimSupplier tables, while DimCustomer and DimStore both reference a shared DimGeography table. Which schema design does this represent?",
+      "options": [
+        "Star schema",
+        "Flat staging schema",
+        "Snowflake schema",
+        "Transactional schema"
+      ],
+      "answer": 2,
+      "explain": "Why: Splitting dimensions into normalized tables for shared attributes or multiple levels is a snowflake schema. Why not: Star schemas keep dimensions denormalized and directly attached to the fact table; flat staging and transactional schemas are not dimensional snowflake designs."
+    },
+    {
+      "unit": "Unit 2: Understand data warehouses in Fabric",
+      "type": "single_mcq",
+      "q": "You need to inspect raw Parquet files stored in an Azure storage location from your Fabric data warehouse using T-SQL for ad hoc analysis without creating warehouse tables first. Which feature should you use?",
+      "options": [
+        "OPENROWSET",
+        "COPY INTO",
+        "CREATE TABLE AS CLONE",
+        "Dataflows Gen2"
+      ],
+      "answer": 0,
+      "explain": "Why: OPENROWSET queries files directly in external storage or OneLake for ad hoc analysis without creating tables first. Why not: COPY INTO bulk-loads files into existing tables; table clones duplicate metadata of warehouse tables; Dataflows Gen2 is a Power Query ETL tool."
+    },
+    {
+      "unit": "Unit 2: Understand data warehouses in Fabric",
+      "type": "single_mcq",
+      "q": "Before deploying a major schema update to your warehouse, you want to preserve a point-in-time snapshot of dbo.FactSales for testing and rollback recovery without duplicating OneLake data files. What should you create?",
+      "options": [
+        "A staging table copy",
+        "A cross-database view",
+        "A COPY INTO load",
+        "A zero-copy table clone"
+      ],
+      "answer": 3,
+      "explain": "Why: A zero-copy table clone copies metadata while referencing the same OneLake data files, supporting testing and recovery without duplicating storage. Why not: Staging table copies and COPY INTO duplicate data; cross-database views query live tables rather than preserving snapshots."
+    },
+    {
+      "unit": "Unit 3: Query and transform data",
+      "type": "single_mcq",
+      "q": "A business analyst who prefers a no-code Power Query diagram experience wants to drag warehouse tables onto a canvas, filter rows, and add calculated columns without writing T-SQL. Which tool should they use?",
+      "options": [
+        "SQL query editor",
+        "Visual query editor",
+        "Stored procedure",
+        "Dynamic management view"
+      ],
+      "answer": 1,
+      "explain": "Why: The Visual query editor offers a no-code Power Query online diagram experience with a Transform menu and (+) button. Why not: The SQL query editor and stored procedures require writing T-SQL; dynamic management views monitor active SQL sessions."
+    },
+    {
+      "unit": "Unit 4: Model data in a warehouse",
+      "type": "single_mcq",
+      "q": "You are configuring relationships between FactSales and DimCustomer in the warehouse model view for a standard star schema. Which cardinality and cross-filter direction should you use?",
+      "options": [
+        "One-to-one with single direction",
+        "One-to-many with bidirectional filtering",
+        "Many-to-one with single direction",
+        "Many-to-many with bidirectional filtering"
+      ],
+      "answer": 2,
+      "explain": "Why: Standard star schema fact-to-dimension relationships are many-to-one with single-direction cross-filtering so the dimension filters the fact table predictably. Why not: One-to-one, one-to-many from fact to dimension, and bidirectional filtering do not match the standard star schema pattern."
+    },
+    {
+      "unit": "Unit 5: Secure and monitor a warehouse",
+      "type": "single_mcq",
+      "q": "A data engineer needs permission on a single Fabric warehouse so they can read its underlying raw Parquet files directly in OneLake, without granting them workspace-wide access. Which item permission should you assign?",
+      "options": [
+        "ReadAll",
+        "ReadData",
+        "Read",
+        "Viewer workspace role"
+      ],
+      "answer": 0,
+      "explain": "Why: ReadAll is the item permission that allows reading raw Parquet files directly in OneLake. Why not: Read only connects via the SQL endpoint; ReadData queries tables and views; Viewer workspace role applies to the entire workspace."
+    },
+    {
+      "unit": "Unit 5: Secure and monitor a warehouse",
+      "type": "single_mcq",
+      "q": "Users report that warehouse queries are currently stalled, and you need to inspect active sessions and currently running SQL requests in real time. Which view should you query?",
+      "options": [
+        "queryinsights.exec_requests_history",
+        "queryinsights.long_running_queries",
+        "queryinsights.exec_sessions_history",
+        "sys.dm_exec_requests"
+      ],
+      "answer": 3,
+      "explain": "Why: sys.dm_exec_requests is a dynamic management view for monitoring active sessions and currently running queries in real time. Why not: The three queryinsights views store historical data for completed requests and sessions."
+    },
+    {
+      "unit": "Unit 5: Secure and monitor a warehouse",
+      "type": "single_mcq",
+      "q": "You identify a runaway query in sys.dm_exec_requests and need to terminate its session immediately using the T-SQL KILL command. Which workspace role is required?",
+      "options": [
+        "Workspace Member",
+        "Workspace Admin",
+        "Workspace Contributor",
+        "User with ReadAll item permission"
+      ],
+      "answer": 1,
+      "explain": "Why: You must be a workspace Admin to run the KILL command and terminate long-running sessions. Why not: Members, Contributors, and item-level ReadAll users cannot kill sessions and see only their own query results."
+    },
+    {
+      "unit": "Unit 2: Understand data warehouses in Fabric",
+      "type": "multi_select",
+      "q": "You are choosing between a Fabric data warehouse and a lakehouse SQL analytics endpoint for an analytics workload. Which two capabilities are supported by a Fabric data warehouse but not by a SQL analytics endpoint? (Choose two.)",
+      "options": [
+        "Writing data with INSERT, UPDATE, DELETE, and MERGE",
+        "Reading data with T-SQL SELECT queries",
+        "Creating views and stored procedures",
+        "Creating native tables using DDL statements",
+        "Connecting through a SQL query editor"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explain": "Why: Only a Fabric data warehouse supports DML writes (INSERT, UPDATE, DELETE, MERGE) and DDL table creation on native warehouse tables. Why not: Both items support reading data, creating views and stored procedures, and querying via the SQL editor."
+    },
+    {
+      "unit": "Unit 2: Understand data warehouses in Fabric",
+      "type": "multi_select",
+      "q": "You want to query data stored in a lakehouse or in external OneLake files from your Fabric data warehouse without copying the data into warehouse tables first. Which two methods support this? (Choose two.)",
+      "options": [
+        "Zero-copy table clones within the same schema",
+        "OPENROWSET against external or OneLake files",
+        "Staging table INSERT lookups",
+        "Dynamic management views",
+        "Cross-database queries using three-part naming"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "explain": "Why: OPENROWSET queries files without creating tables, and cross-database queries use three-part naming (database.schema.table) to query lakehouses without copying. Why not: Table clones clone existing warehouse tables; staging inserts load data; DMVs monitor sessions."
+    },
+    {
+      "unit": "Unit 4: Model data in a warehouse",
+      "type": "multi_select",
+      "q": "You are preparing your warehouse in the model view so Copilot in Power BI and Fabric IQ data agents generate more accurate SQL and DAX from natural-language questions. Which two actions directly improve AI accuracy? (Choose two.)",
+      "options": [
+        "Renaming abbreviated columns to business-friendly names",
+        "Creating staging tables for raw CSV ingestion",
+        "Adding descriptions to tables and columns",
+        "Running KILL on active user sessions",
+        "Exposing raw surrogate key columns to end users"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: Copilot and data agents rely on business-friendly table/column names and descriptions to interpret natural-language prompts accurately. Why not: Staging tables and raw surrogate keys create noise and should be hidden; KILL only stops active sessions."
+    },
+    {
+      "unit": "Unit 5: Secure and monitor a warehouse",
+      "type": "multi_select",
+      "q": "You must secure a Fabric warehouse using granular T-SQL controls so regional managers see only their region's rows and non-privileged users see masked account numbers. Which two features should you implement? (Choose two.)",
+      "options": [
+        "Workspace Viewer role",
+        "Row-level security",
+        "Table cloning",
+        "Dynamic data masking",
+        "ReadAll item permission"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explain": "Why: Row-level security restricts visible rows via WHERE predicates, while dynamic data masking obscures sensitive values like account numbers. Why not: Workspace Viewer applies broadly across items; table cloning creates metadata snapshots; ReadAll exposes raw Parquet files."
+    },
+    {
+      "unit": "Unit 5: Secure and monitor a warehouse",
+      "type": "multi_select",
+      "q": "You want to analyze completed warehouse queries and execution times over the past 30 days using Query insights. Which two system views belong to Query insights? (Choose two.)",
+      "options": [
+        "sys.dm_exec_requests",
+        "A Direct Lake semantic model",
+        "queryinsights.exec_requests_history",
+        "A zero-copy table clone",
+        "queryinsights.long_running_queries"
+      ],
+      "answer": [
+        2,
+        4
+      ],
+      "explain": "Why: queryinsights.exec_requests_history and queryinsights.long_running_queries are historical Query insights system views retained for 30 days. Why not: sys.dm_exec_requests is a real-time DMV; Direct Lake semantic models and table clones are not monitoring views."
+    },
+    {
+      "unit": "Unit 2: Understand data warehouses in Fabric",
+      "type": "build_list",
+      "q": "You are loading raw external CSV sales records into a dimensional model using staging tables and surrogate key lookups. Order the required steps.",
+      "options": [
+        "Load the raw CSV files into the staging table using COPY INTO",
+        "Insert the joined records with looked-up surrogate keys into FactSales",
+        "Create the dimension, staging, and fact tables using CREATE TABLE",
+        "Join staging rows to dimension alternate keys during the transformation query"
+      ],
+      "answer": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "explain": "Why: Target and staging tables must exist before COPY INTO loads raw rows, which are then joined on alternate keys to resolve surrogate keys before inserting into FactSales."
+    },
+    {
+      "unit": "Unit 4: Model data in a warehouse",
+      "type": "build_list",
+      "q": "You have loaded fact and dimension tables into a Fabric warehouse and want to prepare them for governed BI and natural-language reporting. Order the modeling steps.",
+      "options": [
+        "Define many-to-one relationships between fact and dimension tables",
+        "Hide staging/surrogate objects and add business-friendly names and descriptions in model view",
+        "Create a Direct Lake semantic model for Power BI reports and dashboards",
+        "Standardize consumption with reusable views and DAX measures"
+      ],
+      "answer": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "explain": "Why: First clean and document the model view, then connect tables with relationships, standardize access via views and measures, and finally publish a Direct Lake semantic model for Power BI."
+    },
+    {
+      "unit": "Unit 1: Understand data warehouses",
+      "type": "matching",
+      "q": "Match each data warehouse key or Fabric T-SQL feature to its purpose.",
+      "options": [
+        "Surrogate key -> Warehouse-generated unique integer ensuring internal consistency",
+        "Alternate key -> Source-system business key maintaining traceability",
+        "COPY INTO -> Bulk loads external CSV or Parquet files into warehouse tables",
+        "Table clone -> Copies table metadata while referencing the same OneLake files"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Surrogate keys preserve warehouse consistency; alternate keys preserve source traceability; COPY INTO bulk-loads external files; table clones share OneLake files without copying data."
+    },
+    {
+      "unit": "Unit 5: Secure and monitor a warehouse",
+      "type": "matching",
+      "q": "Match each warehouse item permission or monitoring view to what it provides.",
+      "options": [
+        "Read -> Minimum item permission needed to connect via the SQL analytics endpoint",
+        "ReadData -> Allows reading data from any table or view in the warehouse",
+        "ReadAll -> Allows reading raw Parquet files directly in OneLake",
+        "queryinsights.long_running_queries -> Ranks historical SQL queries by execution time over 30 days"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Read enables SQL endpoint connections; ReadData reads tables and views; ReadAll reads raw Parquet files; queryinsights.long_running_queries tracks slowest historical queries."
+    }
+  ]
+}
