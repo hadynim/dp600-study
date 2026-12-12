@@ -67,3 +67,8 @@ a.tile:active{transform:translateY(2px);border-bottom-width:3px}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+
+.tag{font-size:.85rem;font-weight:800;color:var(--link)}
+.btn.small{padding:calc(.5rem - 2px) calc(1rem - 2px);font-size:.9rem;border-radius:14px}
+.btn.small:not(.ghost){padding:.5rem 1rem}
+.tile .actions{margin-top:0;justify-content:flex-start;gap:.6rem}

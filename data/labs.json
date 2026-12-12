@@ -1,0 +1,325 @@
+[
+ {
+  "id": "learn",
+  "title": "Microsoft Learn labs",
+  "items": [
+   {
+    "id": "learn-discover-and-connect-to-data-in-onelake",
+    "title": "Discover and connect to data in OneLake",
+    "url": "https://learn.microsoft.com/training/modules/discover-data-onelake/5-exercise/"
+   },
+   {
+    "id": "learn-create-a-microsoft-fabric-lakehouse",
+    "title": "Create a Microsoft Fabric lakehouse",
+    "url": "https://learn.microsoft.com/training/modules/get-started-lakehouses/5-exercise-lakehouse/"
+   },
+   {
+    "id": "learn-analyze-data-with-apache-spark",
+    "title": "Analyze data with Apache Spark",
+    "url": "https://learn.microsoft.com/training/modules/use-apache-spark-work-files-lakehouse/7-exercise-spark/"
+   },
+   {
+    "id": "learn-use-delta-tables-in-apache-spark",
+    "title": "Use delta tables in Apache Spark",
+    "url": "https://learn.microsoft.com/training/modules/work-delta-lake-tables-fabric/6-exercise-delta-tables/"
+   },
+   {
+    "id": "learn-ingest-data-with-a-pipeline",
+    "title": "Ingest data with a pipeline",
+    "url": "https://learn.microsoft.com/training/modules/use-data-factory-pipelines-fabric/6-exercise-pipelines/"
+   },
+   {
+    "id": "learn-create-and-use-a-dataflow-gen2-in-microsoft-fabr",
+    "title": "Create and use a Dataflow Gen2 in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/training/modules/use-dataflow-gen-2-fabric/5-exercise/"
+   },
+   {
+    "id": "learn-analyze-data-in-a-data-warehouse",
+    "title": "Analyze data in a data warehouse",
+    "url": "https://learn.microsoft.com/training/modules/get-started-data-warehouse/7-exercise/"
+   },
+   {
+    "id": "learn-load-data-into-a-warehouse-in-microsoft-fabric",
+    "title": "Load data into a warehouse in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/training/modules/load-data-into-microsoft-fabric-data-warehouse/6-exercise-load-data-into-warehouse/"
+   },
+   {
+    "id": "learn-query-a-data-warehouse-in-microsoft-fabric",
+    "title": "Query a data warehouse in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/training/modules/query-data-warehouse-microsoft-fabric/6-exercise-query-data-warehouse-microsoft-fabric/"
+   },
+   {
+    "id": "learn-monitor-a-data-warehouse-in-microsoft-fabric",
+    "title": "Monitor a data warehouse in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/training/modules/monitor-fabric-data-warehouse/05-exercise-monitor/"
+   },
+   {
+    "id": "learn-explore-real-time-intelligence-in-fabric",
+    "title": "Explore Real-Time Intelligence in Fabric",
+    "url": "https://learn.microsoft.com/training/modules/get-started-kusto-fabric/5-exercise-use-kusto-query-data-onelake/"
+   },
+   {
+    "id": "learn-explore-data-science-in-microsoft-fabric",
+    "title": "Explore data science in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/training/modules/get-started-data-science-fabric/5-exercise-use-notebook/"
+   },
+   {
+    "id": "learn-case-study-choose-data-stores-for-an-integrated-",
+    "title": "Case study - Choose data stores for an integrated analytics solution",
+    "url": "https://learn.microsoft.com/training/modules/choose-data-store-fabric/6-exercise/"
+   },
+   {
+    "id": "learn-design-and-implement-a-dimensional-model",
+    "title": "Design and implement a dimensional model",
+    "url": "https://learn.microsoft.com/training/modules/design-dimensional-models-fabric/6-exercise/"
+   },
+   {
+    "id": "learn-transform-data-with-dataflows-gen2",
+    "title": "Transform data with Dataflows Gen2",
+    "url": "https://learn.microsoft.com/training/modules/fabric-transform-data-dataflows/5-exercise/"
+   },
+   {
+    "id": "learn-transform-data-with-notebooks",
+    "title": "Transform data with notebooks",
+    "url": "https://learn.microsoft.com/training/modules/fabric-transform-data-notebooks/6-exercise/"
+   },
+   {
+    "id": "learn-transform-data-with-t-sql",
+    "title": "Transform data with T-SQL",
+    "url": "https://learn.microsoft.com/training/modules/fabric-transform-data-tsql/6-exercise/"
+   },
+   {
+    "id": "learn-create-dax-calculations-in-power-bi-desktop",
+    "title": "Create DAX Calculations in Power BI Desktop",
+    "url": "https://learn.microsoft.com/training/modules/dax-power-bi-create-calculations/7-lab/"
+   },
+   {
+    "id": "learn-design-a-semantic-model-for-scale-in-fabric",
+    "title": "Design a semantic model for scale in Fabric",
+    "url": "https://learn.microsoft.com/training/modules/design-semantic-models-scale/6-exercise/"
+   },
+   {
+    "id": "learn-diagnose-and-fix-a-slow-report",
+    "title": "Diagnose and fix a slow report",
+    "url": "https://learn.microsoft.com/training/modules/optimize-semantic-model-performance/7-exercise/"
+   },
+   {
+    "id": "learn-enforce-model-security",
+    "title": "Enforce model security",
+    "url": "https://learn.microsoft.com/training/modules/enforce-power-bi-model-security/4a-exercise-enforce-model-security/"
+   },
+   {
+    "id": "learn-implement-rls-for-a-semantic-model",
+    "title": "Implement RLS for a semantic model",
+    "url": "https://learn.microsoft.com/training/modules/enforce-semantic-model-security/5-exercise/"
+   },
+   {
+    "id": "learn-manage-semantic-models-through-their-lifecycle",
+    "title": "Manage semantic models through their lifecycle",
+    "url": "https://learn.microsoft.com/training/modules/manage-semantic-model-lifecycle/7-exercise/"
+   },
+   {
+    "id": "learn-prepare-a-semantic-model-for-ai",
+    "title": "Prepare a semantic model for AI",
+    "url": "https://learn.microsoft.com/training/modules/fabric-prepare-semantic-layer/7-exercise/"
+   },
+   {
+    "id": "learn-build-an-ontology-manually",
+    "title": "Build an ontology manually",
+    "url": "https://learn.microsoft.com/training/modules/create-ontology-with-fabric-iq/8-exercise-build-ontology-manually/"
+   },
+   {
+    "id": "learn-generate-an-ontology-from-a-power-bi-semantic-mo",
+    "title": "Generate an ontology from a Power BI semantic model",
+    "url": "https://learn.microsoft.com/training/modules/create-ontology-with-fabric-iq/9-exercise-build-ontology-semantic-model/"
+   },
+   {
+    "id": "learn-secure-data-access-in-microsoft-fabric",
+    "title": "Secure data access in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/training/modules/secure-data-access-in-fabric/5-exercise-secure-data-access/"
+   },
+   {
+    "id": "learn-secure-a-warehouse-in-microsoft-fabric",
+    "title": "Secure a warehouse in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/training/modules/secure-data-warehouse-in-microsoft-fabric/6-exercise-secure-data-warehouse/"
+   },
+   {
+    "id": "learn-govern-analytics-data-in-microsoft-fabric",
+    "title": "Govern analytics data in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/training/modules/fabric-govern-analytics-data/5-exercise/"
+   },
+   {
+    "id": "learn-access-and-prepare-data-for-power-bi-desktop-onl",
+    "title": "Access and prepare data for Power BI Desktop - Online workshop",
+    "url": "https://learn.microsoft.com/training/modules/access-prepare-power-bi/"
+   },
+   {
+    "id": "learn-lakehouse-tutorial-create-a-semantic-model-and-b",
+    "title": "Lakehouse tutorial - Create a semantic model and build a report",
+    "url": "https://learn.microsoft.com/fabric/data-engineering/tutorial-lakehouse-build-report"
+   },
+   {
+    "id": "learn-ingest-data-into-a-lakehouse",
+    "title": "Ingest data into a lakehouse",
+    "url": "https://learn.microsoft.com/fabric/data-science/tutorial-data-science-ingest-data"
+   },
+   {
+    "id": "learn-ingest-data-into-onelake-and-analyze-with-azure-",
+    "title": "Ingest data into OneLake and analyze with Azure Databricks",
+    "url": "https://learn.microsoft.com/fabric/onelake/onelake-open-access-quickstart"
+   },
+   {
+    "id": "learn-data-warehouse-tutorial-ingest-data-into-a-wareh",
+    "title": "Data Warehouse Tutorial: Ingest Data into a Warehouse",
+    "url": "https://learn.microsoft.com/fabric/data-warehouse/tutorial-ingest-data"
+   },
+   {
+    "id": "learn-data-warehouse-tutorial-transform-data-with-a-st",
+    "title": "Data Warehouse Tutorial: Transform Data with a Stored Procedure in a Warehouse",
+    "url": "https://learn.microsoft.com/fabric/data-warehouse/tutorial-transform-data"
+   },
+   {
+    "id": "learn-data-warehouse-tutorial-create-a-cross-warehouse",
+    "title": "Data Warehouse Tutorial: Create a Cross-Warehouse Query in a Warehouse",
+    "url": "https://learn.microsoft.com/fabric/data-warehouse/tutorial-sql-cross-warehouse-query-editor"
+   },
+   {
+    "id": "learn-data-warehouse-tutorial-create-a-direct-lake-sem",
+    "title": "Data Warehouse Tutorial: Create a Direct Lake Semantic Model and Power BI Report",
+    "url": "https://learn.microsoft.com/fabric/data-warehouse/tutorial-power-bi-report"
+   },
+   {
+    "id": "learn-data-warehouse-tutorial-generate-a-report-from-t",
+    "title": "Data Warehouse Tutorial: Generate a Report from the OneLake Catalog",
+    "url": "https://learn.microsoft.com/fabric/data-warehouse/tutorial-build-report-onelake-data-hub"
+   },
+   {
+    "id": "learn-implement-row-level-security-in-fabric-data-ware",
+    "title": "Implement Row-Level Security in Fabric Data Warehouse",
+    "url": "https://learn.microsoft.com/fabric/data-warehouse/tutorial-row-level-security"
+   },
+   {
+    "id": "learn-implement-column-level-security-in-fabric-data-w",
+    "title": "Implement Column-Level Security in Fabric Data Warehouse",
+    "url": "https://learn.microsoft.com/fabric/data-warehouse/tutorial-column-level-security"
+   },
+   {
+    "id": "learn-use-hierarchies-and-dax-in-your-first-data-model",
+    "title": "Use hierarchies and DAX in your first data model - Online workshop",
+    "url": "https://learn.microsoft.com/training/modules/use-hierarchies-dax-first-data-model/"
+   },
+   {
+    "id": "learn-real-time-intelligence-tutorial-part-2-get-data-",
+    "title": "Real-Time Intelligence tutorial part 2 - Get data in the Real-Time hub",
+    "url": "https://learn.microsoft.com/fabric/real-time-intelligence/tutorial-2-get-real-time-events"
+   },
+   {
+    "id": "learn-real-time-intelligence-tutorial-part-4-transform",
+    "title": "Real-Time Intelligence tutorial part 4 - Transform data in a KQL Database",
+    "url": "https://learn.microsoft.com/fabric/real-time-intelligence/tutorial-4-transform-kql-database"
+   },
+   {
+    "id": "learn-write-your-first-query-with-kusto-query-language",
+    "title": "Write your first query with Kusto Query Language",
+    "url": "https://learn.microsoft.com/training/modules/write-first-query-kusto-query-language/"
+   },
+   {
+    "id": "learn-real-time-intelligence-tutorial-part-5-query-str",
+    "title": "Real-Time Intelligence tutorial part 5 - Query streaming data using KQL",
+    "url": "https://learn.microsoft.com/fabric/real-time-intelligence/tutorial-5-query-data"
+   },
+   {
+    "id": "learn-sql-database-tutorial-use-the-sql-analytics-endp",
+    "title": "SQL database tutorial - Use the SQL analytics endpoint to query data",
+    "url": "https://learn.microsoft.com/fabric/database/sql/tutorial-use-analytics-endpoint"
+   }
+  ]
+ },
+ {
+  "id": "github",
+  "title": "GitHub labs",
+  "items": [
+   {
+    "id": "github-create-a-medallion-architecture-in-a-microsoft-f",
+    "title": "Create a medallion architecture in a Microsoft Fabric lakehouse",
+    "url": "https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/03b-medallion-lakehouse.html"
+   },
+   {
+    "id": "github-load-data-into-a-warehouse-using-t-sql",
+    "title": "Load data into a warehouse using T-SQL",
+    "url": "https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/06a-data-warehouse-load.html"
+   },
+   {
+    "id": "github-get-started-with-data-science-in-microsoft-fabri",
+    "title": "Get started with data science in Microsoft Fabric",
+    "url": "https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/08-data-science-get-started.html"
+   },
+   {
+    "id": "github-preprocess-data-with-data-wrangler-in-microsoft-",
+    "title": "Preprocess data with Data Wrangler in Microsoft Fabric",
+    "url": "https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/08b-data-science-preprocess-data-wrangler.html"
+   },
+   {
+    "id": "github-train-and-track-machine-learning-models-with-mlf",
+    "title": "Train and track machine learning models with MLflow in Microsoft Fabric",
+    "url": "https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/08c-data-science-train.html"
+   },
+   {
+    "id": "github-generate-batch-predictions-using-a-deployed-mode",
+    "title": "Generate batch predictions using a deployed model in Microsoft Fabric",
+    "url": "https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/08d-data-science-batch.html"
+   },
+   {
+    "id": "github-ingest-real-time-data-with-eventstream-in-micros",
+    "title": "Ingest real-time data with Eventstream in Microsoft Fabric",
+    "url": "https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/09-real-time-analytics-eventstream.html"
+   },
+   {
+    "id": "github-work-with-data-in-a-microsoft-fabric-eventhouse",
+    "title": "Work with data in a Microsoft Fabric eventhouse",
+    "url": "https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/12-query-data-in-kql-database.html"
+   },
+   {
+    "id": "github-get-started-with-real-time-dashboards-in-microso",
+    "title": "Get started with Real-Time Dashboards in Microsoft Fabric",
+    "url": "https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/13-real-time-dashboards.html"
+   },
+   {
+    "id": "github-optimize-semantic-model-performance",
+    "title": "Optimize semantic model performance",
+    "url": "https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/16-optimize-semantic-model-performance.html"
+   },
+   {
+    "id": "github-monitor-fabric-activity-in-the-monitoring-hub",
+    "title": "Monitor Fabric activity in the monitoring hub",
+    "url": "https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/18-monitor-hub.html"
+   },
+   {
+    "id": "github-work-with-sql-database-in-microsoft-fabric",
+    "title": "Work with SQL Database in Microsoft Fabric",
+    "url": "https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/20-work-with-database.html"
+   },
+   {
+    "id": "github-work-with-api-for-graphql-in-microsoft-fabric",
+    "title": "Work with API for GraphQL in Microsoft Fabric",
+    "url": "https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/20a-work-with-graphql.html"
+   },
+   {
+    "id": "github-implement-deployment-pipelines-in-microsoft-fabr",
+    "title": "Implement deployment pipelines in Microsoft Fabric",
+    "url": "https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/21-implement-cicd.html"
+   }
+  ]
+ },
+ {
+  "id": "skills",
+  "title": "Applied Skills",
+  "items": [
+   {
+    "id": "skills-implement-a-real-time-intelligence-solution-with",
+    "title": "Implement a Real-Time Intelligence solution with Microsoft Fabric",
+    "url": "https://learn.microsoft.com/credentials/applied-skills/implement-a-real-time-intelligence-solution-with-microsoft-fabric/"
+   }
+  ]
+ }
+]
