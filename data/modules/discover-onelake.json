@@ -1,0 +1,380 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 1: Understand OneLake",
+      "q": "What is OneLake in Microsoft Fabric?",
+      "a": "The single storage layer built into every Fabric tenant that all workloads read from and write to, eliminating separate storage accounts."
+    },
+    {
+      "unit": "Unit 1: Understand OneLake",
+      "q": "Why do teams avoid maintaining separate copies of data in OneLake?",
+      "a": "Every workspace writes to the same underlying storage, so authorized users immediately see updated data in one place."
+    },
+    {
+      "unit": "Unit 1: Understand OneLake",
+      "q": "What open format does OneLake use for tables versus unstructured or semi-structured files?",
+      "a": "Tables use Delta Lake (Parquet files), while files can be any format such as CSV, JSON, or images."
+    },
+    {
+      "unit": "Unit 1: Understand OneLake",
+      "q": "How does mirroring bring external database data into OneLake?",
+      "a": "It continuously replicates changes from external databases such as Azure SQL, Cosmos DB, or Snowflake."
+    },
+    {
+      "unit": "Unit 1: Understand OneLake",
+      "q": "How do pipelines and dataflows differ when loading data into OneLake?",
+      "a": "Pipelines orchestrate batch movement and transformation via Data Factory, whereas dataflows use Power Query to connect, transform, and load data."
+    },
+    {
+      "unit": "Unit 1: Understand OneLake",
+      "q": "Which OneLake ingestion path handles real-time streams from IoT devices, applications, or change feeds?",
+      "a": "Eventstreams."
+    },
+    {
+      "unit": "Unit 1: Understand OneLake",
+      "q": "How do shortcuts access external data without duplicating it?",
+      "a": "They reference data in external locations like Azure Data Lake Storage, Amazon S3, Google Cloud Storage, or Dataverse without copying it."
+    },
+    {
+      "unit": "Unit 1: Understand OneLake",
+      "q": "How can users add individual files directly through the Fabric interface?",
+      "a": "By using direct upload."
+    },
+    {
+      "unit": "Unit 2: Discover and connect via OneLake catalog",
+      "q": "What does the Explore tab in the OneLake catalog display?",
+      "a": "All Fabric items you have permission to see, with filters and metadata to evaluate an item before opening it."
+    },
+    {
+      "unit": "Unit 2: Discover and connect via OneLake catalog",
+      "q": "What does the Promoted endorsement level mean, and who can apply it?",
+      "a": "It marks an item as ready for others to use and can be applied by any user with write permissions."
+    },
+    {
+      "unit": "Unit 2: Discover and connect via OneLake catalog",
+      "q": "What does the Certified endorsement level mean, and who can apply it?",
+      "a": "It signals an item meets organizational quality standards and can be applied by authorized reviewers only."
+    },
+    {
+      "unit": "Unit 2: Discover and connect via OneLake catalog",
+      "q": "How is the Master data endorsement level restricted compared to Certified?",
+      "a": "Both require authorized reviewers, but Master data applies only to data items as the authoritative source for core business data."
+    },
+    {
+      "unit": "Unit 2: Discover and connect via OneLake catalog",
+      "q": "How can you query lakehouses and warehouses to check whether their data fits your needs?",
+      "a": "By using the SQL analytics endpoint."
+    },
+    {
+      "unit": "Unit 2: Discover and connect via OneLake catalog",
+      "q": "When should you connect directly to a discovered Fabric item instead of creating a shortcut?",
+      "a": "When the data is already in the shape you need for semantic models, reports, or ad-hoc SQL queries.\n\nExam tip: Connecting directly requires no shortcut or copy."
+    },
+    {
+      "unit": "Unit 2: Discover and connect via OneLake catalog",
+      "q": "When should you create a shortcut instead of connecting directly?",
+      "a": "When you need to enrich, combine, or transform data—such as joining tables across teams into curated layers without duplicating data."
+    },
+    {
+      "unit": "Unit 2: Discover and connect via OneLake catalog",
+      "q": "What permission check does Fabric enforce for an internal OneLake shortcut?",
+      "a": "Fabric checks your personal identity, so you must have read access on the source item."
+    },
+    {
+      "unit": "Unit 2: Discover and connect via OneLake catalog",
+      "q": "How do external shortcuts authenticate to storage outside Fabric?",
+      "a": "They use a stored cloud connection instead of your personal credentials.\n\nExam tip: External shortcuts support ADLS, Amazon S3, and Google Cloud Storage."
+    },
+    {
+      "unit": "Unit 3: Discover streaming data in Real-Time hub",
+      "q": "When should you use Real-Time hub instead of the OneLake catalog?",
+      "a": "When discovering actively running streaming data—eventstreams and KQL tables—rather than stored items like lakehouses or warehouses."
+    },
+    {
+      "unit": "Unit 3: Discover streaming data in Real-Time hub",
+      "q": "Which data sources can feed an eventstream in Microsoft Fabric?",
+      "a": "Azure Event Hubs, IoT devices, Apache Kafka, database change data capture (CDC), or custom applications."
+    },
+    {
+      "unit": "Unit 3: Discover streaming data in Real-Time hub",
+      "q": "Where is streaming data often stored for fast KQL querying?",
+      "a": "In eventhouses, which hold one or more KQL databases storing time-based events."
+    },
+    {
+      "unit": "Unit 3: Discover streaming data in Real-Time hub",
+      "q": "How can you narrow results on Real-Time hub's Streaming data page?",
+      "a": "By filtering by workspace, searching by name, or browsing streams created by other teams."
+    },
+    {
+      "unit": "Unit 3: Discover streaming data in Real-Time hub",
+      "q": "Which signals in Real-Time hub help you decide if a stream is reliable enough for production?",
+      "a": "Whether the stream is actively receiving data and when it was last updated."
+    },
+    {
+      "unit": "Unit 3: Discover streaming data in Real-Time hub",
+      "q": "What actions can you take after discovering an eventstream in Real-Time hub?",
+      "a": "View properties, set alerts with Fabric Activator, or create shortcuts if it sends data to a lakehouse."
+    },
+    {
+      "unit": "Unit 3: Discover streaming data in Real-Time hub",
+      "q": "Under what condition can you create a shortcut from a discovered eventstream?",
+      "a": "Only if the eventstream sends data to a lakehouse."
+    },
+    {
+      "unit": "Unit 3: Discover streaming data in Real-Time hub",
+      "q": "What can you do with a discovered KQL table in Real-Time hub?",
+      "a": "Query it with a KQL queryset, create real-time dashboards, or set alerts on query results."
+    },
+    {
+      "unit": "Unit 3: Discover streaming data in Real-Time hub",
+      "q": "How does Fabric bridge streaming and batch analytics?",
+      "a": "Eventstreams can route real-time data into lakehouses, allowing reports to combine streaming and batch data."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 1: Understand OneLake",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer bringing operational data from Azure SQL Database and Snowflake into OneLake. Changes in those source databases must replicate continuously without manual batch runs. Which ingestion path should you use?",
+      "options": [
+        "Data Factory pipelines",
+        "Power Query dataflows",
+        "Database mirroring",
+        "Direct file upload"
+      ],
+      "answer": 2,
+      "explain": "Why: Mirroring continuously replicates changes from external databases such as Azure SQL, Cosmos DB, and Snowflake into OneLake. Why not: Pipelines orchestrate batch movement; dataflows load via Power Query transforms; direct upload manually adds files."
+    },
+    {
+      "unit": "Unit 1: Understand OneLake",
+      "type": "single_mcq",
+      "q": "Your engineering team stores curated tables in OneLake so multiple Fabric engines and external tools can read them directly without converting files. In which open format does OneLake store tables?",
+      "options": [
+        "Delta Lake (Parquet files)",
+        "Comma-separated values (CSV)",
+        "JavaScript Object Notation (JSON)",
+        "Proprietary binary snapshots"
+      ],
+      "answer": 0,
+      "explain": "Why: OneLake stores tables in open Delta Lake format backed by Parquet files so compatible tools can read them directly. Why not: CSV and JSON are supported for files, not tabular storage; OneLake uses open formats rather than proprietary snapshots."
+    },
+    {
+      "unit": "Unit 2: Discover and connect via OneLake catalog",
+      "type": "single_mcq",
+      "q": "You are reviewing governance signals in the OneLake catalog. An authorized reviewer needs to mark a core customer table—and only data items—as the authoritative source for business data across the organization. Which option should they apply?",
+      "options": [
+        "Promoted",
+        "Certified",
+        "Sensitivity label",
+        "Master data"
+      ],
+      "answer": 3,
+      "explain": "Why: Master data can only be applied by authorized reviewers to data items to designate an authoritative core business source. Why not: Promoted can be set by any writer; Certified covers general quality standards on any item; sensitivity labels classify data rather than endorse authority."
+    },
+    {
+      "unit": "Unit 2: Discover and connect via OneLake catalog",
+      "type": "single_mcq",
+      "q": "You find a certified lakehouse in the OneLake catalog whose tables are already shaped for downstream reporting, and you want to create a semantic model on top of it with minimal setup and no data duplication. What should you do?",
+      "options": [
+        "Create an external shortcut",
+        "Connect directly to the source item",
+        "Copy the tables with a pipeline",
+        "Import the data via direct upload"
+      ],
+      "answer": 1,
+      "explain": "Why: When data is already in the shape you need for a semantic model, connecting directly works with the data where it lives without shortcuts or copies. Why not: External shortcuts target storage outside Fabric; pipelines and direct upload create unnecessary copies or manual uploads."
+    },
+    {
+      "unit": "Unit 2: Discover and connect via OneLake catalog",
+      "type": "single_mcq",
+      "q": "A data engineer creates an external shortcut in a lakehouse pointing to logs stored in an Amazon S3 bucket. How does Fabric authenticate to that external S3 location?",
+      "options": [
+        "Using a stored cloud connection",
+        "Using your personal Fabric identity",
+        "Using a Promoted endorsement tag",
+        "Using a SQL analytics endpoint login"
+      ],
+      "answer": 0,
+      "explain": "Why: External shortcuts to Azure Data Lake Storage, Amazon S3, or Google Cloud Storage authenticate using a stored cloud connection. Why not: Personal identity checks apply to internal OneLake shortcuts; endorsement tags and SQL analytics endpoints do not store external cloud credentials."
+    },
+    {
+      "unit": "Unit 3: Discover streaming data in Real-Time hub",
+      "type": "single_mcq",
+      "q": "You are building a monitoring solution and need to find actively running eventstreams and KQL tables created by other teams across your Fabric tenant. Where should you look?",
+      "options": [
+        "OneLake catalog Explore tab",
+        "SQL analytics endpoint",
+        "Real-Time hub",
+        "Power Query dataflow editor"
+      ],
+      "answer": 2,
+      "explain": "Why: Real-Time hub is Fabric's centralized catalog showing actively running eventstreams and KQL tables across the tenant. Why not: The OneLake catalog focuses on stored items like lakehouses and warehouses; the SQL endpoint queries batch tables; dataflows author Power Query transforms."
+    },
+    {
+      "unit": "Unit 3: Discover streaming data in Real-Time hub",
+      "type": "single_mcq",
+      "q": "You discover a sensor eventstream in Real-Time hub and need to verify whether it is reliable enough for a production dashboard before building on it. Which check should you perform in the hub?",
+      "options": [
+        "Verify it uses Delta Lake Parquet files",
+        "Check active receipt and last update time",
+        "Inspect its stored cloud connection",
+        "Confirm it has a Master data label"
+      ],
+      "answer": 1,
+      "explain": "Why: Real-Time hub shows whether a stream is actively receiving data and when it last updated so you can judge production reliability. Why not: Delta Lake applies to OneLake tables; stored cloud connections apply to external shortcuts; Master data endorsement is not required for stream freshness."
+    },
+    {
+      "unit": "Unit 3: Discover streaming data in Real-Time hub",
+      "type": "single_mcq",
+      "q": "You locate a KQL table in Real-Time hub that tracks live order transactions and want to run ad-hoc queries against its time-based events right away. What should you open?",
+      "options": [
+        "Data Factory pipeline",
+        "SQL analytics endpoint",
+        "Internal OneLake shortcut",
+        "KQL queryset"
+      ],
+      "answer": 3,
+      "explain": "Why: In Real-Time hub, you can query a discovered KQL table directly using a KQL queryset. Why not: Data Factory pipelines orchestrate batch movement; the SQL analytics endpoint queries lakehouses and warehouses; shortcuts reference OneLake or external files rather than querying KQL tables."
+    },
+    {
+      "unit": "Unit 2: Discover and connect via OneLake catalog",
+      "type": "multi_select",
+      "q": "Your organization wants to ensure only authorized reviewers can apply high-trust endorsement badges in the OneLake catalog. Which two endorsement levels are restricted to authorized reviewers? (Choose two.)",
+      "options": [
+        "Promoted",
+        "Certified",
+        "Sensitivity label",
+        "Master data",
+        "Explore tab metadata"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explain": "Why: Both Certified and Master data endorsements can only be applied by authorized reviewers. Why not: Promoted can be applied by any user with write permissions; sensitivity labels and Explore tab metadata are not endorsement levels."
+    },
+    {
+      "unit": "Unit 2: Discover and connect via OneLake catalog",
+      "type": "multi_select",
+      "q": "You discovered trusted Fabric items in the OneLake catalog and want to avoid creating unnecessary shortcuts or copies. In which two scenarios should you connect directly instead of creating a shortcut? (Choose two.)",
+      "options": [
+        "Creating a semantic model on a lakehouse whose tables are already shaped properly",
+        "Joining tables from two different teams into a new curated lakehouse layer",
+        "Enriching OneLake tables with raw files stored in Amazon S3",
+        "Transforming cross-workspace tables before saving a combined layer",
+        "Building a report on a semantic model that already has the needed measures"
+      ],
+      "answer": [
+        0,
+        4
+      ],
+      "explain": "Why: Connecting directly is right when creating a semantic model from a ready lakehouse or warehouse, or building a report on a finished semantic model. Why not: Joining across teams, enriching with S3, and transforming tables into curated layers are shortcut use cases."
+    },
+    {
+      "unit": "Unit 3: Discover streaming data in Real-Time hub",
+      "type": "multi_select",
+      "q": "You found an actively running KQL table on Real-Time hub's Streaming data page and want to turn it into live operational insights. Which two actions can you take directly on that KQL table? (Choose two.)",
+      "options": [
+        "Create an internal shortcut directly from the KQL table",
+        "Ingest historical files into it via direct upload",
+        "Query the data directly using a KQL queryset",
+        "Create real-time dashboards from the table",
+        "Replicate its schema using database mirroring"
+      ],
+      "answer": [
+        2,
+        3
+      ],
+      "explain": "Why: For discovered KQL tables, Real-Time hub supports querying with a KQL queryset, creating real-time dashboards, and setting alerts. Why not: Shortcuts apply to eventstreams that write to a lakehouse; direct upload and database mirroring are OneLake batch/database paths."
+    },
+    {
+      "unit": "Unit 1: Understand OneLake",
+      "type": "multi_select",
+      "q": "You are explaining OneLake's storage architecture to new Fabric developers on your team. Which two statements accurately describe OneLake? (Choose two.)",
+      "options": [
+        "Every workspace writes its items to the same underlying OneLake storage",
+        "Each Fabric workload requires its own dedicated Azure storage account",
+        "Tables are stored in open Delta Lake format backed by Parquet files",
+        "Teams must copy tables into their workspace before seeing updates",
+        "Files in OneLake are restricted strictly to CSV and JSON formats"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: All workspaces store items in the same underlying OneLake storage, and tables use open Delta Lake (Parquet) format. Why not: OneLake eliminates separate storage accounts and duplicate copies; files in OneLake can be any format including images."
+    },
+    {
+      "unit": "Unit 2: Discover and connect via OneLake catalog",
+      "type": "build_list",
+      "q": "You need to find another team's OneLake data, confirm it fits your needs, and combine it with your lakehouse tables without duplicating data. Order the required steps.",
+      "options": [
+        "Verify endorsement status and query the item via the SQL analytics endpoint",
+        "Join the shortcut table with your local tables to build a curated layer",
+        "Search and filter accessible items on the OneLake catalog Explore tab",
+        "Create an internal shortcut to the source table inside your lakehouse"
+      ],
+      "answer": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "explain": "Why: First locate the item in the Explore tab, then evaluate its trust and fit with the SQL analytics endpoint, create an internal shortcut (requiring source read access), and finally join it into a curated layer."
+    },
+    {
+      "unit": "Unit 3: Discover streaming data in Real-Time hub",
+      "type": "build_list",
+      "q": "Order the technical flow for capturing streaming events and turning them into live visualizations in Real-Time Intelligence.",
+      "options": [
+        "Query the KQL table using a KQL queryset",
+        "Capture continuous events from Kafka or IoT devices in an eventstream",
+        "Create a real-time dashboard or set alerts on query results",
+        "Store the time-based events inside an eventhouse KQL database"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": "Why: Events first flow through an eventstream into an eventhouse KQL database before you can query the KQL table with a queryset and build dashboards or alerts from the results."
+    },
+    {
+      "unit": "Unit 1: Understand OneLake",
+      "type": "matching",
+      "q": "Match each OneLake ingestion path to how it brings data into Fabric.",
+      "options": [
+        "Mirroring -> Continuously replicates changes from databases like Azure SQL or Snowflake",
+        "Pipelines -> Orchestrates batch data movement and transformation via Data Factory",
+        "Dataflows -> Uses Power Query to connect, transform, and load data",
+        "Eventstreams -> Handles real-time data from IoT devices, apps, or change feeds"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Mirroring continuously replicates external databases; Pipelines orchestrate batch Data Factory workloads; Dataflows transform via Power Query; Eventstreams ingest real-time streams."
+    },
+    {
+      "unit": "Unit 2: Discover and connect via OneLake catalog",
+      "type": "matching",
+      "q": "Match each OneLake catalog endorsement or shortcut rule to who or what applies.",
+      "options": [
+        "Promoted -> Applied by any user with write permissions",
+        "Certified -> Applied by authorized reviewers for organizational quality standards",
+        "Master data -> Applied by authorized reviewers to authoritative data items only",
+        "External shortcut -> Authenticates using a stored cloud connection"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Promoted requires write permissions; Certified requires authorized reviewers; Master data adds the data-item-only restriction; external shortcuts use a stored cloud connection."
+    }
+  ]
+}
