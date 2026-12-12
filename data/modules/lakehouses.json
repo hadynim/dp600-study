@@ -1,0 +1,390 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 1: Describe lakehouse features and capabilities",
+      "q": "How does a Fabric lakehouse bridge data lakes and data warehouses?",
+      "a": "It brings database-like capabilities directly to data lake storage, avoiding separate systems across workloads."
+    },
+    {
+      "unit": "Unit 1: Describe lakehouse features and capabilities",
+      "q": "How do the Tables and Files folders in a lakehouse differ on schema enforcement and SQL queries?",
+      "a": "Tables store Delta Lake tables that enforce schemas and support SQL queries; Files hold native raw formats without schemas or direct SQL."
+    },
+    {
+      "unit": "Unit 1: Describe lakehouse features and capabilities",
+      "q": "What two components make up each Delta Lake table in OneLake?",
+      "a": "Parquet data files and a transaction log that tracks all changes."
+    },
+    {
+      "unit": "Unit 1: Describe lakehouse features and capabilities",
+      "q": "What does Delta Lake time travel enable?",
+      "a": "Querying previous versions of your data or rolling back changes using the transaction log."
+    },
+    {
+      "unit": "Unit 1: Describe lakehouse features and capabilities",
+      "q": "How do Delta Lake tables protect data integrity during concurrent writes?",
+      "a": "ACID transactions maintain consistency across simultaneous readers and writers, while schema enforcement prevents corrupt writes."
+    },
+    {
+      "unit": "Unit 1: Describe lakehouse features and capabilities",
+      "q": "When should you use workspace roles versus item-level sharing for a lakehouse?",
+      "a": "Use workspace roles for collaborators needing access to all workspace items; use item-level sharing for specific read-only needs like reporting."
+    },
+    {
+      "unit": "Unit 1: Describe lakehouse features and capabilities",
+      "q": "What granular access controls can you apply on a lakehouse's SQL analytics endpoint?",
+      "a": "Row-level security, column-level security, and schema-level permissions when tables are organized into schemas."
+    },
+    {
+      "unit": "Unit 1: Describe lakehouse features and capabilities",
+      "q": "Which data governance features can protect and extend a Fabric lakehouse?",
+      "a": "Sensitivity labels and integration with Microsoft Purview across your Fabric tenant."
+    },
+    {
+      "unit": "Unit 1: Describe lakehouse features and capabilities",
+      "q": "How do Fabric IQ data agents query well-structured lakehouse tables?",
+      "a": "They connect through the SQL analytics endpoint and translate natural-language questions into SQL queries.\n\nExam tip: Clear schemas and descriptive column names improve answer quality."
+    },
+    {
+      "unit": "Unit 2: Ingest and transform data in a lakehouse",
+      "q": "Are schemas enabled by default in a new Fabric lakehouse, and what is the default schema name?",
+      "a": "Yes, schemas are enabled by default and a schema named dbo is created automatically."
+    },
+    {
+      "unit": "Unit 2: Ingest and transform data in a lakehouse",
+      "q": "What four-part namespace syntax do schema-enabled lakehouses support for cross-workspace queries?",
+      "a": "workspace.lakehouse.schema.table."
+    },
+    {
+      "unit": "Unit 2: Ingest and transform data in a lakehouse",
+      "q": "How do Lakehouse explorer mode and SQL analytics endpoint mode differ?",
+      "a": "Lakehouse explorer manages files, tables, and uploads; SQL analytics endpoint runs read-only T-SQL queries, views, functions, and SQL security."
+    },
+    {
+      "unit": "Unit 2: Ingest and transform data in a lakehouse",
+      "q": "Can you modify underlying Delta table data through the SQL analytics endpoint?",
+      "a": "No. The SQL analytics endpoint is read-only for underlying data, though you can create views, functions, and SQL security."
+    },
+    {
+      "unit": "Unit 2: Ingest and transform data in a lakehouse",
+      "q": "Which file formats does the no-code Load to tables option support?",
+      "a": "Parquet and CSV files.\n\nExam tip: Load to tables lets you append or overwrite new or existing Delta tables."
+    },
+    {
+      "unit": "Unit 2: Ingest and transform data in a lakehouse",
+      "q": "Which programming languages do Fabric notebooks support for lakehouse transformations?",
+      "a": "PySpark, SQL, Scala, and R.\n\nExam tip: Copilot in notebooks can generate transformation code from natural language and explain existing Spark code."
+    },
+    {
+      "unit": "Unit 2: Ingest and transform data in a lakehouse",
+      "q": "When would a team pick Dataflows Gen2 versus Data Factory pipelines for lakehouse ETL?",
+      "a": "Pick Dataflows Gen2 for Power Query transformations familiar to Power BI or Excel users; pick pipelines for visual sequential or parallel orchestration."
+    },
+    {
+      "unit": "Unit 2: Ingest and transform data in a lakehouse",
+      "q": "How does OneLake authorize access through a shortcut to another OneLake location?",
+      "a": "OneLake checks your identity, so you must have read permissions at the target location."
+    },
+    {
+      "unit": "Unit 2: Ingest and transform data in a lakehouse",
+      "q": "What does a schema shortcut do, and which targets does it support?",
+      "a": "It maps an entire schema to a folder of Delta tables in another lakehouse or ADLS Gen2, appearing as local tables."
+    },
+    {
+      "unit": "Unit 2: Ingest and transform data in a lakehouse",
+      "q": "How can you browse and manage tables across multiple lakehouses side by side in Lakehouse explorer?",
+      "a": "Add reference lakehouses to the explorer pane."
+    },
+    {
+      "unit": "Unit 3: Query and analyze lakehouse data",
+      "q": "How is the SQL analytics endpoint created, and what are its main use cases?",
+      "a": "It is created automatically with every lakehouse for ad-hoc T-SQL queries, BI connections (Power BI, Excel, Azure Data Studio), and data validation."
+    },
+    {
+      "unit": "Unit 3: Query and analyze lakehouse data",
+      "q": "How does Lakehouse Query Explorer differ from the SQL analytics endpoint?",
+      "a": "Query Explorer runs Spark SQL inside Lakehouse explorer and can read and modify data, whereas the SQL endpoint runs read-only T-SQL."
+    },
+    {
+      "unit": "Unit 3: Query and analyze lakehouse data",
+      "q": "When should you use a Spark notebook instead of Lakehouse Query Explorer?",
+      "a": "When you need PySpark, Scala, R, reusable code, or scheduled execution.\n\nExam tip: Query Explorer supports cross-schema/lakehouse Spark SQL, multiple tabs, and inline charts."
+    },
+    {
+      "unit": "Unit 3: Query and analyze lakehouse data",
+      "q": "How can you manipulate lakehouse data using PySpark in a notebook?",
+      "a": "Run SQL via spark.sql() or use the Python DataFrame API with methods like df.select() and df.filter()."
+    },
+    {
+      "unit": "Unit 3: Query and analyze lakehouse data",
+      "q": "What are the two ways Power BI can connect to lakehouse data?",
+      "a": "Query the SQL analytics endpoint for ad-hoc exploration, or create a semantic model defining relationships, measures, and business logic."
+    },
+    {
+      "unit": "Unit 3: Query and analyze lakehouse data",
+      "q": "Which storage mode does Power BI use by default on a lakehouse semantic model?",
+      "a": "Direct Lake mode."
+    },
+    {
+      "unit": "Unit 3: Query and analyze lakehouse data",
+      "q": "How does Direct Lake mode keep reports fast and up to date?",
+      "a": "It reads directly from Delta Lake Parquet files without importing or copying data."
+    },
+    {
+      "unit": "Unit 3: Query and analyze lakehouse data",
+      "q": "Why create SQL views in a lakehouse's SQL analytics endpoint?",
+      "a": "To store reusable query logic, apply business rules, simplify complex joins, and expose curated data for downstream consumers."
+    },
+    {
+      "unit": "Unit 3: Query and analyze lakehouse data",
+      "q": "How does Copilot assist with querying lakehouse data?",
+      "a": "Copilot generates T-SQL queries in the SQL endpoint and generates or explains PySpark and Spark SQL in notebooks."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 1: Describe lakehouse features and capabilities",
+      "type": "single_mcq",
+      "q": "You are designing a Fabric lakehouse that must keep incoming JSON payloads and scanned PDF documents in their native formats before any schema validation occurs. Where in the lakehouse should you store those items?",
+      "options": [
+        "Tables folder",
+        "Files folder",
+        "SQL analytics endpoint",
+        "Semantic model"
+      ],
+      "answer": 1,
+      "explain": "Why: The Files folder stores raw or semi-structured files like JSON and documents in their native format without enforcing a schema. Why not: Tables enforces Delta schemas; the SQL analytics endpoint and semantic model are query and modeling layers, not raw file storage."
+    },
+    {
+      "unit": "Unit 1: Describe lakehouse features and capabilities",
+      "type": "single_mcq",
+      "q": "An engineer accidentally overwrote a production Delta table in your lakehouse an hour ago, and you need to query the prior version or roll back the bad write. Which Delta Lake capability enables this?",
+      "options": [
+        "Schema enforcement",
+        "Item-level sharing",
+        "Sensitivity labels",
+        "Delta Lake time travel"
+      ],
+      "answer": 3,
+      "explain": "Why: Delta Lake time travel uses the transaction log to let you query previous versions or roll back changes. Why not: Schema enforcement blocks mismatched schemas on write; item-level sharing controls read access; sensitivity labels classify data."
+    },
+    {
+      "unit": "Unit 2: Ingest and transform data in a lakehouse",
+      "type": "single_mcq",
+      "q": "You create a new Fabric lakehouse with default settings and load your first table without specifying a custom schema name. Which schema is created automatically by default?",
+      "options": [
+        "dbo",
+        "sys",
+        "public",
+        "default"
+      ],
+      "answer": 0,
+      "explain": "Why: When you create a lakehouse, schemas are enabled by default and a schema named dbo is created automatically. Why not: sys, public, and default are not the automatic schema created in a Fabric lakehouse."
+    },
+    {
+      "unit": "Unit 2: Ingest and transform data in a lakehouse",
+      "type": "single_mcq",
+      "q": "You have a folder of clean CSV files already staged in Lakehouse explorer and want to turn them into a Delta table by appending to an existing table without writing any code. Which option should you use?",
+      "options": [
+        "Dataflows Gen2",
+        "Direct Lake mode",
+        "Load to tables",
+        "Schema shortcut"
+      ],
+      "answer": 2,
+      "explain": "Why: Load to tables is a no-code option in Lakehouse explorer for Parquet and CSV files that supports appending or overwriting tables. Why not: Dataflows Gen2 uses Power Query transforms; Direct Lake is a Power BI mode; schema shortcuts reference external Delta folders."
+    },
+    {
+      "unit": "Unit 2: Ingest and transform data in a lakehouse",
+      "type": "single_mcq",
+      "q": "Another team maintains a folder of Delta tables in Azure Data Lake Storage Gen2, and you want every table in that folder to appear as local tables inside a schema in your lakehouse without copying data. What should you create?",
+      "options": [
+        "Copy data pipeline activity",
+        "Schema shortcut",
+        "Reference lakehouse",
+        "SQL analytics endpoint view"
+      ],
+      "answer": 1,
+      "explain": "Why: A schema shortcut maps an entire schema to a folder of Delta tables in another lakehouse or ADLS Gen2 without copying. Why not: Copy data duplicates files; reference lakehouses browse items side by side; SQL views do not map external ADLS Gen2 folders as local tables."
+    },
+    {
+      "unit": "Unit 3: Query and analyze lakehouse data",
+      "type": "single_mcq",
+      "q": "You are working inside Lakehouse explorer and want to run a quick Spark SQL statement that both reads and modifies lakehouse table data, complete with inline charts and no notebook creation. Which tool should you use?",
+      "options": [
+        "SQL analytics endpoint",
+        "Power BI Direct Lake model",
+        "Dataflows Gen2 editor",
+        "Lakehouse Query Explorer"
+      ],
+      "answer": 3,
+      "explain": "Why: Lakehouse Query Explorer provides an in-explorer Spark SQL editor that supports reading and modifying data with tabs and inline charts. Why not: The SQL analytics endpoint is read-only T-SQL; Direct Lake models report data; Dataflows Gen2 runs Power Query transforms."
+    },
+    {
+      "unit": "Unit 3: Query and analyze lakehouse data",
+      "type": "single_mcq",
+      "q": "Your team needs to run reusable PySpark and Scala transformations on a recurring schedule across multiple workspaces using the four-part namespace. Which tool should you choose?",
+      "options": [
+        "Spark notebook",
+        "Lakehouse Query Explorer",
+        "SQL analytics endpoint",
+        "Load to tables"
+      ],
+      "answer": 0,
+      "explain": "Why: Spark notebooks support PySpark, Scala, R, reusable code, scheduled execution, and four-part cross-workspace queries. Why not: Query Explorer lacks PySpark/Scala and scheduling; the SQL endpoint is read-only T-SQL; Load to tables only loads CSV or Parquet without code."
+    },
+    {
+      "unit": "Unit 3: Query and analyze lakehouse data",
+      "type": "single_mcq",
+      "q": "You build a semantic model on top of your lakehouse tables so business users get fast Power BI reports that always reflect current data without importing or copying tables. Which mode does Power BI use by default?",
+      "options": [
+        "SQL analytics endpoint view",
+        "Copy data pipeline",
+        "Direct Lake mode",
+        "Lakehouse Query Explorer"
+      ],
+      "answer": 2,
+      "explain": "Why: Power BI uses Direct Lake mode by default on lakehouse semantic models, reading Delta Lake Parquet files directly without copying. Why not: SQL views, pipelines, and Query Explorer are not Power BI semantic model storage modes."
+    },
+    {
+      "unit": "Unit 1: Describe lakehouse features and capabilities",
+      "type": "multi_select",
+      "q": "You are explaining why structured analytics assets belong in the lakehouse Tables folder rather than the Files folder. Which two capabilities apply specifically to the Tables folder? (Choose two.)",
+      "options": [
+        "Enforces schemas and guarantees ACID transactions",
+        "Stores images and documents in native format",
+        "Bypasses schema validation for raw staging",
+        "Supports T-SQL queries via the SQL analytics endpoint",
+        "Prevents Power BI from connecting directly"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explain": "Why: Tables contain Delta Lake tables that enforce schemas, guarantee ACID transactions, and support SQL queries through the SQL analytics endpoint. Why not: Storing native images/documents and bypassing schema validation describe the Files folder; Tables are directly accessible in Power BI."
+    },
+    {
+      "unit": "Unit 1: Describe lakehouse features and capabilities",
+      "type": "multi_select",
+      "q": "You have centralized sensitive sales and HR data in a lakehouse and need granular SQL security to control what specific users see when querying via T-SQL. Which two security controls does the SQL analytics endpoint support? (Choose two.)",
+      "options": [
+        "Workspace Admin role assignment",
+        "Row-level security",
+        "Delta Lake time travel",
+        "Load to tables overwrite",
+        "Column-level security"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "explain": "Why: The SQL analytics endpoint supports row-level security and column-level security to restrict rows and columns per user in SQL queries. Why not: Workspace Admin grants full workspace access rather than granular SQL filtering; time travel and Load to tables are not security controls."
+    },
+    {
+      "unit": "Unit 2: Ingest and transform data in a lakehouse",
+      "type": "multi_select",
+      "q": "You open your lakehouse in SQL analytics endpoint mode to prepare curated datasets for report authors. Which two actions can you perform in this mode? (Choose two.)",
+      "options": [
+        "Create SQL views and functions",
+        "Modify underlying Delta table data directly",
+        "Apply row-level and column-level SQL security",
+        "Upload local CSV files into the Files folder",
+        "Add reference lakehouses for file management"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: In the read-only SQL analytics endpoint, you can create views and functions and apply SQL security. Why not: The SQL endpoint cannot modify underlying data; uploading files and adding reference lakehouses are Lakehouse explorer actions."
+    },
+    {
+      "unit": "Unit 3: Query and analyze lakehouse data",
+      "type": "multi_select",
+      "q": "You are deciding between Lakehouse Query Explorer and a Spark notebook for a new analytics task. Which two requirements mean you should choose a Spark notebook instead? (Choose two.)",
+      "options": [
+        "Running an ad-hoc Spark SQL query with an inline chart",
+        "Testing a cross-schema join in a quick query tab",
+        "Running scheduled data engineering workflows",
+        "Loading a Parquet folder via a no-code menu",
+        "Writing reusable code in PySpark, Scala, or R"
+      ],
+      "answer": [
+        2,
+        4
+      ],
+      "explain": "Why: Notebooks are required when workflows need scheduled execution or reusable code in PySpark, Scala, or R. Why not: Inline charts and quick cross-schema Spark SQL tabs are supported by Query Explorer; no-code Parquet loading uses Load to tables."
+    },
+    {
+      "unit": "Unit 2: Ingest and transform data in a lakehouse",
+      "type": "build_list",
+      "q": "You are building an end-to-end flow from raw CSV files to a Power BI report on a lakehouse. Order the required steps.",
+      "options": [
+        "Transform the staged files using a Spark notebook or Dataflows Gen2",
+        "Build Power BI reports on a semantic model using Direct Lake mode",
+        "Upload raw CSV files into the lakehouse Files folder",
+        "Load the transformed results into Delta tables in the Tables folder"
+      ],
+      "answer": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "explain": "Why: Raw files first land in the Files folder, get transformed by a notebook or Dataflows Gen2, load into Delta tables in Tables, and then power Direct Lake semantic models and reports."
+    },
+    {
+      "unit": "Unit 3: Query and analyze lakehouse data",
+      "type": "build_list",
+      "q": "You want to organize lakehouse tables by business domain and serve curated, secured SQL views to Excel and Power BI analysts. Order the required steps.",
+      "options": [
+        "Create SQL views and apply SQL security in the SQL analytics endpoint",
+        "Create a lakehouse in a Fabric-enabled workspace",
+        "Connect Power BI or Excel to the SQL analytics endpoint to query the views",
+        "Load Delta tables into a domain schema such as sales"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": "Why: Create the lakehouse first, load Delta tables into a domain schema, define reusable views and SQL security in the SQL analytics endpoint, and then connect BI tools to query them."
+    },
+    {
+      "unit": "Unit 1: Describe lakehouse features and capabilities",
+      "type": "matching",
+      "q": "Match each lakehouse access or shortcut option to its role.",
+      "options": [
+        "Workspace roles -> Grants collaborators access to all items in the workspace",
+        "Item-level sharing -> Grants read-only access to a specific lakehouse",
+        "Schema-level permissions -> Controls SQL access across tables grouped by business domain",
+        "Schema shortcut -> Maps an entire schema to Delta tables in another lakehouse or ADLS Gen2"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Workspace roles cover the entire workspace; item-level sharing scopes read-only access; schema permissions govern domain schemas; schema shortcuts map external Delta table folders."
+    },
+    {
+      "unit": "Unit 3: Query and analyze lakehouse data",
+      "type": "matching",
+      "q": "Match each lakehouse query or analytics option to its defining capability.",
+      "options": [
+        "SQL analytics endpoint -> Runs read-only T-SQL queries and hosts views and SQL security",
+        "Lakehouse Query Explorer -> Runs Spark SQL in the explorer to read and modify lakehouse data",
+        "Spark notebook -> Supports PySpark, Scala, R, and scheduled execution",
+        "Direct Lake semantic model -> Reads Delta Parquet files directly for Power BI without importing"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: The SQL endpoint serves read-only T-SQL; Query Explorer runs read/write Spark SQL; notebooks handle PySpark/Scala/R and scheduling; Direct Lake reads Delta Parquet without import."
+    }
+  ]
+}
