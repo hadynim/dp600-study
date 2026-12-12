@@ -110,6 +110,43 @@ function flashView(m,cards){
   page(backBtn(`#/module/${m.id}`,'Back to module'),el('h1','',m.title),scene,info,acts);
 }
 
+const checker=()=>{const w=el('div','actions'),c=btn('Check',null);c.disabled=true;w.style.justifyContent='flex-start';w.append(c);return[c,w]};
+const lock=x=>{x.disabled=true;x.style.animationDelay='0ms'};
+function qSingle(q,box,finish){
+  const opts=q.options.map((o,k)=>{const b=rise(el('button','opt',o),k+2);b.type='button';
+    b.onclick=()=>{opts.forEach((x,jx)=>{lock(x);if(jx===q.answer)x.classList.add('ok')});
+      if(k!==q.answer)b.classList.add('bad');finish(k===q.answer)};return b});
+  box.append(...opts);
+}
+function qMulti(q,box,finish){
+  const sel=new Set(),[chk,w]=checker();
+  const opts=q.options.map((o,k)=>{const b=rise(el('button','opt',o),k+2);b.type='button';
+    b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('pick',sel.has(k));chk.disabled=sel.size!==q.answer.length};return b});
+  chk.onclick=()=>{opts.forEach((x,jx)=>{lock(x);x.classList.remove('pick');if(q.answer.includes(jx))x.classList.add('ok');else if(sel.has(jx))x.classList.add('bad')});
+    w.remove();finish(sel.size===q.answer.length&&q.answer.every(a=>sel.has(a)))};
+  box.append(...opts,w);
+}
+function qBuild(q,box,finish){
+  const seq=[],[chk,w]=checker();let opts=[];
+  const refresh=()=>{opts.forEach((b,k)=>{const p=seq.indexOf(k);b.classList.toggle('pick',p>=0);b.dataset.n=p>=0?p+1:''});chk.disabled=seq.length!==q.options.length};
+  opts=q.options.map((o,k)=>{const b=rise(el('button','opt step',o),k+2);b.type='button';b.dataset.n='';
+    b.onclick=()=>{const p=seq.indexOf(k);if(p>=0)seq.splice(p,1);else seq.push(k);refresh()};return b});
+  chk.onclick=()=>{opts.forEach(x=>lock(x));seq.forEach((k,p)=>opts[k].classList.add(q.answer[p]===k?'ok':'bad'));w.remove();
+    finish(seq.every((k,p)=>k===q.answer[p]),'Correct order: '+q.answer.map((k,p)=>`${p+1}) ${q.options[k]}`).join('  '))};
+  box.append(...opts,w);
+}
+function qMatch(q,box,finish){
+  const pairs=q.options.map(o=>o.split(' -> ')),picks=[],[chk,w]=checker();
+  const targets=pairs.map(p=>p[1]).sort(()=>Math.random()-.5);
+  const rows=pairs.map((p,k)=>{const r=rise(el('div','match'),k+2),sel=document.createElement('select');
+    sel.setAttribute('aria-label',p[0]);sel.append(new Option('Choose...',''));targets.forEach(t=>sel.append(new Option(t,t)));
+    sel.onchange=()=>{picks[k]=sel.value;chk.disabled=pairs.some((_,jx)=>!picks[jx])};
+    r.append(el('span','',p[0]),sel);return r});
+  chk.onclick=()=>{let ok=true;rows.forEach((r,k)=>{r.querySelector('select').disabled=true;const g=picks[k]===pairs[k][1];ok=ok&&g;r.classList.add(g?'ok':'bad')});
+    w.remove();finish(ok,'Correct matches: '+pairs.map(p=>`${p[0]} \u2192 ${p[1]}`).join('; '))};
+  box.append(...rows,w);
+}
+
 function quizView(title,back,all){
   const box=el('div','quiz'),bar=el('div','bar'),s=el('span'),top=el('div','qtop');
   bar.append(s);top.append(backBtn(back,'Back'),bar);
@@ -131,15 +168,17 @@ function quizView(title,back,all){
       return}
     const q=cur[i];
     box.append(rise(el('p','muted',`${title}, question ${i+1} of ${cur.length}`)),rise(el('h2','q',q.q),1));
-    const opts=q.options.map((o,k)=>{const b=rise(el('button','opt',o),k+2);b.type='button';
-      b.onclick=()=>{const right=k===q.answer;
-        opts.forEach((x,j)=>{x.disabled=true;x.style.animationDelay='0ms';if(j===q.answer)x.classList.add('ok')});
-        if(right)score++;else{b.classList.add('bad');missed.push(q)}
-        const sh=el('div',`sheet ${right?'good':'wrong'}`),inn=el('div','in');
-        inn.append(el('h3','',right?'Correct!':'Not quite'),el('p','',q.explain||''),btn(i+1<cur.length?'Continue':'See score',()=>{i++;step()}));
-        sh.append(inn);box.append(sh);sh.scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'})};
-      return b});
-    box.append(...opts);
+    const type=q.type||'single_mcq';
+    const hint={multi_select:`Choose ${Array.isArray(q.answer)?q.answer.length:2}.`,build_list:'Tap the steps in the correct order.',matching:'Match each item to its target.'}[type];
+    if(hint)box.append(rise(el('p','tag',hint),1));
+    const finish=(right,extra)=>{
+      if(right)score++;else missed.push(q);
+      const sh=el('div',`sheet ${right?'good':'wrong'}`),inn=el('div','in');
+      inn.append(el('h3','',right?'Correct!':'Not quite'));
+      if(extra)inn.append(el('p','',extra));
+      inn.append(el('p','',q.explain||''),btn(i+1<cur.length?'Continue':'See score',()=>{i++;step()}));
+      sh.append(inn);box.append(sh);sh.scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'})};
+    ({multi_select:qMulti,build_list:qBuild,matching:qMatch}[type]||qSingle)(q,box,finish);
   };
   step();
   page(top,box);

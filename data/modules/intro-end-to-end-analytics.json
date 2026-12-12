@@ -1,48 +1,380 @@
 {
   "flashcards": [
-    {"unit":"Unit 1: OneLake","q":"Where is all data in Microsoft Fabric stored?","a":"In OneLake, in a single open format that every analytics engine in the platform can access."},
-    {"unit":"Unit 1: OneLake","q":"What Azure storage service is OneLake built on?","a":"Azure Data Lake Storage Gen2 (ADLS Gen2)."},
-    {"unit":"Unit 1: OneLake","q":"In what format do Fabric analytical engines write tabular data to OneLake?","a":"Delta-parquet, and all engines interact with the format seamlessly.\n\nExam tip: OneLake also supports Parquet, CSV, and JSON, but tabular output from Fabric engines is delta-parquet."},
-    {"unit":"Unit 1: OneLake","q":"What is a OneLake shortcut?","a":"A reference to files or storage locations in OneLake or external sources, giving access to existing data without copying it.\n\nExam tip: Because nothing is copied, Fabric stays in sync with the source."},
-    {"unit":"Unit 1: OneLake","q":"Which three external sources does the module name as shortcut examples?","a":"Azure Data Lake Storage, Amazon S3, and Dataverse."},
-    {"unit":"Unit 1: OneLake","q":"Why can Copilot and data agents use the same governed data as your reports, without separate preparation pipelines?","a":"All Fabric workloads store data in OneLake in an open format, so AI capabilities access the same governed data."},
-    {"unit":"Unit 1: Workspaces","q":"What is a Fabric workspace?","a":"A logical container that organizes and manages data, reports, and other assets, with its own set of permissions."},
-    {"unit":"Unit 1: Administration","q":"Where is Fabric administration centralized?","a":"In the Admin portal.\n\nExam tip: There you manage groups and permissions, configure data sources and gateways, monitor usage, and reach the admin APIs and SDKs."},
-    {"unit":"Unit 1: Administration","q":"What does the OneLake catalog help you do for governance?","a":"Analyze, monitor, and maintain governance, with guidance on sensitivity labels, item metadata, and data refresh status."},
-    {"unit":"Unit 2: Roles","q":"Which role curates data assets in lakehouses, ensures data quality, and enables self-service analytics?","a":"Analytics engineers.\n\nExam tip: They bridge data engineering and analysis, and create Power BI semantic models."},
-    {"unit":"Unit 2: Roles","q":"Which Fabric feature do data engineers use to automate and schedule loading data into OneLake?","a":"Pipelines."},
-    {"unit":"Unit 2: Roles","q":"Which mode lets data analysts connect directly to OneLake and reduce downstream transformations?","a":"Direct Lake mode.\n\nExam tip: Analysts transform data upstream using dataflows."},
-    {"unit":"Unit 2: Roles","q":"Which languages do Fabric data science notebooks support?","a":"Python and Spark.\n\nExam tip: Models can be operationalized and deployed through integration with Azure Machine Learning."},
-    {"unit":"Unit 2: Roles","q":"How can low-to-no-code users perform simple ETL without relying on data engineers?","a":"By using dataflows."},
-    {"unit":"Unit 3: Enable Fabric","q":"Which three roles does the module name for enabling Fabric in an organization?","a":"Fabric administrator, Power Platform administrator, and Global administrator.\n\nExam tip: A Global administrator has implicit Fabric admin rights."},
-    {"unit":"Unit 3: Enable Fabric","q":"Where do admins enable Fabric?","a":"In the Admin portal > Tenant settings in the Power BI service."},
-    {"unit":"Unit 3: Enable Fabric","q":"For whom can Fabric be enabled?","a":"The entire organization, or specific Microsoft 365 or Microsoft Entra security groups.\n\nExam tip: Admins can also delegate this ability at the capacity level."},
-    {"unit":"Unit 3: Workspaces","q":"What are the four workspace roles?","a":"Admin, contributor, member, and viewer.\n\nExam tip: These apply to all items in a workspace. For more granular access, use item-level permissions."},
-    {"unit":"Unit 3: Workspaces","q":"Which items do you see in the OneLake catalog?","a":"Only items that have been shared with you."},
-    {"unit":"Unit 3: Workloads","q":"Which Fabric workload creates lakehouses?","a":"Data Engineering."},
-    {"unit":"Unit 3: Workloads","q":"Which Fabric workload ingests, transforms, and orchestrates data?","a":"Data Factory."},
-    {"unit":"Unit 3: Workloads","q":"Which Fabric workload processes, monitors, and analyzes streaming data?","a":"Real-Time Intelligence."},
-    {"unit":"Unit 3: Workloads","q":"Which Fabric workload detects trends, identifies outliers, and predicts values using machine learning?","a":"Data Science."},
-    {"unit":"Unit 3: Workloads","q":"Which architecture does Fabric support to allow decentralized data ownership with centralized governance?","a":"Data mesh."},
-    {"unit":"Unit 3: AI","q":"What is the core item of Fabric IQ (preview)?","a":"The ontology, which defines business concepts, relationships, and rules so AI agents can reason in business language."},
-    {"unit":"Unit 3: AI","q":"Which IQ workload connects structured and unstructured data across Azure, SharePoint, OneLake, and the web?","a":"Foundry IQ.\n\nExam tip: Fabric IQ models business data; Work IQ captures collaboration signals."},
-    {"unit":"Unit 3: AI","q":"Which IQ workload captures collaboration signals from documents, meetings, chats, and workflows?","a":"Work IQ."},
-    {"unit":"Unit 3: AI","q":"What do Fabric data agents do?","a":"They provide conversational interfaces that translate natural-language questions into structured queries across lakehouses, warehouses, and semantic models."},
-    {"unit":"Unit 3: AI","q":"Into which query language does Copilot translate questions for real-time analysis?","a":"Kusto Query Language (KQL)."},
-    {"unit":"Unit 3: AI","q":"Is Copilot in Fabric enabled by default, and how can admins control it?","a":"Yes, it is enabled by default. Admins can disable it in Admin portal > Tenant settings, or control access by security group or capacity."}
+    {
+      "unit": "Unit 1: Explore end-to-end analytics with Microsoft Fabric",
+      "q": "What kind of platform is Microsoft Fabric, and where do all its analytics engines store data?",
+      "a": "A unified SaaS platform where every analytics engine stores data in a single open format inside OneLake."
+    },
+    {
+      "unit": "Unit 1: Explore end-to-end analytics with Microsoft Fabric",
+      "q": "What Azure storage foundation is OneLake built on?",
+      "a": "Azure Data Lake Storage Gen2 (ADLS Gen2)."
+    },
+    {
+      "unit": "Unit 1: Explore end-to-end analytics with Microsoft Fabric",
+      "q": "Which format do Fabric analytical engines write for tabular data in OneLake?",
+      "a": "Delta-parquet, allowing all Fabric engines to interact with tables without copying.\n\nExam tip: OneLake also supports Parquet, CSV, and JSON."
+    },
+    {
+      "unit": "Unit 1: Explore end-to-end analytics with Microsoft Fabric",
+      "q": "What is a OneLake shortcut, and which external sources are mentioned for it?",
+      "a": "A no-copy reference to files or storage in OneLake, Azure Data Lake Storage, Amazon S3, or Dataverse.\n\nExam tip: Because data is not copied, Fabric stays in sync with the source."
+    },
+    {
+      "unit": "Unit 1: Explore end-to-end analytics with Microsoft Fabric",
+      "q": "Why can Copilot and data agents use the same data as reports without separate preparation pipelines?",
+      "a": "All Fabric workloads store governed data in OneLake using an open format that AI tools access directly."
+    },
+    {
+      "unit": "Unit 1: Explore end-to-end analytics with Microsoft Fabric",
+      "q": "What do Fabric workspaces provide for managing assets and code?",
+      "a": "Logical containers with isolated permissions, configurable compute settings for performance and cost, and Git integration for version control."
+    },
+    {
+      "unit": "Unit 1: Explore end-to-end analytics with Microsoft Fabric",
+      "q": "Where is Microsoft Fabric administration centralized, and what can you automate there?",
+      "a": "In the Admin portal, where you manage groups, gateways, and monitoring, and access admin APIs and SDKs."
+    },
+    {
+      "unit": "Unit 1: Explore end-to-end analytics with Microsoft Fabric",
+      "q": "What governance details does the OneLake catalog help you monitor?",
+      "a": "Sensitivity labels, item metadata, and data refresh status, along with improvement actions."
+    },
+    {
+      "unit": "Unit 2: Explore data teams and Microsoft Fabric",
+      "q": "Which tools do data engineers use in Fabric to load and transform data in OneLake?",
+      "a": "Pipelines for scheduled orchestration, lakehouses storing Delta-Parquet, and notebooks for complex scripting."
+    },
+    {
+      "unit": "Unit 2: Explore data teams and Microsoft Fabric",
+      "q": "How do analytics engineers bridge data engineering and analysis in Fabric?",
+      "a": "They curate lakehouse data assets, maintain data quality, enable self-service analytics, and build Power BI semantic models."
+    },
+    {
+      "unit": "Unit 2: Explore data teams and Microsoft Fabric",
+      "q": "How do data analysts connect directly to OneLake to minimize downstream transformations?",
+      "a": "By using Direct Lake mode.\n\nExam tip: Analysts also use dataflows for upstream transformations."
+    },
+    {
+      "unit": "Unit 2: Explore data teams and Microsoft Fabric",
+      "q": "Which languages do Fabric data science notebooks support, and how are models deployed?",
+      "a": "Python and Spark, with Azure Machine Learning integration to operationalize and deploy models.\n\nExam tip: Model predictions can ground Copilot and AI agents."
+    },
+    {
+      "unit": "Unit 2: Explore data teams and Microsoft Fabric",
+      "q": "How can low-to-no-code users perform simple ETL and explore data in Fabric?",
+      "a": "They discover datasets in the OneLake catalog, run dataflows for ETL, use Power BI templates, and query with Copilot."
+    },
+    {
+      "unit": "Unit 2: Explore data teams and Microsoft Fabric",
+      "q": "Which two team contributions most directly prepare Fabric data for accurate Copilot and AI agent answers?",
+      "a": "Clean, governed OneLake data from data engineers and consistent semantic models from analytics engineers."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "q": "Which three administrator roles can enable Microsoft Fabric for an organization?",
+      "a": "Fabric administrator, Power Platform administrator, and Global administrator.\n\nExam tip: Global administrators have implicit Fabric admin rights."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "q": "Where do admins enable Fabric, and how narrowly can they scope access?",
+      "a": "In Admin portal > Tenant settings (Power BI service) for the entire org, specific M365/Entra security groups, or delegated at capacity level.\n\nExam tip: Orgs without Fabric or Power BI can use a free trial."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "q": "What are the four workspace roles in Microsoft Fabric?",
+      "a": "Admin, contributor, member, and viewer.\n\nExam tip: Workspace roles apply to all items; use item-level permissions for granular access."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "q": "What does the data lineage view inside a workspace show?",
+      "a": "A visual view of data flow and dependencies across items."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "q": "Which items are visible when you browse the OneLake catalog?",
+      "a": "Only items that have been shared with you.\n\nExam tip: You can filter by workspace, domain, default category, keyword, or item type."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "q": "Which architecture does Fabric support for decentralized ownership alongside centralized governance?",
+      "a": "A data mesh architecture, which removes the need for direct Azure resource access."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "q": "Which three existing Microsoft tools have capabilities integrated into Microsoft Fabric?",
+      "a": "Power BI, Azure Synapse Analytics, and Azure Data Factory."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "q": "What is the core item of the Fabric IQ (preview) workload?",
+      "a": "An ontology, which defines business concepts, relationships, and rules so AI agents reason in business language."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "q": "How do Foundry IQ and Work IQ differ from Fabric IQ?",
+      "a": "Foundry IQ connects enterprise knowledge across Azure, SharePoint, OneLake, and the web; Work IQ captures collaboration signals.\n\nExam tip: Fabric IQ models OneLake and Power BI business data."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "q": "What do Fabric data agents do?",
+      "a": "They translate natural-language questions into structured queries across lakehouses, warehouses, semantic models, and Fabric IQ ontologies."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "q": "How does Copilot assist in Real-Time Intelligence and Data Factory?",
+      "a": "It translates natural-language questions into KQL for real-time analysis and generates transformation code with plain-language explanations in Data Factory."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "q": "Is Copilot in Microsoft Fabric enabled by default, and how can admins restrict it?",
+      "a": "Yes, it is enabled by default. Admins can disable it in Admin portal > Tenant settings or limit it by security group or capacity."
+    }
   ],
   "quiz": [
-    {"unit":"Unit 1: OneLake","q":"Which Azure storage service is OneLake built on?","options":["Azure Files","Azure Data Lake Storage Gen2","Azure SQL Database","Azure Synapse Analytics"],"answer":1,"explain":"Why: OneLake is built on Azure Data Lake Storage Gen2 (ADLS Gen2). Why not: A) Azure Files is not named as OneLake's foundation. C) Azure SQL Database is a relational service, not a data lake. D) Synapse capabilities were integrated into Fabric, but OneLake is not built on it."},
-    {"unit":"Unit 1: OneLake","q":"In which format do Fabric analytical engines write tabular data to OneLake?","options":["CSV","JSON","Plain Parquet without a Delta layer","Delta-parquet"],"answer":3,"explain":"Why: Fabric engines write tabular data in delta-parquet and all engines read it seamlessly. Why not: A) and B) CSV and JSON are supported formats, but not what engines write for tabular data. C) Parquet alone is close, but the engines use delta-parquet."},
-    {"unit":"Unit 1: OneLake","q":"Why can Copilot and data agents work with the same governed data as your reports, without separate data preparation pipelines?","options":["All Fabric workloads store data in OneLake in an open format","Fabric copies data into a separate AI store every night","Copilot reads each source system directly and bypasses governance","Data agents can only use data inside Power BI semantic models"],"answer":0,"explain":"Why: Because every workload stores data in OneLake in an open format, AI uses the same governed data. Why not: B) No separate AI copy is described. C) Governed OneLake data is what AI uses, not ungoverned sources. D) Agents query lakehouses, warehouses, and semantic models."},
-    {"unit":"Unit 1: OneLake","q":"Analysts need data that lives in an Amazon S3 bucket inside Fabric. You must avoid duplicating the data and keep it consistent with the source. What should you create?","options":["A pipeline that copies the data into a lakehouse","A dataflow that loads the data nightly","A shortcut to the S3 location","A new workspace for the S3 data"],"answer":2,"explain":"Why: A shortcut references external storage such as Amazon S3 without copying, so Fabric stays in sync with the source. Why not: A) and B) Both copy data and create duplicates. D) A workspace is only a logical container and does not connect to S3."},
-    {"unit":"Unit 1: Administration","q":"Where do administrators manage groups and permissions, configure data sources and gateways, and monitor usage and performance?","options":["Workspace settings","The OneLake catalog","A Data Factory pipeline","The Admin portal"],"answer":3,"explain":"Why: Fabric administration is centralized in the Admin portal. Why not: A) Workspace settings configure a single workspace. B) The OneLake catalog helps discover data and review governance status. C) Pipelines orchestrate data movement, not administration."},
-    {"unit":"Unit 2: Roles","q":"Which role curates data assets in lakehouses, ensures data quality, enables self-service analytics, and creates Power BI semantic models?","options":["Data engineer","Analytics engineer","Data scientist","Citizen developer"],"answer":1,"explain":"Why: Analytics engineers bridge data engineering and analysis by doing exactly this. Why not: A) Data engineers ingest, transform, and load data. C) Data scientists build and test machine learning models. D) Citizen developers discover curated datasets and build simple reports."},
-    {"unit":"Unit 2: Roles","q":"A data analyst wants to build Power BI reports with minimal downstream transformations by connecting directly to OneLake. What should they use?","options":["Direct Lake mode","A pipeline that copies the data to a separate reporting database","A notebook that exports the data to CSV files","An Azure Machine Learning model"],"answer":0,"explain":"Why: Direct Lake mode lets analysts connect directly to OneLake and reduces downstream transformations. Why not: B) Copying data adds movement instead of removing it. C) Exporting to CSV adds an extra step. D) Azure Machine Learning is used to operationalize data science models."},
-    {"unit":"Unit 3: Enable Fabric","q":"Your organization has never used Fabric or Power BI. You want to explore Fabric features before committing. What can you do?","options":["Create a workspace first, because no enablement is needed","Deploy Azure Synapse Analytics and migrate later","Sign up for a free Fabric trial","Enable Fabric from the OneLake catalog"],"answer":2,"explain":"Why: Organizations not using Fabric or Power BI can sign up for a free Fabric trial. Why not: A) Fabric must be enabled for the organization first. B) Synapse is unrelated to the trial. D) Fabric is enabled in the Admin portal > Tenant settings, not the OneLake catalog."},
-    {"unit":"Unit 3: Workspaces","q":"Which statement about workspace roles is correct?","options":["Roles apply to individual items and cannot be combined with item-level permissions","There are four roles that apply to all items; use item-level permissions for finer control","There are three roles: admin, editor, and viewer","Roles are intended for granular per-item access control"],"answer":1,"explain":"Why: The four roles (admin, contributor, member, viewer) apply to all workspace items and should be reserved for collaboration. Why not: A) Roles apply workspace-wide. C) The roles are admin, contributor, member, and viewer. D) Granular access is handled with item-level permissions."},
-    {"unit":"Unit 3: Workloads","q":"You need to process, monitor, and analyze streaming data. Which Fabric workload should you use?","options":["Data Factory","Data Science","Data Warehouse","Real-Time Intelligence"],"answer":3,"explain":"Why: Real-Time Intelligence processes, monitors, and analyzes streaming data. Why not: A) Data Factory ingests, transforms, and orchestrates data. B) Data Science detects trends and predicts values with machine learning. C) Data Warehouse combines multiple sources in a traditional warehouse."},
-    {"unit":"Unit 3: AI","q":"What is the core item of Fabric IQ (preview), and what does it define?","options":["A data agent, which translates questions into structured queries","A shortcut, which references external storage without copying","An ontology, which defines business concepts, relationships, and rules for AI agents","A lakehouse, which stores tabular data in delta-parquet"],"answer":2,"explain":"Why: The ontology is Fabric IQ's core item and lets agents reason using business language. Why not: A) Data agents are conversational interfaces, not the core item. B) Shortcuts are OneLake references. D) Lakehouses store data and are a Data Engineering item."},
-    {"unit":"Unit 3: AI","q":"You need AI agents to access permission-aware enterprise knowledge from structured and unstructured data across Azure, SharePoint, OneLake, and the web. Which workload provides this?","options":["Foundry IQ","Fabric IQ","Work IQ","Fabric data agents"],"answer":0,"explain":"Why: Foundry IQ connects structured and unstructured data across those sources with permission-aware knowledge. Why not: B) Fabric IQ models business data such as ontologies and semantic models. C) Work IQ captures collaboration signals from documents, meetings, and chats. D) Data agents translate natural-language questions into queries over your data."}
+    {
+      "unit": "Unit 1: Explore end-to-end analytics with Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer designing a solution where Data Engineering, Data Warehouse, and Power BI all read the same tables without file conversion or copying. Which format do Fabric analytical engines write to OneLake for tabular data?",
+      "options": [
+        "Plain CSV format",
+        "Delta-parquet format",
+        "Standard Parquet format",
+        "Unstructured JSON format"
+      ],
+      "answer": 1,
+      "explain": "Why: Fabric analytical engines write tabular data in delta-parquet format so every engine interacts seamlessly. Why not: Plain CSV, Standard Parquet, and JSON are supported in OneLake, but they are not the tabular format Fabric engines write."
+    },
+    {
+      "unit": "Unit 1: Explore end-to-end analytics with Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "Your analytics team needs to analyze product telemetry stored in an existing Amazon S3 bucket. You must avoid duplicating the data and ensure Fabric stays in sync with S3. What should you create?",
+      "options": [
+        "A Data Factory pipeline that copies files nightly",
+        "A dataflow that extracts data into a warehouse",
+        "A OneLake shortcut to the Amazon S3 bucket",
+        "A dedicated workspace with custom Spark settings"
+      ],
+      "answer": 2,
+      "explain": "Why: OneLake shortcuts reference external locations such as Amazon S3 without copying, keeping Fabric synchronized with the source. Why not: A pipeline and a dataflow both duplicate data; a dedicated workspace only isolates assets and settings without linking external S3 storage."
+    },
+    {
+      "unit": "Unit 1: Explore end-to-end analytics with Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "You are reviewing data governance across your Fabric tenant and need visibility into sensitivity labels, item metadata, and data refresh status along with recommended improvements. Where should you look?",
+      "options": [
+        "The OneLake catalog",
+        "The Admin portal",
+        "Workspace Git integration",
+        "Workspace data lineage view"
+      ],
+      "answer": 0,
+      "explain": "Why: The OneLake catalog provides governance guidance covering sensitivity labels, item metadata, and refresh status. Why not: The Admin portal manages tenant settings, groups, and gateways; Git integration tracks code history; lineage view shows data flow and dependencies."
+    },
+    {
+      "unit": "Unit 2: Explore data teams and Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "A data analyst on your team wants to build interactive Power BI reports by connecting directly to OneLake data so they can cut down on downstream transformations. Which capability should they use?",
+      "options": [
+        "Notebook exports to CSV files",
+        "Scheduled Data Factory copy pipelines",
+        "Azure Machine Learning model endpoints",
+        "Direct Lake mode in Power BI"
+      ],
+      "answer": 3,
+      "explain": "Why: Direct Lake mode lets analysts connect directly to OneLake and cut down on downstream transformations. Why not: CSV exports add extra steps; pipelines are used by data engineers to load OneLake; Azure Machine Learning endpoints deploy ML models rather than Power BI reports."
+    },
+    {
+      "unit": "Unit 2: Explore data teams and Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "Your organization wants someone to bridge data engineering and analysis by curating lakehouse data assets, ensuring data quality, and building Power BI semantic models for self-service analytics. Which role fits best?",
+      "options": [
+        "Data engineer",
+        "Analytics engineer",
+        "Data scientist",
+        "Citizen developer"
+      ],
+      "answer": 1,
+      "explain": "Why: Analytics engineers curate lakehouse assets, maintain data quality, enable self-service analytics, and create Power BI semantic models. Why not: Data engineers ingest and load raw data; data scientists build ML models; citizen developers use existing datasets and templates for simple reports."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "Your organization does not currently use Microsoft Fabric or Power BI, and leadership wants to evaluate Fabric capabilities before purchasing. What should you recommend?",
+      "options": [
+        "Assign every employee the Workspace Admin role",
+        "Configure a Git integration branch in Workspace settings",
+        "Sign up for a free Microsoft Fabric trial",
+        "Enable Direct Lake mode inside a lakehouse"
+      ],
+      "answer": 2,
+      "explain": "Why: Organizations not using Fabric or Power BI can sign up for a free Fabric trial to explore features. Why not: Workspace roles, Git integration, and Direct Lake all require an active Fabric environment first."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "You collaborate with colleagues in a shared workspace, but a specific warehouse should only be accessible to finance leads rather than everyone in the workspace. What should you do?",
+      "options": [
+        "Configure item-level permissions on that warehouse",
+        "Assign all workspace users the Viewer role",
+        "Filter the OneLake catalog by domain",
+        "Disable OneDrive access in Workspace settings"
+      ],
+      "answer": 0,
+      "explain": "Why: Workspace roles apply to every item in a workspace, so granular access requires item-level permissions. Why not: Assigning Viewer still grants read access across all workspace items; catalog filtering only narrows search results; OneDrive access does not restrict warehouse permissions."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "You are building an AI agent that needs permission-aware access to both structured and unstructured enterprise knowledge across Azure, SharePoint, OneLake, and the web. Which IQ workload should you use?",
+      "options": [
+        "Fabric IQ",
+        "Work IQ",
+        "Real-Time Intelligence",
+        "Foundry IQ"
+      ],
+      "answer": 3,
+      "explain": "Why: Foundry IQ connects structured and unstructured data across Azure, SharePoint, OneLake, and the web with permission-aware access. Why not: Fabric IQ models business data with ontologies and graphs; Work IQ captures collaboration signals; Real-Time Intelligence handles streaming data."
+    },
+    {
+      "unit": "Unit 1: Explore end-to-end analytics with Microsoft Fabric",
+      "type": "multi_select",
+      "q": "You are a Fabric administrator opening the Admin portal to oversee your organization's environment. Which two tasks can you perform directly in the Admin portal? (Choose two.)",
+      "options": [
+        "Manage groups and permissions",
+        "Write delta-parquet tables directly",
+        "Filter shared datasets by domain",
+        "Configure data sources and gateways",
+        "Build Power BI semantic models"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explain": "Why: The Admin portal lets administrators manage groups and permissions and configure data sources and gateways. Why not: Writing delta-parquet tables happens in compute engines; filtering shared datasets happens in the OneLake catalog; building semantic models is an analytics engineer task."
+    },
+    {
+      "unit": "Unit 2: Explore data teams and Microsoft Fabric",
+      "type": "multi_select",
+      "q": "A data scientist joins your Fabric team to develop predictive models whose outputs will also ground Copilot and AI agents. Which two capabilities does Fabric provide for their workflow? (Choose two.)",
+      "options": [
+        "Schedule pipelines for low-code ETL templates",
+        "Use integrated notebooks with Python and Spark",
+        "Disable Copilot globally in tenant settings",
+        "Configure domain filters in OneLake catalog",
+        "Integrate with Azure Machine Learning to deploy models"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "explain": "Why: Data scientists use integrated Python/Spark notebooks to build models and Azure Machine Learning integration to deploy them. Why not: Pipelines belong to data engineers' ingestion workflows; disabling Copilot and configuring catalog domains are admin and governance tasks."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "type": "multi_select",
+      "q": "You are configuring a newly created Fabric workspace for a data engineering project. Which two settings can you configure in Workspace settings? (Choose two.)",
+      "options": [
+        "Git integration for version control",
+        "Tenant-wide Fabric enablement for Entra groups",
+        "Spark workload settings for performance optimization",
+        "Access to Fabric admin APIs and SDKs",
+        "Foundry IQ connections to SharePoint sites"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: Workspace settings include Git integration for version control and Spark workload settings for performance optimization. Why not: Tenant-wide enablement and admin APIs/SDKs live in the Admin portal; Foundry IQ is a separate IQ workload, not a workspace setting."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "type": "multi_select",
+      "q": "Your team wants to speed up daily development across Data Engineering, Data Warehouse, and Real-Time Intelligence using Copilot in Fabric. Which two tasks can Copilot perform? (Choose two.)",
+      "options": [
+        "Operationalize ML models in Azure Machine Learning",
+        "Assign granular item-level permissions in workspaces",
+        "Translate natural-language questions into KQL queries",
+        "Create OneLake shortcuts to Amazon S3 storage",
+        "Generate SQL queries and notebook code suggestions"
+      ],
+      "answer": [
+        2,
+        4
+      ],
+      "explain": "Why: Copilot translates questions into KQL for real-time analysis, generates SQL queries, and provides notebook code suggestions. Why not: Deploying ML models uses Azure Machine Learning integration; assigning permissions and creating shortcuts are configuration tasks rather than Copilot features."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "type": "build_list",
+      "q": "Your company is adopting Microsoft Fabric from scratch. Order the required steps to go from organization setup to creating workload items.",
+      "options": [
+        "Create a workspace",
+        "Create items using Fabric workloads",
+        "Enable Fabric in Admin portal > Tenant settings",
+        "Discover shared data in the OneLake catalog"
+      ],
+      "answer": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "explain": "Why: An admin must enable Fabric for the organization before users can create workspaces, discover available data in the OneLake catalog, and create items with Fabric workloads."
+    },
+    {
+      "unit": "Unit 2: Explore data teams and Microsoft Fabric",
+      "type": "build_list",
+      "q": "Order the collaborative analytics workflow across roles in Microsoft Fabric from raw ingestion to business reporting.",
+      "options": [
+        "Analytics engineers curate lakehouse assets and create Power BI semantic models",
+        "Data engineers ingest data into OneLake using Pipelines",
+        "Data analysts connect via Direct Lake mode to build interactive Power BI reports",
+        "Data engineers store the ingested tables in lakehouses as Delta-Parquet"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": "Why: Data engineers first ingest and store Delta-Parquet tables in lakehouses, analytics engineers then curate assets and build semantic models, and data analysts finally connect via Direct Lake for reporting."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "type": "matching",
+      "q": "Match each Microsoft IQ workload or Fabric AI capability to its primary purpose.",
+      "options": [
+        "Fabric IQ -> Organizes business data with ontologies, semantic models, and graphs",
+        "Foundry IQ -> Connects permission-aware knowledge across Azure, SharePoint, OneLake, and the web",
+        "Work IQ -> Captures collaboration signals from documents, meetings, chats, and workflows",
+        "Fabric data agents -> Translates natural-language questions into structured queries across Fabric sources"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Fabric IQ models business data; Foundry IQ bridges enterprise knowledge sources; Work IQ captures collaboration context; Fabric data agents convert natural language into structured queries."
+    },
+    {
+      "unit": "Unit 3: Enable and use Microsoft Fabric",
+      "type": "matching",
+      "q": "Match each Microsoft Fabric workload to what it is designed to do.",
+      "options": [
+        "Data Engineering -> Creates lakehouses and operationalizes workflows to transform data",
+        "Data Factory -> Ingests, transforms, and orchestrates data",
+        "Real-Time Intelligence -> Processes, monitors, and analyzes streaming data",
+        "Databases -> Inserts, queries, and extracts data in managed databases"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Data Engineering handles lakehouses and workflows; Data Factory orchestrates ingestion and transformation; Real-Time Intelligence analyzes streams; Databases manages transactional insert, query, and extract operations."
+    }
   ]
 }

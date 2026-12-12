@@ -72,3 +72,12 @@ a.tile:active{transform:translateY(2px);border-bottom-width:3px}
 .btn.small{padding:calc(.5rem - 2px) calc(1rem - 2px);font-size:.9rem;border-radius:14px}
 .btn.small:not(.ghost){padding:.5rem 1rem}
 .tile .actions{margin-top:0;justify-content:flex-start;gap:.6rem}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.opt.pick:not(.ok):not(.bad){border-color:var(--accent)}
+.opt.step{position:relative;padding-left:3.4rem}
+.opt.step::before{content:attr(data-n);position:absolute;left:1rem;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.opt.step.pick::before{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.match{display:flex;flex-direction:column;gap:.5rem;margin:.7rem 0;padding:1rem 1.2rem;background:var(--surface);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;font-weight:700}
+.match select{font:inherit;font-weight:700;padding:.65rem .8rem;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--text)}
+.match.ok{border-color:var(--ok);background:var(--okbg)}
+.match.bad{border-color:var(--bad);background:var(--badbg)}
