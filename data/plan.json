@@ -1,0 +1,921 @@
+[
+ {
+  "id": "day-0",
+  "title": "Before you start",
+  "sections": [
+   {
+    "id": "day-0-s1",
+    "title": "Setup",
+    "items": [
+     {
+      "id": "plan-day-0-1-1",
+      "text": "Download the Adventure Works DW 2020 sample from aka.ms/dax-docs-samples.",
+      "url": "https://aka.ms/dax-docs-samples"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "day-1",
+  "title": "Day 1: Data stores and OneLake",
+  "sections": [
+   {
+    "id": "day-1-s1",
+    "title": "Study",
+    "items": [
+     {
+      "id": "plan-day-1-1-1",
+      "text": "Introduction to end-to-end analytics",
+      "url": "#/module/intro-end-to-end-analytics"
+     },
+     {
+      "id": "plan-day-1-1-2",
+      "text": "Discover and connect to data in OneLake",
+      "url": "#/module/discover-onelake"
+     },
+     {
+      "id": "plan-day-1-1-3",
+      "text": "Get started with lakehouses",
+      "url": "#/module/lakehouses"
+     },
+     {
+      "id": "plan-day-1-1-4",
+      "text": "Choose data stores in Fabric",
+      "url": "#/module/choose-data-stores"
+     }
+    ]
+   },
+   {
+    "id": "day-1-s2",
+    "title": "Lab",
+    "items": [
+     {
+      "id": "plan-day-1-2-1",
+      "text": "Do the lakehouse lab (30 min).",
+      "url": "https://learn.microsoft.com/training/modules/get-started-lakehouses/5-exercise-lakehouse/"
+     },
+     {
+      "id": "plan-day-1-2-2",
+      "text": "Do the pipeline lab from the GitHub labs.",
+      "url": "https://microsoftlearning.github.io/mslearn-fabric/"
+     },
+     {
+      "id": "plan-day-1-2-3",
+      "text": "Write a one-page table: lakehouse vs warehouse vs eventhouse, plus shortcut vs mirroring vs copy vs pipeline vs dataflow."
+     }
+    ]
+   },
+   {
+    "id": "day-1-s3",
+    "title": "Code: T-SQL SELECT, WHERE, GROUP BY, joins",
+    "items": [
+     {
+      "id": "plan-day-1-3-1",
+      "text": "List customers from one country, sorted by name."
+     },
+     {
+      "id": "plan-day-1-3-2",
+      "text": "Count orders per customer."
+     },
+     {
+      "id": "plan-day-1-3-3",
+      "text": "Total sales per product category."
+     },
+     {
+      "id": "plan-day-1-3-4",
+      "text": "Customers who never ordered (LEFT JOIN)."
+     },
+     {
+      "id": "plan-day-1-3-5",
+      "text": "Top 5 products by quantity sold."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "day-2",
+  "title": "Day 2: Warehouse and T-SQL ⚠️",
+  "sections": [
+   {
+    "id": "day-2-s1",
+    "title": "Study",
+    "items": [
+     {
+      "id": "plan-day-2-1-1",
+      "text": "Get started with data warehouses",
+      "url": "#/module/data-warehouses"
+     },
+     {
+      "id": "plan-day-2-1-2",
+      "text": "Transform data using T-SQL",
+      "url": "#/module/t-sql"
+     }
+    ]
+   },
+   {
+    "id": "day-2-s2",
+    "title": "Lab",
+    "items": [
+     {
+      "id": "plan-day-2-2-1",
+      "text": "Do the T-SQL exercise at the end of the module (about 45 min).",
+      "url": "https://learn.microsoft.com/training/modules/fabric-transform-data-tsql/6-exercise/"
+     },
+     {
+      "id": "plan-day-2-2-2",
+      "text": "Write one view and one stored procedure from scratch."
+     },
+     {
+      "id": "plan-day-2-2-3",
+      "text": "Do one select, filter, and aggregate in the visual query editor."
+     }
+    ]
+   },
+   {
+    "id": "day-2-s3",
+    "title": "Code: T-SQL CTEs, ROW_NUMBER, LAG",
+    "items": [
+     {
+      "id": "plan-day-2-3-1",
+      "text": "Customers with total sales above the average (CTE)."
+     },
+     {
+      "id": "plan-day-2-3-2",
+      "text": "Each customer's latest order (`ROW_NUMBER`)."
+     },
+     {
+      "id": "plan-day-2-3-3",
+      "text": "Rank products by sales within each category."
+     },
+     {
+      "id": "plan-day-2-3-4",
+      "text": "Days since each customer's previous order (`LAG`)."
+     },
+     {
+      "id": "plan-day-2-3-5",
+      "text": "A view of monthly sales, then query it."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "day-3",
+  "title": "Day 3: Dimensional models, dataflows, notebooks",
+  "sections": [
+   {
+    "id": "day-3-s1",
+    "title": "Study",
+    "items": [
+     {
+      "id": "plan-day-3-1-1",
+      "text": "Design dimensional models",
+      "url": "#/module/dimensional-models"
+     },
+     {
+      "id": "plan-day-3-1-2",
+      "text": "Transform data using Dataflows Gen2",
+      "url": "#/module/dataflows-gen2"
+     },
+     {
+      "id": "plan-day-3-1-3",
+      "text": "Transform data using notebooks",
+      "url": "#/module/notebooks"
+     }
+    ]
+   },
+   {
+    "id": "day-3-s2",
+    "title": "Lab",
+    "items": [
+     {
+      "id": "plan-day-3-2-1",
+      "text": "Build a star schema in your warehouse.",
+      "url": "https://learn.microsoft.com/training/modules/design-dimensional-models-fabric/6-exercise/"
+     },
+     {
+      "id": "plan-day-3-2-2",
+      "text": "Do the Dataflows Gen2 lab from the GitHub labs and check query folding.",
+      "url": "https://microsoftlearning.github.io/mslearn-fabric/"
+     },
+     {
+      "id": "plan-day-3-2-3",
+      "text": "Remove duplicates and fix nulls in both T-SQL and PySpark."
+     }
+    ]
+   },
+   {
+    "id": "day-3-s3",
+    "title": "Code: T-SQL COALESCE, dedupe, MERGE",
+    "items": [
+     {
+      "id": "plan-day-3-3-1",
+      "text": "Replace null countries with 'Unknown'."
+     },
+     {
+      "id": "plan-day-3-3-2",
+      "text": "Find duplicate customers by name."
+     },
+     {
+      "id": "plan-day-3-3-3",
+      "text": "Delete duplicates, keeping the lowest ID."
+     },
+     {
+      "id": "plan-day-3-3-4",
+      "text": "`MERGE` a staging table into `Customers`."
+     },
+     {
+      "id": "plan-day-3-3-5",
+      "text": "A stored procedure that does the load with a parameter."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "day-4",
+  "title": "Day 4: KQL and Real-Time Intelligence ⚠️",
+  "sections": [
+   {
+    "id": "day-4-s1",
+    "title": "Study",
+    "items": [
+     {
+      "id": "plan-day-4-1-1",
+      "text": "Write your first query with KQL",
+      "url": "https://learn.microsoft.com/training/modules/write-first-query-kusto-query-language/"
+     },
+     {
+      "id": "plan-day-4-1-2",
+      "text": "KQL tutorial",
+      "url": "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/tutorial"
+     },
+     {
+      "id": "plan-day-4-1-3",
+      "text": "Get started with Real-Time Intelligence",
+      "url": "#/module/real-time-intelligence"
+     },
+     {
+      "id": "plan-day-4-1-4",
+      "text": "Real-Time hub",
+      "url": "https://learn.microsoft.com/en-us/fabric/real-time-hub/real-time-hub-overview"
+     }
+    ]
+   },
+   {
+    "id": "day-4-s2",
+    "title": "Lab",
+    "items": [
+     {
+      "id": "plan-day-4-2-1",
+      "text": "Do the RTI lab on GitHub.",
+      "url": "https://microsoftlearning.github.io/mslearn-fabric/"
+     },
+     {
+      "id": "plan-day-4-2-2",
+      "text": "Create an Eventhouse, enable OneLake availability, and find a stream in the Real-Time hub."
+     }
+    ]
+   },
+   {
+    "id": "day-4-s3",
+    "title": "Code: KQL where, project, extend, summarize + bin()",
+    "items": [
+     {
+      "id": "plan-day-4-3-1",
+      "text": "10 rows with only State, EventType, DamageProperty."
+     },
+     {
+      "id": "plan-day-4-3-2",
+      "text": "Distinct event types."
+     },
+     {
+      "id": "plan-day-4-3-3",
+      "text": "Texas floods, sorted by start time."
+     },
+     {
+      "id": "plan-day-4-3-4",
+      "text": "Add a Duration column."
+     },
+     {
+      "id": "plan-day-4-3-5",
+      "text": "Events per month with `bin(StartTime, 30d)`."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "day-5",
+  "title": "Day 5: DAX core ⚠️",
+  "sections": [
+   {
+    "id": "day-5-s1",
+    "title": "Study",
+    "items": [
+     {
+      "id": "plan-day-5-1-1",
+      "text": "Create DAX calculations in semantic models",
+      "url": "#/module/dax-calculations"
+     },
+     {
+      "id": "plan-day-5-1-2",
+      "text": "dax.guide: look up each function as you use it.",
+      "url": "https://dax.guide/"
+     }
+    ]
+   },
+   {
+    "id": "day-5-s2",
+    "title": "Lab",
+    "items": [
+     {
+      "id": "plan-day-5-2-1",
+      "text": "Write 5 measures that use variables and CALCULATE."
+     },
+     {
+      "id": "plan-day-5-2-2",
+      "text": "Write 3 iterator measures with SUMX and check each result in the DAX query view."
+     }
+    ]
+   },
+   {
+    "id": "day-5-s3",
+    "title": "Code: DAX variables, CALCULATE, SUMX",
+    "items": [
+     {
+      "id": "plan-day-5-3-1",
+      "text": "Total sales measure."
+     },
+     {
+      "id": "plan-day-5-3-2",
+      "text": "Sales for one category with `CALCULATE`."
+     },
+     {
+      "id": "plan-day-5-3-3",
+      "text": "Sales as a percent of all products (`VAR` + `ALL`)."
+     },
+     {
+      "id": "plan-day-5-3-4",
+      "text": "Quantity × unit price per row with `SUMX`."
+     },
+     {
+      "id": "plan-day-5-3-5",
+      "text": "Average sales per customer with `AVERAGEX`."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "day-6",
+  "title": "Day 6: Semantic model design and Direct Lake ⚠️",
+  "sections": [
+   {
+    "id": "day-6-s1",
+    "title": "Study",
+    "items": [
+     {
+      "id": "plan-day-6-1-1",
+      "text": "Design semantic models for scale",
+      "url": "#/module/models-for-scale"
+     },
+     {
+      "id": "plan-day-6-1-2",
+      "text": "How Direct Lake works",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works"
+     },
+     {
+      "id": "plan-day-6-1-3",
+      "text": "Direct Lake overview",
+      "url": "https://learn.microsoft.com/fabric/get-started/direct-lake-overview"
+     }
+    ]
+   },
+   {
+    "id": "day-6-s2",
+    "title": "Lab",
+    "items": [
+     {
+      "id": "plan-day-6-2-1",
+      "text": "Build a Direct Lake model, then trigger fallback to DirectQuery."
+     },
+     {
+      "id": "plan-day-6-2-2",
+      "text": "Build Import, DirectQuery, and Dual tables, one composite model, and one bridge/many-to-many relationship."
+     },
+     {
+      "id": "plan-day-6-2-3",
+      "text": "Do one hands-on pass of the large model format and OneLake integration."
+     },
+     {
+      "id": "plan-day-6-2-4",
+      "text": "Table: Import vs DirectQuery vs Dual vs Direct Lake on OneLake vs Direct Lake on SQL endpoint."
+     }
+    ]
+   },
+   {
+    "id": "day-6-s3",
+    "title": "Code: KQL join, union, top, distinct",
+    "items": [
+     {
+      "id": "plan-day-6-3-1",
+      "text": "Top 5 states by total damage."
+     },
+     {
+      "id": "plan-day-6-3-2",
+      "text": "Join to a `datatable` of State → Region, count per region."
+     },
+     {
+      "id": "plan-day-6-3-3",
+      "text": "Union Texas and Florida events, count by type."
+     },
+     {
+      "id": "plan-day-6-3-4",
+      "text": "Top 3 event types per state."
+     },
+     {
+      "id": "plan-day-6-3-5",
+      "text": "Distinct states per event type."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "day-7",
+  "title": "Day 7: Performance, calculation groups, incremental refresh ⚠️🖥️",
+  "sections": [
+   {
+    "id": "day-7-s1",
+    "title": "Study",
+    "items": [
+     {
+      "id": "plan-day-7-1-1",
+      "text": "Optimize semantic model performance",
+      "url": "#/module/model-performance"
+     },
+     {
+      "id": "plan-day-7-1-2",
+      "text": "Calculation groups in Power BI Desktop",
+      "url": "https://learn.microsoft.com/power-bi/transform-model/calculation-groups"
+     },
+     {
+      "id": "plan-day-7-1-3",
+      "text": "Incremental refresh",
+      "url": "https://learn.microsoft.com/power-bi/connect-data/incremental-refresh-overview"
+     },
+     {
+      "id": "plan-day-7-1-4",
+      "text": "XMLA partitions",
+      "url": "https://learn.microsoft.com/power-bi/connect-data/incremental-refresh-xmla"
+     }
+    ]
+   },
+   {
+    "id": "day-7-s2",
+    "title": "Lab",
+    "items": [
+     {
+      "id": "plan-day-7-2-1",
+      "text": "Use Performance Analyzer and DAX Studio to find a slow visual or query.",
+      "url": "https://learn.microsoft.com/training/modules/optimize-semantic-model-performance/7-exercise/"
+     },
+     {
+      "id": "plan-day-7-2-2",
+      "text": "🖥️ Build a calculation group, a field parameter, and a dynamic format string with Tabular Editor 2."
+     },
+     {
+      "id": "plan-day-7-2-3",
+      "text": "🖥️ Configure incremental refresh with RangeStart and RangeEnd."
+     },
+     {
+      "id": "plan-day-7-2-4",
+      "text": "Week 1 review: redo every problem you got wrong or looked up."
+     }
+    ]
+   },
+   {
+    "id": "day-7-s3",
+    "title": "Code: DAX SUMMARIZECOLUMNS, ADDCOLUMNS, TREATAS",
+    "items": [
+     {
+      "id": "plan-day-7-3-1",
+      "text": "Sales by year and category (`SUMMARIZECOLUMNS`)."
+     },
+     {
+      "id": "plan-day-7-3-2",
+      "text": "Add a margin column to products (`ADDCOLUMNS`)."
+     },
+     {
+      "id": "plan-day-7-3-3",
+      "text": "Top 10 customers by sales."
+     },
+     {
+      "id": "plan-day-7-3-4",
+      "text": "Filter by a list of product keys (`TREATAS`)."
+     },
+     {
+      "id": "plan-day-7-3-5",
+      "text": "Remove blank-sales rows from a result."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "day-8",
+  "title": "Day 8: Semantic model and Fabric security 🖥️",
+  "sections": [
+   {
+    "id": "day-8-s1",
+    "title": "Study",
+    "items": [
+     {
+      "id": "plan-day-8-1-1",
+      "text": "Enforce semantic model security",
+      "url": "#/module/model-security"
+     },
+     {
+      "id": "plan-day-8-1-2",
+      "text": "Secure data access in Fabric",
+      "url": "#/module/secure-data-access"
+     }
+    ]
+   },
+   {
+    "id": "day-8-s2",
+    "title": "Lab",
+    "items": [
+     {
+      "id": "plan-day-8-2-1",
+      "text": "🖥️ Build RLS, OLS, and dynamic RLS and test with \"View as\". Do OLS in Tabular Editor 2.",
+      "url": "https://learn.microsoft.com/training/modules/enforce-semantic-model-security/5-exercise/"
+     },
+     {
+      "id": "plan-day-8-2-2",
+      "text": "Test workspace and item permissions, and OneLake file-level security, with a second account.",
+      "url": "https://learn.microsoft.com/training/modules/secure-data-access-in-fabric/5-exercise-secure-data-access/"
+     }
+    ]
+   },
+   {
+    "id": "day-8-s3",
+    "title": "Code: T-SQL window functions",
+    "items": [
+     {
+      "id": "plan-day-8-3-1",
+      "text": "Running total of sales by date."
+     },
+     {
+      "id": "plan-day-8-3-2",
+      "text": "Percent of total sales per category."
+     },
+     {
+      "id": "plan-day-8-3-3",
+      "text": "3-month moving average."
+     },
+     {
+      "id": "plan-day-8-3-4",
+      "text": "Top 2 products per category (`DENSE_RANK`)."
+     },
+     {
+      "id": "plan-day-8-3-5",
+      "text": "Each order vs the customer's average order value."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "day-9",
+  "title": "Day 9: Warehouse security and governance",
+  "sections": [
+   {
+    "id": "day-9-s1",
+    "title": "Study",
+    "items": [
+     {
+      "id": "plan-day-9-1-1",
+      "text": "Secure a Fabric data warehouse",
+      "url": "#/module/secure-warehouse"
+     },
+     {
+      "id": "plan-day-9-1-2",
+      "text": "Govern analytics data",
+      "url": "#/module/govern-analytics-data"
+     }
+    ]
+   },
+   {
+    "id": "day-9-s2",
+    "title": "Lab",
+    "items": [
+     {
+      "id": "plan-day-9-2-1",
+      "text": "Do the warehouse security lab: RLS, CLS, and a granular SQL permission.",
+      "url": "https://learn.microsoft.com/training/modules/secure-data-warehouse-in-microsoft-fabric/6-exercise-secure-data-warehouse/"
+     },
+     {
+      "id": "plan-day-9-2-2",
+      "text": "Apply a sensitivity label and endorse an item.",
+      "url": "https://learn.microsoft.com/training/modules/fabric-govern-analytics-data/5-exercise/"
+     }
+    ]
+   },
+   {
+    "id": "day-9-s3",
+    "title": "Code: KQL summarize and top",
+    "items": [
+     {
+      "id": "plan-day-9-3-1",
+      "text": "Average damage per event type, descending."
+     },
+     {
+      "id": "plan-day-9-3-2",
+      "text": "Events per state per year."
+     },
+     {
+      "id": "plan-day-9-3-3",
+      "text": "10 longest events."
+     },
+     {
+      "id": "plan-day-9-3-4",
+      "text": "Event types with total damage above one million."
+     },
+     {
+      "id": "plan-day-9-3-5",
+      "text": "Daily event count for one state over one month."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "day-10",
+  "title": "Day 10: Git and deployment pipelines ⚠️🖥️",
+  "sections": [
+   {
+    "id": "day-10-s1",
+    "title": "Study",
+    "items": [
+     {
+      "id": "plan-day-10-1-1",
+      "text": "Manage the semantic model development lifecycle",
+      "url": "#/module/model-lifecycle"
+     },
+     {
+      "id": "plan-day-10-1-2",
+      "text": "Fabric CI/CD overview",
+      "url": "https://learn.microsoft.com/en-us/fabric/cicd/cicd-overview"
+     }
+    ]
+   },
+   {
+    "id": "day-10-s2",
+    "title": "Lab",
+    "items": [
+     {
+      "id": "plan-day-10-2-1",
+      "text": "Connect a workspace to a GitHub repo and commit a change.",
+      "url": "https://learn.microsoft.com/training/modules/manage-semantic-model-lifecycle/7-exercise/"
+     },
+     {
+      "id": "plan-day-10-2-2",
+      "text": "🖥️ Create a Power BI Desktop project (.pbip) and look at the TMDL files."
+     },
+     {
+      "id": "plan-day-10-2-3",
+      "text": "Build a Dev → Test → Prod pipeline with one deployment rule.",
+      "url": "https://microsoftlearning.github.io/mslearn-fabric/Instructions/Labs/21-implement-cicd.html"
+     }
+    ]
+   },
+   {
+    "id": "day-10-s3",
+    "title": "Code: DAX time intelligence",
+    "items": [
+     {
+      "id": "plan-day-10-3-1",
+      "text": "Year-to-date sales."
+     },
+     {
+      "id": "plan-day-10-3-2",
+      "text": "Same period last year."
+     },
+     {
+      "id": "plan-day-10-3-3",
+      "text": "Year-over-year growth percent."
+     },
+     {
+      "id": "plan-day-10-3-4",
+      "text": "Rolling 3-month sales (`DATESINPERIOD`)."
+     },
+     {
+      "id": "plan-day-10-3-5",
+      "text": "Previous month's sales."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "day-11",
+  "title": "Day 11: XMLA, lineage, templates, AI-ready models 🖥️",
+  "sections": [
+   {
+    "id": "day-11-s1",
+    "title": "Study",
+    "items": [
+     {
+      "id": "plan-day-11-1-1",
+      "text": "Same lifecycle module as Day 10",
+      "url": "#/module/model-lifecycle"
+     },
+     {
+      "id": "plan-day-11-1-2",
+      "text": "Prepare AI-ready analytics data: skim only.",
+      "url": "#/path/ai-ready-data"
+     }
+    ]
+   },
+   {
+    "id": "day-11-s2",
+    "title": "Lab",
+    "items": [
+     {
+      "id": "plan-day-11-2-1",
+      "text": "Connect to a model through the XMLA endpoint with Tabular Editor or DAX Studio."
+     },
+     {
+      "id": "plan-day-11-2-2",
+      "text": "Run impact analysis and view lineage for a lakehouse, a warehouse, a dataflow, and a model."
+     },
+     {
+      "id": "plan-day-11-2-3",
+      "text": "🖥️ Export a .pbit and a .pbids, reopen them, and use a shared semantic model for a second report."
+     }
+    ]
+   },
+   {
+    "id": "day-11-s3",
+    "title": "Code: DAX WINDOW, OFFSET, INDEX",
+    "items": [
+     {
+      "id": "plan-day-11-3-1",
+      "text": "Running total by month (`WINDOW`)."
+     },
+     {
+      "id": "plan-day-11-3-2",
+      "text": "Previous month's sales (`OFFSET`)."
+     },
+     {
+      "id": "plan-day-11-3-3",
+      "text": "First month of each year (`INDEX`)."
+     },
+     {
+      "id": "plan-day-11-3-4",
+      "text": "Month-over-month change (`OFFSET`)."
+     },
+     {
+      "id": "plan-day-11-3-5",
+      "text": "3-month moving average (`WINDOW`)."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "day-12",
+  "title": "Day 12: Capstone build",
+  "sections": [
+   {
+    "id": "day-12-s1",
+    "title": "Capstone",
+    "items": [
+     {
+      "id": "plan-day-12-1-1",
+      "text": "Build with no instructions: lakehouse → warehouse → Direct Lake model → report."
+     },
+     {
+      "id": "plan-day-12-1-2",
+      "text": "Add security, Git, and a deployment pipeline."
+     },
+     {
+      "id": "plan-day-12-1-3",
+      "text": "Every time you get stuck, write down the step and the topic."
+     },
+     {
+      "id": "plan-day-12-1-4",
+      "text": "If you are stuck, check the GitHub labs repo.",
+      "url": "https://microsoftlearning.github.io/mslearn-fabric/"
+     }
+    ]
+   },
+   {
+    "id": "day-12-s2",
+    "title": "Code: redo one problem each",
+    "items": [
+     {
+      "id": "plan-day-12-2-1",
+      "text": "T-SQL: Day 2 #2"
+     },
+     {
+      "id": "plan-day-12-2-2",
+      "text": "KQL: Day 4 #5"
+     },
+     {
+      "id": "plan-day-12-2-3",
+      "text": "DAX: Day 5 #3"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "day-13",
+  "title": "Day 13: Redo key labs and flashcards",
+  "sections": [
+   {
+    "id": "day-13-s1",
+    "title": "Redo and review",
+    "items": [
+     {
+      "id": "plan-day-13-1-1",
+      "text": "Redo without instructions: Direct Lake fallback."
+     },
+     {
+      "id": "plan-day-13-1-2",
+      "text": "Redo without instructions: Git integration and deployment pipelines."
+     },
+     {
+      "id": "plan-day-13-1-3",
+      "text": "Redo without instructions: RLS in the model and in the warehouse."
+     },
+     {
+      "id": "plan-day-13-1-4",
+      "text": "Make Anki cards for data stores, storage modes, Direct Lake variants, and security layers."
+     },
+     {
+      "id": "plan-day-13-1-5",
+      "text": "Fix the gaps you wrote down during the capstone."
+     }
+    ]
+   },
+   {
+    "id": "day-13-s2",
+    "title": "Code: 5 minutes each, no lookup",
+    "items": [
+     {
+      "id": "plan-day-13-2-1",
+      "text": "T-SQL: Day 3 #4 and Day 8 #1"
+     },
+     {
+      "id": "plan-day-13-2-2",
+      "text": "KQL: Day 6 #2 and Day 9 #4"
+     },
+     {
+      "id": "plan-day-13-2-3",
+      "text": "DAX: Day 7 #4 and Day 10 #3"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "day-14",
+  "title": "Day 14: Practice and gate check",
+  "sections": [
+   {
+    "id": "day-14-s1",
+    "title": "Practice",
+    "items": [
+     {
+      "id": "plan-day-14-1-1",
+      "text": "Explain each decision table out loud: Direct Lake variants, storage modes, security layers, Git vs pipelines."
+     }
+    ]
+   },
+   {
+    "id": "day-14-s2",
+    "title": "Code: 1 new problem per language",
+    "items": [
+     {
+      "id": "plan-day-14-2-1",
+      "text": "T-SQL: top customer per country by total sales."
+     },
+     {
+      "id": "plan-day-14-2-2",
+      "text": "KQL: the month with the most events for each state."
+     },
+     {
+      "id": "plan-day-14-2-3",
+      "text": "DAX: sales of the top 3 categories as a percent of total."
+     }
+    ]
+   }
+  ]
+ }
+]

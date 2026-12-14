@@ -20,6 +20,9 @@ async function route(){
   const [,pg,id,sub]=location.hash.split('/');
   try{if(!PATHS.length)PATHS=await load('data/paths.json')}
   catch{page(el('p','',"Couldn't load data/paths.json. Serve the folder over http (for example: python -m http.server) instead of opening the file directly."));return}
+  if(pg==='plan'){const P=await load('data/plan.json').catch(()=>null);
+    if(!P){page(backBtn('#/','Back'),el('h1','','Study plan'),el('p','muted',"Couldn't load data/plan.json."));return}
+    const d=P.find(x=>x.id===id);return d?planDayView(d):planView(P)}
   if(pg==='labs'){const L=await load('data/labs.json').catch(()=>null);
     if(!L){page(backBtn('#/','Back'),el('h1','','Hands-on labs'),el('p','muted',"Couldn't load data/labs.json."));return}
     const g=L.find(x=>x.id===id);return g?labGroupView(g):labsView(L)}
@@ -32,10 +35,10 @@ async function route(){
     if(sub==='quiz'&&d?.quiz?.length)return quizView(f.m.title,`#/module/${id}`,d.quiz);
     return moduleView(f.p,f.m,d);
   }
-  home(await load('data/labs.json').catch(()=>null));
+  home(await load('data/labs.json').catch(()=>null),await load('data/plan.json').catch(()=>null));
 }
 
-function home(L){
+function home(L,P){
   const g=el('div','grid');
   PATHS.forEach((p,k)=>{const n=p.modules.filter(m=>isDone(m.id)).length;
     const a=rise(link(`#/path/${p.id}`,'tile'),k),pr=el('div','prog'),ps=el('span');
@@ -43,6 +46,8 @@ function home(L){
     a.append(el('h2','',p.title),pr);g.append(a)});
   if(L){const all=L.flatMap(x=>x.items),a=rise(link('#/labs','tile'),PATHS.length);
     a.append(el('h2','','Hands-on labs'),prog(all.filter(x=>isDone(x.id)).length,all.length));g.append(a)}
+  if(P){const all=P.flatMap(d=>d.sections.flatMap(s=>s.items)),a=rise(link('#/plan','tile'),PATHS.length+1);
+    a.append(el('h2','','14-day study plan'),prog(all.filter(x=>isDone(x.id)).length,all.length));g.append(a)}
   const ext=link(EXAM_PAGE,'','Open the exam page on Microsoft Learn');ext.target='_blank';ext.rel='noopener';
   page(el('h1','','DP-600 learning paths'),el('p','muted','Choose a learning path, then a module.'),ext,g);
 }
@@ -72,6 +77,33 @@ function labGroupView(g){
     acts.append(dn,go);c.append(el('span','tag',`Lab ${k+1}`),el('h2','',l.title),acts);
     paint();grid.append(c)});
   page(backBtn('#/labs','Back to hands-on labs'),el('h1','',g.title),grid);
+}
+
+const rich=(t,parent)=>{t.split('`').forEach((s,i)=>{if(s)parent.append(i%2?el('code','',s):document.createTextNode(s))});return parent};
+const dayStats=d=>{const it=d.sections.flatMap(s=>s.items);return[it.filter(x=>isDone(x.id)).length,it.length]};
+
+function planView(P){
+  const g=el('div','grid');
+  P.forEach((d,k)=>{const[n,t]=dayStats(d);const a=rise(link(`#/plan/${d.id}`,'tile'+(t&&n===t?' done':'')),Math.min(k,8));
+    a.append(el('h2','',d.title),prog(n,t));g.append(a)});
+  page(backBtn('#/','Back to learning paths'),el('h1','','14-day study plan'),el('p','muted','\u26A0\uFE0F = highest risk. \uD83D\uDDA5\uFE0F = needs your Windows VM.'),g);
+}
+
+function planDayView(d){
+  const stack=el('div','stack');
+  d.sections.forEach((s,k)=>{
+    const c=rise(el('div','tile sect'),k),cnt=el('span','tag'),list=el('div','checklist'),hd=el('div','shead');
+    const upd=()=>{cnt.textContent=`${s.items.filter(x=>isDone(x.id)).length} of ${s.items.length}`};
+    s.items.forEach(x=>{
+      const row=el('div','item'),cb=el('button','cb');cb.type='button';cb.setAttribute('role','checkbox');cb.setAttribute('aria-label',x.text);
+      const txt=x.url?link(x.url,'txt'):el('span','txt');
+      if(x.url&&!x.url.startsWith('#')){txt.target='_blank';txt.rel='noopener'}
+      rich(x.text,txt);
+      const paint=()=>{const v=isDone(x.id);cb.classList.toggle('on',v);cb.setAttribute('aria-checked',v);row.classList.toggle('done',v)};
+      cb.onclick=()=>{setDone(x.id,!isDone(x.id));paint();upd()};
+      paint();row.append(cb,txt);list.append(row)});
+    hd.append(el('h2','',s.title),cnt);upd();c.append(hd,list);stack.append(c)});
+  page(backBtn('#/plan','Back to study plan'),el('h1','',d.title),stack);
 }
 
 function moduleView(p,m,d){

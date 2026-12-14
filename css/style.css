@@ -81,3 +81,16 @@ a.tile:active{transform:translateY(2px);border-bottom-width:3px}
 .match select{font:inherit;font-weight:700;padding:.65rem .8rem;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--text)}
 .match.ok{border-color:var(--ok);background:var(--okbg)}
 .match.bad{border-color:var(--bad);background:var(--badbg)}
+.stack{display:grid;gap:1rem;margin-top:1.5rem}
+.tile.sect{justify-content:flex-start;min-height:0;gap:.9rem}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.checklist{display:grid;gap:.3rem}
+.item{display:flex;gap:.85rem;align-items:flex-start;padding:.4rem 0}
+.cb{flex:0 0 auto;width:28px;height:28px;margin-top:.1rem;padding:0;border:2px solid var(--line);border-bottom-width:4px;border-radius:50%;background:var(--surface);cursor:pointer;display:grid;place-items:center;color:transparent;font-weight:900;font-size:.9rem;transition:transform .2s var(--spring),background-color .2s}
+.cb::after{content:"\2713"}
+.cb:active{transform:scale(.88)}
+.cb.on{background:var(--accent);border-color:var(--accent-dark);color:var(--on);animation:pop .4s var(--spring)}
+.item .txt{flex:1;font-weight:700;color:var(--text);text-decoration:none}
+.item a.txt{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.item.done .txt{text-decoration:line-through;opacity:.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--line);padding:.1em .4em;border-radius:6px}
