@@ -21,7 +21,7 @@ async function route(){
   try{if(!PATHS.length)PATHS=await load('data/paths.json')}
   catch{page(el('p','',"Couldn't load data/paths.json. Serve the folder over http (for example: python -m http.server) instead of opening the file directly."));return}
   if(pg==='plan'){const P=await load('data/plan.json').catch(()=>null);
-    if(!P){page(backBtn('#/','Back'),el('h1','','Study plan'),el('p','muted',"Couldn't load data/plan.json."));return}
+    if(!P){page(backBtn('#/','Back'),el('h1','','Daily bonus tasks'),el('p','muted',"Couldn't load data/plan.json."));return}
     const d=P.find(x=>x.id===id);return d?planDayView(d):planView(P)}
   if(pg==='labs'){const L=await load('data/labs.json').catch(()=>null);
     if(!L){page(backBtn('#/','Back'),el('h1','','Hands-on labs'),el('p','muted',"Couldn't load data/labs.json."));return}
@@ -47,7 +47,7 @@ function home(L,P){
   if(L){const all=L.flatMap(x=>x.items),a=rise(link('#/labs','tile'),PATHS.length);
     a.append(el('h2','','Hands-on labs'),prog(all.filter(x=>isDone(x.id)).length,all.length));g.append(a)}
   if(P){const all=P.flatMap(d=>d.sections.flatMap(s=>s.items)),a=rise(link('#/plan','tile'),PATHS.length+1);
-    a.append(el('h2','','14-day study plan'),prog(all.filter(x=>isDone(x.id)).length,all.length));g.append(a)}
+    a.append(el('h2','','Daily bonus tasks'),prog(all.filter(x=>isDone(x.id)).length,all.length));g.append(a)}
   const ext=link(EXAM_PAGE,'','Open the exam page on Microsoft Learn');ext.target='_blank';ext.rel='noopener';
   page(el('h1','','DP-600 learning paths'),el('p','muted','Choose a learning path, then a module.'),ext,g);
 }
@@ -86,7 +86,7 @@ function planView(P){
   const g=el('div','grid');
   P.forEach((d,k)=>{const[n,t]=dayStats(d);const a=rise(link(`#/plan/${d.id}`,'tile'+(t&&n===t?' done':'')),Math.min(k,8));
     a.append(el('h2','',d.title),prog(n,t));g.append(a)});
-  page(backBtn('#/','Back to learning paths'),el('h1','','14-day study plan'),el('p','muted','\u26A0\uFE0F = highest risk. \uD83D\uDDA5\uFE0F = needs your Windows VM.'),g);
+  page(backBtn('#/','Back to learning paths'),el('h1','','Daily bonus tasks'),el('p','muted','\u26A0\uFE0F = highest risk. \uD83D\uDDA5\uFE0F = needs your Windows VM.'),g);
 }
 
 function planDayView(d){
@@ -103,7 +103,7 @@ function planDayView(d){
       cb.onclick=()=>{setDone(x.id,!isDone(x.id));paint();upd()};
       paint();row.append(cb,txt);list.append(row)});
     hd.append(el('h2','',s.title),cnt);upd();c.append(hd,list);stack.append(c)});
-  page(backBtn('#/plan','Back to study plan'),el('h1','',d.title),stack);
+  page(backBtn('#/plan','Back to daily bonus tasks'),el('h1','',d.title),stack);
 }
 
 function moduleView(p,m,d){
