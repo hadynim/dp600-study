@@ -1,6 +1,8 @@
 const app=document.getElementById('app'),cache={};let PATHS=[],onKey=null;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EXAM_PAGE='https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/?practice-assessment-type=certification';
+const BANK='https://www.secexams.com/exams/Microsoft/dp-600/view/';
+const PRACTICE=Array.from({length:15},(_,k)=>{const r=[[1,37],[38,74],[75,111]][k%3];return{id:`practice-day-${k+1}`,day:k+1,from:r[0],to:r[1]}});
 const anim=(e,k,d)=>calm?Promise.resolve():e.animate(k,{duration:d,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}).finished;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const link=(h,c,x)=>{const a=el('a',c,x);a.href=h;return a};
@@ -20,6 +22,7 @@ async function route(){
   const [,pg,id,sub]=location.hash.split('/');
   try{if(!PATHS.length)PATHS=await load('data/paths.json')}
   catch{page(el('p','',"Couldn't load data/paths.json. Serve the folder over http (for example: python -m http.server) instead of opening the file directly."));return}
+  if(pg==='practice')return practiceView();
   if(pg==='plan'){const P=await load('data/plan.json').catch(()=>null);
     if(!P){page(backBtn('#/','Back'),el('h1','','Daily bonus tasks'),el('p','muted',"Couldn't load data/plan.json."));return}
     const d=P.find(x=>x.id===id);return d?planDayView(d):planView(P)}
@@ -48,6 +51,8 @@ function home(L,P){
     a.append(el('h2','','Hands-on labs'),prog(all.filter(x=>isDone(x.id)).length,all.length));g.append(a)}
   if(P){const all=P.flatMap(d=>d.sections.flatMap(s=>s.items)),a=rise(link('#/plan','tile'),PATHS.length+1);
     a.append(el('h2','','Daily bonus tasks'),prog(all.filter(x=>isDone(x.id)).length,all.length));g.append(a)}
+  {const a=rise(link('#/practice','tile'),PATHS.length+2);
+    a.append(el('h2','','Exam Practice Questions'),prog(PRACTICE.filter(x=>isDone(x.id)).length,PRACTICE.length));g.append(a)}
   const ext=link(EXAM_PAGE,'','Open the exam page on Microsoft Learn');ext.target='_blank';ext.rel='noopener';
   page(el('h1','','DP-600 learning paths'),el('p','muted','Choose a learning path, then a module.'),ext,g);
 }
@@ -104,6 +109,18 @@ function planDayView(d){
       paint();row.append(cb,txt);list.append(row)});
     hd.append(el('h2','',s.title),cnt);upd();c.append(hd,list);stack.append(c)});
   page(backBtn('#/plan','Back to daily bonus tasks'),el('h1','',d.title),stack);
+}
+
+function practiceView(){
+  const bank=link(BANK,'btn','Questions bank');bank.target='_blank';bank.rel='noopener';
+  const acts=el('div','actions');acts.style.justifyContent='flex-start';acts.append(bank);
+  const g=el('div','grid');
+  PRACTICE.forEach((x,k)=>{
+    const c=rise(el('div','tile'),Math.min(k,8)),a=el('div','actions');
+    const dn=btn('',()=>{setDone(x.id,!isDone(x.id));paint()},'btn small ghost');
+    const paint=()=>{const v=isDone(x.id);c.classList.toggle('done',v);dn.textContent=v?'Done \u2713':'Mark as done'};
+    a.append(dn);c.append(el('span','tag',`Day ${x.day}`),el('h2','',`Questions ${x.from} - ${x.to}`),a);paint();g.append(c)});
+  page(backBtn('#/','Back to learning paths'),el('h1','','Exam Practice Questions'),el('p','muted','Work through the bank in 3-day cycles. Each day covers one third of the 111 questions.'),acts,g);
 }
 
 function moduleView(p,m,d){
