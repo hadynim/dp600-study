@@ -2,7 +2,8 @@ const app=document.getElementById('app'),cache={};let PATHS=[],onKey=null;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EXAM_PAGE='https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/?practice-assessment-type=certification';
 const BANK='https://www.secexams.com/exams/Microsoft/dp-600/view/';
-const PRACTICE=Array.from({length:15},(_,k)=>{const r=[[1,37],[38,74],[75,111]][k%3];return{id:`practice-day-${k+1}`,day:k+1,from:r[0],to:r[1]}});
+const days=(pre,rs)=>Array.from({length:15},(_,k)=>{const r=rs[k%3];return{id:`${pre}-day-${k+1}`,day:k+1,from:r[0],to:r[1]}});
+const PRACTICE=days('practice',[[1,37],[38,74],[75,111]]),PS_PRACTICE=days('ps-practice',[[1,20],[21,40],[41,60]]);
 const anim=(e,k,d)=>calm?Promise.resolve():e.animate(k,{duration:d,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}).finished;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const link=(h,c,x)=>{const a=el('a',c,x);a.href=h;return a};
@@ -23,6 +24,10 @@ async function route(){
   try{if(!PATHS.length)PATHS=await load('data/paths.json')}
   catch{page(el('p','',"Couldn't load data/paths.json. Serve the folder over http (for example: python -m http.server) instead of opening the file directly."));return}
   if(pg==='practice')return practiceView();
+  if(pg==='ps'){const S=await load('data/pluralsight.json').catch(()=>null);
+    if(!S){page(backBtn('#/','Back'),el('h1','','Pluralsight'),el('p','muted',"Couldn't load data/pluralsight.json."));return}
+    if(id==='practice')return psPracticeView(S);
+    const c=S.courses.find(x=>x.id===id);return c?psCourseView(S,c):psView(S)}
   if(pg==='plan'){const P=await load('data/plan.json').catch(()=>null);
     if(!P){page(backBtn('#/','Back'),el('h1','','Daily bonus tasks'),el('p','muted',"Couldn't load data/plan.json."));return}
     const d=P.find(x=>x.id===id);return d?planDayView(d):planView(P)}
@@ -38,10 +43,10 @@ async function route(){
     if(sub==='quiz'&&d?.quiz?.length)return quizView(f.m.title,`#/module/${id}`,d.quiz);
     return moduleView(f.p,f.m,d);
   }
-  home(await load('data/labs.json').catch(()=>null),await load('data/plan.json').catch(()=>null));
+  home(await load('data/labs.json').catch(()=>null),await load('data/plan.json').catch(()=>null),await load('data/pluralsight.json').catch(()=>null));
 }
 
-function home(L,P){
+function home(L,P,S){
   const g=el('div','grid');
   PATHS.forEach((p,k)=>{const n=p.modules.filter(m=>isDone(m.id)).length;
     const a=rise(link(`#/path/${p.id}`,'tile'),k),pr=el('div','prog'),ps=el('span');
@@ -53,6 +58,8 @@ function home(L,P){
     a.append(el('h2','','Daily bonus tasks'),prog(all.filter(x=>isDone(x.id)).length,all.length));g.append(a)}
   {const a=rise(link('#/practice','tile'),PATHS.length+2);
     a.append(el('h2','','Exam Practice Questions'),prog(PRACTICE.filter(x=>isDone(x.id)).length,PRACTICE.length));g.append(a)}
+  if(S){const all=[...S.courses.flatMap(c=>c.items),...PS_PRACTICE],a=rise(link('#/ps','tile'),PATHS.length+3);
+    a.append(el('h2','','Pluralsight'),prog(all.filter(x=>isDone(x.id)).length,all.length));g.append(a)}
   const ext=link(EXAM_PAGE,'','Open the exam page on Microsoft Learn');ext.target='_blank';ext.rel='noopener';
   page(el('h1','','DP-600 learning paths'),el('p','muted','Choose a learning path, then a module.'),ext,g);
 }
@@ -94,9 +101,7 @@ function planView(P){
   page(backBtn('#/','Back to learning paths'),el('h1','','Daily bonus tasks'),el('p','muted','\u26A0\uFE0F = highest risk. \uD83D\uDDA5\uFE0F = needs your Windows VM.'),g);
 }
 
-function planDayView(d){
-  const stack=el('div','stack');
-  d.sections.forEach((s,k)=>{
+function checklist(s,k){
     const c=rise(el('div','tile sect'),k),cnt=el('span','tag'),list=el('div','checklist'),hd=el('div','shead');
     const upd=()=>{cnt.textContent=`${s.items.filter(x=>isDone(x.id)).length} of ${s.items.length}`};
     s.items.forEach(x=>{
@@ -107,20 +112,50 @@ function planDayView(d){
       const paint=()=>{const v=isDone(x.id);cb.classList.toggle('on',v);cb.setAttribute('aria-checked',v);row.classList.toggle('done',v)};
       cb.onclick=()=>{setDone(x.id,!isDone(x.id));paint();upd()};
       paint();row.append(cb,txt);list.append(row)});
-    hd.append(el('h2','',s.title),cnt);upd();c.append(hd,list);stack.append(c)});
+    hd.append(el('h2','',s.title),cnt);upd();c.append(hd,list);return c}
+
+function planDayView(d){
+  const stack=el('div','stack');
+  d.sections.forEach((s,k)=>stack.append(checklist(s,k)));
   page(backBtn('#/plan','Back to daily bonus tasks'),el('h1','',d.title),stack);
 }
 
-function practiceView(){
-  const bank=link(BANK,'btn','Questions bank');bank.target='_blank';bank.rel='noopener';
-  const acts=el('div','actions');acts.style.justifyContent='flex-start';acts.append(bank);
+const extBtn=(h,x,c='btn')=>{const a=link(h,c,x);a.target='_blank';a.rel='noopener';return a};
+const topActs=(...b)=>{const a=el('div','actions');a.style.justifyContent='flex-start';a.append(...b);return a};
+function dayGrid(D){
   const g=el('div','grid');
-  PRACTICE.forEach((x,k)=>{
+  D.forEach((x,k)=>{
     const c=rise(el('div','tile'),Math.min(k,8)),a=el('div','actions');
     const dn=btn('',()=>{setDone(x.id,!isDone(x.id));paint()},'btn small ghost');
     const paint=()=>{const v=isDone(x.id);c.classList.toggle('done',v);dn.textContent=v?'Done \u2713':'Mark as done'};
     a.append(dn);c.append(el('span','tag',`Day ${x.day}`),el('h2','',`Questions ${x.from} - ${x.to}`),a);paint();g.append(c)});
-  page(backBtn('#/','Back to learning paths'),el('h1','','Exam Practice Questions'),el('p','muted','Work through the bank in 3-day cycles. Each day covers one third of the 111 questions.'),acts,g);
+  return g;
+}
+
+function psView(S){
+  const g=el('div','grid');
+  S.courses.forEach((c,k)=>{const n=c.items.filter(x=>isDone(x.id)).length;
+    const a=rise(link(`#/ps/${c.id}`,'tile'+(n===c.items.length?' done':'')),k);
+    a.append(el('span','tag',`Course ${k+1}`),el('h2','',c.title),prog(n,c.items.length));g.append(a)});
+  {const n=PS_PRACTICE.filter(x=>isDone(x.id)).length,a=rise(link('#/ps/practice','tile'+(n===PS_PRACTICE.length?' done':'')),S.courses.length);
+    a.append(el('span','tag','Exam'),el('h2','','Practice exam'),prog(n,PS_PRACTICE.length));g.append(a)}
+  page(backBtn('#/','Back to learning paths'),el('h1','',S.title),topActs(extBtn(S.url,'Open the path on Pluralsight')),g);
+}
+
+function psCourseView(S,c){
+  const stack=el('div','stack');stack.append(checklist({title:'Sections',items:c.items},0));
+  page(backBtn('#/ps','Back to Pluralsight'),el('h1','',c.title),
+    topActs(extBtn(c.url,'Open course'),extBtn(S.url,'Open path','btn ghost')),stack);
+}
+
+function psPracticeView(S){
+  page(backBtn('#/ps','Back to Pluralsight'),el('h1','','Practice exam'),
+    el('p','muted','Work through the practice exam in 3-day cycles of 20 questions: 1-20, 21-40, then 41-60.'),
+    topActs(extBtn(S.url,'Open the path on Pluralsight')),dayGrid(PS_PRACTICE));
+}
+
+function practiceView(){
+  page(backBtn('#/','Back to learning paths'),el('h1','','Exam Practice Questions'),el('p','muted','Work through the bank in 3-day cycles. Each day covers one third of the 111 questions.'),topActs(extBtn(BANK,'Questions bank')),dayGrid(PRACTICE));
 }
 
 function moduleView(p,m,d){

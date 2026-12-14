@@ -1,0 +1,121 @@
+{
+  "title": "Pluralsight",
+  "url": "https://www.pluralsight.com/paths/implementing-analytics-solutions-using-microsoft-fabric-dp-600",
+  "courses": [
+    {
+      "id": "first-look",
+      "title": "Microsoft Fabric: First Look",
+      "url": "https://www.pluralsight.com/courses/microsoft-fabric-first-look",
+      "items": [
+        {
+          "id": "ps-first-look-1",
+          "text": "Course Overview"
+        },
+        {
+          "id": "ps-first-look-2",
+          "text": "Microsoft Fabric: First Look"
+        }
+      ]
+    },
+    {
+      "id": "plan-implement-manage",
+      "title": "Plan, Implement, and Manage a Solution for Data Analytics",
+      "url": "https://www.pluralsight.com/courses/microsoft-fabric-analytics-engineer-solution-data-analytics-cert",
+      "items": [
+        {
+          "id": "ps-plan-implement-manage-1",
+          "text": "Course Overview"
+        },
+        {
+          "id": "ps-plan-implement-manage-2",
+          "text": "Plan a Data Analytics Environment"
+        },
+        {
+          "id": "ps-plan-implement-manage-3",
+          "text": "Implement and Manage a Data Analytics Environment"
+        },
+        {
+          "id": "ps-plan-implement-manage-4",
+          "text": "Manage the Analytics Development Lifecycle"
+        }
+      ]
+    },
+    {
+      "id": "prepare-serve-data",
+      "title": "Prepare and Serve Data",
+      "url": "https://www.pluralsight.com/courses/microsoft-fabric-analytics-engineer-prepare-serve-data-cert",
+      "items": [
+        {
+          "id": "ps-prepare-serve-data-1",
+          "text": "Course Overview"
+        },
+        {
+          "id": "ps-prepare-serve-data-2",
+          "text": "Getting Started with Microsoft Fabric"
+        },
+        {
+          "id": "ps-prepare-serve-data-3",
+          "text": "Working with Lakehouse in Microsoft Fabric"
+        },
+        {
+          "id": "ps-prepare-serve-data-4",
+          "text": "Ingesting Data in Microsoft Fabric"
+        },
+        {
+          "id": "ps-prepare-serve-data-5",
+          "text": "Cleaning and Transforming Data in Microsoft Fabric"
+        },
+        {
+          "id": "ps-prepare-serve-data-6",
+          "text": "Working with Warehouse in Microsoft Fabric"
+        },
+        {
+          "id": "ps-prepare-serve-data-7",
+          "text": "Performance Optimization in Microsoft Fabric"
+        }
+      ]
+    },
+    {
+      "id": "semantic-models",
+      "title": "Implement and Manage Semantic Models",
+      "url": "https://www.pluralsight.com/courses/microsoft-fabric-analytics-engineer-semantic-models-cert",
+      "items": [
+        {
+          "id": "ps-semantic-models-1",
+          "text": "Course Overview"
+        },
+        {
+          "id": "ps-semantic-models-2",
+          "text": "Design and Build Semantic Models"
+        },
+        {
+          "id": "ps-semantic-models-3",
+          "text": "Enhance Semantic Models by Applying Advanced Concepts and Techniques"
+        },
+        {
+          "id": "ps-semantic-models-4",
+          "text": "Optimize Enterprise-scale Semantic Models"
+        }
+      ]
+    },
+    {
+      "id": "explore-analyze-data",
+      "title": "Explore and Analyze Data",
+      "url": "https://www.pluralsight.com/courses/microsoft-fabric-analytics-engineer-explore-analyze-data-cert",
+      "items": [
+        {
+          "id": "ps-explore-analyze-data-1",
+          "text": "Course Overview"
+        },
+        {
+          "id": "ps-explore-analyze-data-2",
+          "text": "Using a Lakehouse in Fabric to Retrieve Analytical Data"
+        },
+        {
+          "id": "ps-explore-analyze-data-3",
+          "text": "Exploring the Querying of Data Lake Data in a Fabric Warehouse"
+        }
+      ]
+    }
+  ]
+}
