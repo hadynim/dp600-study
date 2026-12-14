@@ -1,0 +1,407 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "What is the cluster of compute nodes that runs distributed Spark processing called in Microsoft Fabric?",
+      "a": "A Spark pool. It distributes processing tasks across multiple nodes, and Spark itself handles distributing the work and collating the results."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "What are the two kinds of node in a Spark pool, and what does each one do?",
+      "a": "A head node coordinates distributed processes through a driver program; multiple worker nodes run the executor processes that perform the actual data processing."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "Which two languages handle most Spark data engineering and analytics workloads in practice?",
+      "a": "PySpark and Spark SQL.\n\nExam tip: Spark also supports Java, Scala, and Spark R."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "What Spark compute does every Fabric workspace provide without any setup work?",
+      "a": "A starter pool, which lets Spark jobs start and run quickly with minimal configuration and can be tuned for workload needs or cost constraints."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "Who can prevent workspace users from customizing Spark pool settings?",
+      "a": "Fabric administrators, acting at the Fabric capacity level.\n\nExam tip: Capacity admins can also restrict and override Spark settings used in workspaces."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "Which Spark pool setting chooses the virtual machine type, and which type usually performs best?",
+      "a": "Node Family selects the virtual machines used for the cluster nodes; memory optimized nodes give optimal performance in most cases."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "What does the Autoscale setting of a Spark pool control?",
+      "a": "Whether nodes are provisioned automatically as needed, and if so the initial and maximum number of nodes allocated to the pool."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "What does the Dynamic allocation setting of a Spark pool control?",
+      "a": "Whether executor processes are allocated dynamically on the worker nodes based on data volumes."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "Which pool runs a Spark job that does not name a specific pool?",
+      "a": "The workspace default pool, which can be a custom pool you created or the starter pool."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "What does a Spark runtime version determine?",
+      "a": "The versions of Apache Spark, Delta Lake, Python, and the other core software components that are installed."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "What does a Fabric environment define?",
+      "a": "A specific runtime version plus the libraries needed for particular operations; engineers then select the environment to use with a Spark pool for a task."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "Besides a runtime and libraries, what else can a custom environment specify?",
+      "a": "The Spark pool to use, Spark configuration properties that override default behavior, and resource files that must be available."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "How do you make a custom environment apply across a workspace?",
+      "a": "After creating at least one custom environment, specify it as the default environment in the workspace settings."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "What is the native execution engine in Microsoft Fabric?",
+      "a": "A vectorized processing engine that runs Spark operations directly on lakehouse infrastructure, significantly improving query performance on large Parquet or Delta datasets."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "Which two Spark properties switch on the native execution engine?",
+      "a": "spark.native.enabled set to true, and spark.shuffle.manager set to org.apache.spark.shuffle.sort.ColumnarShuffleManager.\n\nExam tip: Set them in the environment, or per notebook with %%configure."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "What does high concurrency mode do for Spark resource usage?",
+      "a": "It shares Spark sessions across concurrent users or processes while isolating each notebook's code, so variables in one notebook cannot affect another.\n\nExam tip: It also covers non-interactive Spark jobs."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "q": "How does Fabric record machine learning experiment activity by default?",
+      "a": "It uses MLFlow to implicitly log training and management operations without any explicit code; you can disable this in the workspace settings."
+    },
+    {
+      "unit": "Unit 3: Run Spark code",
+      "q": "When should you choose a notebook rather than a Spark job definition?",
+      "a": "Use a notebook to explore and analyze data interactively; use a Spark job definition to run a script automatically, on demand or on a schedule."
+    },
+    {
+      "unit": "Unit 3: Run Spark code",
+      "q": "What can you specify when you configure a Spark Job Definition?",
+      "a": "The script to run, an optional reference file such as a Python file of function definitions, and a reference to a specific lakehouse holding the data."
+    },
+    {
+      "unit": "Unit 4: Work with data in a Spark dataframe",
+      "q": "What is Spark's native data structure, and which structure is normally used for structured data instead?",
+      "a": "Natively a resilient distributed dataset (RDD), but the dataframe from the Spark SQL library is the usual choice for structured data."
+    },
+    {
+      "unit": "Unit 4: Work with data in a Spark dataframe",
+      "q": "What is a notebook magic such as %%pyspark used for?",
+      "a": "It declares the language of that cell, overriding the default language selected in the notebook toolbar.\n\nExam tip: %%spark means Scala, %%sql means SQL."
+    },
+    {
+      "unit": "Unit 4: Work with data in a Spark dataframe",
+      "q": "Why would you supply an explicit StructType schema instead of letting Spark infer one?",
+      "a": "Because the file may not include column names in its first row, and specifying an explicit schema also improves performance."
+    },
+    {
+      "unit": "Unit 4: Work with data in a Spark dataframe",
+      "q": "Why is Parquet the preferred format for files saved for later analysis?",
+      "a": "It is a very efficient format supported by most large-scale analytics systems, so a transformation is sometimes just a conversion from CSV to Parquet."
+    },
+    {
+      "unit": "Unit 4: Work with data in a Spark dataframe",
+      "q": "How are the folders named when you write a dataframe with partitionBy?",
+      "a": "In a column=value format, such as Category=Road Bikes.\n\nExam tip: Partitioning by several columns creates a folder hierarchy, one level per key."
+    },
+    {
+      "unit": "Unit 4: Work with data in a Spark dataframe",
+      "q": "What happens to a partitioning column when you read one partition folder by path?",
+      "a": "It is omitted from the resulting dataframe, because its single value is already fixed by the folder you read."
+    },
+    {
+      "unit": "Unit 5: Work with data using Spark SQL",
+      "q": "What is the Spark catalog?",
+      "a": "A metastore for relational data objects such as views and tables, letting code in any Spark language integrate with SQL expressions."
+    },
+    {
+      "unit": "Unit 5: Work with data using Spark SQL",
+      "q": "How long does a view created with createOrReplaceTempView survive?",
+      "a": "Only until the end of the current session, when it is deleted automatically."
+    },
+    {
+      "unit": "Unit 5: Work with data using Spark SQL",
+      "q": "Where is the data for a managed catalog table stored in Microsoft Fabric, and what happens when you delete the table?",
+      "a": "In the Tables storage location of the data lake; deleting a managed table also deletes its underlying data."
+    },
+    {
+      "unit": "Unit 5: Work with data using Spark SQL",
+      "q": "What distinguishes an external table created with spark.catalog.createExternalTable?",
+      "a": "It defines metadata in the catalog but reads data from an external location, typically the Files area, and deleting it leaves that data intact."
+    },
+    {
+      "unit": "Unit 5: Work with data using Spark SQL",
+      "q": "Which table format is preferred in Microsoft Fabric, and what does it add?",
+      "a": "Delta, the format of Delta Lake, which adds transactions, versioning, and support for streaming data.\n\nExam tip: Delta tables can be partitioned too."
+    },
+    {
+      "unit": "Unit 5: Work with data using Spark SQL",
+      "q": "What are the two ways to run a SQL query against catalog objects in a notebook?",
+      "a": "Call spark.sql in code, which returns a dataframe, or use the %%sql magic in a cell, whose resultset is displayed automatically as a table."
+    },
+    {
+      "unit": "Unit 6: Visualize data in a Spark notebook",
+      "q": "How are query or dataframe results rendered under a notebook cell by default?",
+      "a": "As a table, but you can switch the results view to a chart and customize it with the chart properties."
+    },
+    {
+      "unit": "Unit 6: Visualize data in a Spark notebook",
+      "q": "When should you use a graphics package instead of the built-in notebook charts?",
+      "a": "Built-in charts suit quick visual summaries; use a graphics package when you need more control over how the data is formatted."
+    },
+    {
+      "unit": "Unit 6: Visualize data in a Spark notebook",
+      "q": "What must you do to a Spark dataframe before plotting it with Matplotlib?",
+      "a": "Convert it to a Pandas dataframe with the toPandas method, because Matplotlib cannot plot a Spark dataframe.\n\nExam tip: Seaborn builds on Matplotlib for highly customized charts."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at Contoso. Nightly Spark workloads vary from 2 GB to 200 GB, and the team wants the pool to add nodes only when a run needs them, up to a defined ceiling. Which Spark pool setting should you configure?",
+      "options": [
+        "Autoscale",
+        "Dynamic allocation",
+        "Node Family",
+        "High concurrency mode"
+      ],
+      "answer": 0,
+      "explain": "Why: Autoscale provisions nodes automatically as needed, between the initial and maximum node counts you define. Why not: Dynamic allocation varies executor processes on existing worker nodes rather than node count; Node Family chooses the virtual machine type; high concurrency mode shares sessions between users."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "type": "single_mcq",
+      "q": "A Contoso engineer runs one notebook that scans a very large Delta table. You must give that single notebook vectorized processing on the lakehouse without changing the shared environment used by other teams. What should you do?",
+      "options": [
+        "Create a custom Spark pool that uses memory optimized nodes",
+        "Add a %%configure cell that sets the native execution engine properties",
+        "Enable high concurrency mode in the workspace settings",
+        "Change the default Spark runtime in the workspace settings"
+      ],
+      "answer": 1,
+      "explain": "Why: The native execution engine can be enabled for a single notebook by setting spark.native.enabled and the ColumnarShuffleManager in a %%configure cell at the start of the code. Why not: A memory optimized pool and a different default runtime change compute for everyone; high concurrency mode shares sessions instead."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "type": "single_mcq",
+      "q": "Twelve Contoso analysts each open their own notebook every morning, and each start consumes separate Spark resources. You must let them share Spark sessions while keeping variables in one notebook isolated from code in another. What should you enable?",
+      "options": [
+        "Dynamic allocation",
+        "Automatic MLFlow logging",
+        "High concurrency mode",
+        "Autoscale"
+      ],
+      "answer": 2,
+      "explain": "Why: High concurrency mode shares a Spark session across multiple concurrent users while isolating each notebook's code and variables. Why not: Dynamic allocation and autoscale size executors and nodes rather than sharing sessions; automatic MLFlow logging only records machine learning experiment activity."
+    },
+    {
+      "unit": "Unit 3: Run Spark code",
+      "type": "single_mcq",
+      "q": "Contoso needs a PySpark script that ingests and transforms sales files every night without anyone opening a browser. The script calls helper functions kept in a separate Python file and reads data from one specific lakehouse. Which item should you create?",
+      "options": [
+        "A notebook of markdown and code cells",
+        "A custom environment",
+        "A starter pool",
+        "A Spark job definition"
+      ],
+      "answer": 3,
+      "explain": "Why: A Spark job definition runs a script on demand or on a schedule and lets you specify a reference file and a reference to the lakehouse it processes. Why not: Notebooks are for interactive exploration; an environment only defines runtime and libraries; the starter pool is compute, not a job."
+    },
+    {
+      "unit": "Unit 4: Work with data in a Spark dataframe",
+      "type": "single_mcq",
+      "q": "A partner sends Contoso a daily CSV file that has no header row. Your notebook must load it into a dataframe with correctly typed columns and the best possible load performance. What should you do?",
+      "options": [
+        "Define a StructType schema and load the file with header=False",
+        "Load the file with header=True and let Spark infer the schema",
+        "Load the file as Parquet and cast the columns afterwards",
+        "Create a temporary view over the file and cast columns in SQL"
+      ],
+      "answer": 0,
+      "explain": "Why: An explicit StructType schema supplies the column names the file lacks along with data types, and specifying a schema also improves performance. Why not: header=True would consume a data row as names; the file is CSV rather than Parquet; a view still needs the file loaded with a usable schema."
+    },
+    {
+      "unit": "Unit 5: Work with data using Spark SQL",
+      "type": "single_mcq",
+      "q": "Contoso keeps curated Parquet files in the Files area of a lakehouse. Analysts must query them by name in Spark SQL, but dropping the catalog object later must leave the underlying files untouched. What should you create?",
+      "options": [
+        "A managed table saved with saveAsTable",
+        "An external table created with spark.catalog.createExternalTable",
+        "A temporary view created with createOrReplaceTempView",
+        "An empty table created with spark.catalog.createTable"
+      ],
+      "answer": 1,
+      "explain": "Why: An external table defines metadata in the catalog while its data stays in the external location, so deleting the table leaves the files in place. Why not: Deleting a managed table also deletes its data; a temporary view vanishes at the end of the session; an empty table references no existing files."
+    },
+    {
+      "unit": "Unit 6: Visualize data in a Spark notebook",
+      "type": "single_mcq",
+      "q": "You run a Spark SQL aggregation in a Fabric notebook and must render it as a Matplotlib bar chart with a custom title, rotated labels, and gridlines. What must you do with the query results first?",
+      "options": [
+        "Write them to a partitioned Parquet folder",
+        "Register them as a temporary view in the catalog",
+        "Convert them to a Pandas dataframe with toPandas",
+        "Switch the results view to the built-in chart"
+      ],
+      "answer": 2,
+      "explain": "Why: Matplotlib requires data in a Pandas dataframe, so Spark results are converted with the toPandas method before plotting. Why not: Writing Parquet and registering a view leave the data in Spark structures; the built-in chart view is the alternative to coding a Matplotlib figure, not a prerequisite."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "type": "multi_select",
+      "q": "You are creating a custom environment in a Fabric workspace so a data science team can run notebooks with a specialized forecasting package and tuned Spark behavior. Which two tasks can you perform while creating the environment? (Choose two.)",
+      "options": [
+        "Install a public library from the Python Package Index",
+        "Set Spark configuration properties that override default behavior",
+        "Assign workspace roles to the data science team",
+        "Apply row-level security to the lakehouse Delta tables",
+        "Disable automatic MLFlow logging for the workspace"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: An environment can install public PyPI libraries or uploaded custom packages and set Spark configuration properties that override defaults. Why not: Workspace roles and row-level security are access controls defined elsewhere; automatic MLFlow logging is turned off in workspace settings, not in an environment."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "type": "multi_select",
+      "q": "Contoso's Fabric administrator must standardize Spark usage across every workspace on a capacity so that teams cannot tune compute freely. Which two things can be controlled at the Fabric capacity level? (Choose two.)",
+      "options": [
+        "Disabling the ability to customize Spark pool settings",
+        "Restricting and overriding the Spark settings used in workspaces",
+        "Enabling the native execution engine for a single notebook",
+        "Choosing the partitioning columns used when a dataframe is saved",
+        "Selecting the magic that runs Scala code in one cell"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: Capacity administration can disable Spark pool customization and can restrict or override the Spark settings used by workspaces in the organization. Why not: Enabling the native execution engine for one notebook, choosing partitioning columns, and picking a cell magic are author-level choices made in code."
+    },
+    {
+      "unit": "Unit 4: Work with data in a Spark dataframe",
+      "type": "multi_select",
+      "q": "Your notebook saves a products dataframe to Files/bike_data using partitionBy on Category, and a later notebook reads Files/bike_data/Category=Road Bikes. Which two statements are correct? (Choose two.)",
+      "options": [
+        "The write creates subfolders named in a column=value format",
+        "The dataframe read from that folder omits the Category column",
+        "Partitioning a dataframe is limited to a single column",
+        "The partition value is added back as a column named partition",
+        "Reading a partition folder requires an explicit schema"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: partitionBy writes subfolders such as Category=Road Bikes, and a partitioning column taken from the path is omitted from the resulting dataframe. Why not: You can partition by several columns to build a folder hierarchy; no partition column is added back; reading Parquet needs no explicit schema."
+    },
+    {
+      "unit": "Unit 5: Work with data using Spark SQL",
+      "type": "multi_select",
+      "q": "Contoso engineers register dataframes in the Spark catalog, some as temporary views and some as managed delta tables in the lakehouse. Which two statements about those objects are correct? (Choose two.)",
+      "options": [
+        "A temporary view is deleted automatically at the end of the session",
+        "Deleting a managed table also deletes its underlying data",
+        "A temporary view is persisted in the Tables area of the lakehouse",
+        "Deleting an external table also deletes its underlying data",
+        "Managed table data is stored in the Files area of the lakehouse"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: A temporary view lives only for the current session, and deleting a managed table removes its underlying data as well. Why not: Views are not persisted to Tables; deleting an external table leaves its data in place; managed table data sits in the Tables location, not Files."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "type": "build_list",
+      "q": "You must make a tuned Spark environment the default for a Fabric workspace. Order the required steps.",
+      "options": [
+        "Install the forecasting library from PyPI into the environment",
+        "Create a custom environment in the workspace",
+        "Set the environment as the default in the workspace settings",
+        "Specify the Spark runtime that the environment should use"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": "Why: The environment must exist before you can pin its runtime and install libraries into it, and only an existing custom environment can be selected as the workspace default."
+    },
+    {
+      "unit": "Unit 5: Work with data using Spark SQL",
+      "type": "build_list",
+      "q": "You must turn a CSV file in the lakehouse Files area into a delta table that analysts can query by name. Order the required steps.",
+      "options": [
+        "Query the table using spark.sql or the %%sql magic",
+        "Load the CSV file into a dataframe with spark.read",
+        "Select and filter the columns needed for analysis",
+        "Save the dataframe as a delta table with saveAsTable"
+      ],
+      "answer": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "explain": "Why: The file must be read into a dataframe before it can be shaped, the shaped dataframe must be saved as a delta table in the catalog, and only then can the table be queried by name."
+    },
+    {
+      "unit": "Unit 2: Prepare to use Apache Spark",
+      "type": "matching",
+      "q": "Match each Fabric Spark setting to what it controls.",
+      "options": [
+        "Node Family -> The type of virtual machine used for cluster nodes",
+        "Autoscale -> Automatic provisioning of nodes up to a maximum count",
+        "Dynamic allocation -> Allocation of executor processes based on data volumes",
+        "High concurrency mode -> Sharing of one Spark session across several users"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Node Family picks the virtual machine type; autoscale adds nodes as workloads need them; dynamic allocation varies executors with data volume; high concurrency mode shares a session between users while isolating their code."
+    },
+    {
+      "unit": "Unit 4: Work with data in a Spark dataframe",
+      "type": "matching",
+      "q": "Match each PySpark dataframe method to its purpose.",
+      "options": [
+        "spark.read.load -> Reads file data into a dataframe",
+        "where -> Filters dataframe rows by a condition",
+        "groupBy -> Groups rows so aggregate functions can be applied",
+        "partitionBy -> Writes output into column=value subfolders"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: spark.read.load reads files into a dataframe; where filters rows by condition; groupBy groups rows for aggregates such as count; partitionBy splits written output into column=value folders."
+    }
+  ]
+}

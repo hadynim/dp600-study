@@ -1,0 +1,404 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "How does a KQL database automatically organize incoming data?",
+      "a": "It partitions data by ingestion time, so recent data is quickly accessible while historical data remains available for trend analysis."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "What data pattern do KQL databases assume, unlike traditional relational databases?",
+      "a": "Append-only time-series data made of immutable events, rather than records that are regularly updated and related across tables."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "What database is provisioned when you create an eventhouse?",
+      "a": "A default KQL database with the same name as the eventhouse.\n\nExam tip: One eventhouse can contain several KQL databases."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "What does a database shortcut in an eventhouse let you do?",
+      "a": "Query a KQL database in another eventhouse, or an Azure Data Explorer database, as if the data were local, without copying it."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "What does enabling OneLake availability achieve for eventhouse data?",
+      "a": "It makes the data accessible across the Fabric ecosystem for cross-workload integration with Power BI, Warehouse, Lakehouse, and other services."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "At what scope can OneLake availability be enabled in an eventhouse?",
+      "a": "On individual KQL databases or on individual tables."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "Which two query languages can you run in a KQL queryset?",
+      "a": "Kusto Query Language (KQL) and T-SQL."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "When is a KQL queryset created for a new KQL database?",
+      "a": "Automatically: an attached queryset is created with the database for running and saving queries."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "Which character chains operators together in a KQL query?",
+      "a": "The pipe character (|), which passes the result of each operation to the next, like a funnel."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "Why does operator order matter in a KQL query?",
+      "a": "Each operator works on the results of the previous step, so the sequence changes what every later operator receives."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "Which parts of KQL are case-sensitive?",
+      "a": "All of them, including identifiers and string values, so TaxiTrips, taxitrips, and TAXITRIPS are three different names."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "What does the take operator do?",
+      "a": "Returns the specified number of rows, which is useful for sampling a large table to explore its structure."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "What does the project operator do in KQL?",
+      "a": "Returns only the columns you name, discarding the rest of the table's columns."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "How do you produce a count per group in KQL?",
+      "a": "With summarize and a by clause, for example: summarize trip_count = count() by taxi_id."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "What does a KQL query consisting of only a table name return?",
+      "a": "All columns of the table, with the number of rows displayed limited by the query tool's default settings."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "What productivity features does a KQL queryset provide beyond running queries?",
+      "a": "Saving queries for reuse, organizing multiple query tabs, sharing queries with others, and rendering results as charts and tables."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "q": "What does Copilot for Real-Time Intelligence do inside a queryset?",
+      "a": "It opens as a side pane and generates KQL code from natural-language questions about your data.\n\nExam tip: An administrator must enable Copilot first."
+    },
+    {
+      "unit": "Unit 3: Use KQL effectively",
+      "q": "What is the key principle behind KQL query performance?",
+      "a": "The less data a query needs to process, the faster it runs."
+    },
+    {
+      "unit": "Unit 3: Use KQL effectively",
+      "q": "Why is early time-based filtering especially effective in an eventhouse?",
+      "a": "Eventhouses typically hold time-series data, so an early time filter uses the time index to cut the rows scanned."
+    },
+    {
+      "unit": "Unit 3: Use KQL effectively",
+      "q": "In what order should multiple where clauses be arranged?",
+      "a": "By how much data each eliminates: the filter that removes the most rows goes first, then progressively more specific filters."
+    },
+    {
+      "unit": "Unit 3: Use KQL effectively",
+      "q": "Why project columns early in a KQL query?",
+      "a": "Selecting only the needed columns reduces resource usage, which matters most on wide tables with many columns."
+    },
+    {
+      "unit": "Unit 3: Use KQL effectively",
+      "q": "How do you keep an exploratory aggregation query cheap in KQL?",
+      "a": "Add a limit clause after summarize so only a bounded number of result rows is returned."
+    },
+    {
+      "unit": "Unit 3: Use KQL effectively",
+      "q": "Which table should come first in a KQL join, and why?",
+      "a": "The smaller table, because KQL processes the first table to match against the second, so fewer rows are processed."
+    },
+    {
+      "unit": "Unit 3: Use KQL effectively",
+      "q": "Why are aggregations and joins the first operations to optimize?",
+      "a": "They are resource-intensive because they must process and combine large amounts of data."
+    },
+    {
+      "unit": "Unit 4: Materialized views and stored functions",
+      "q": "What performance problem do materialized views solve in a KQL database?",
+      "a": "Aggregating millions or billions of streaming rows on every query is slow, so the view keeps the results precomputed."
+    },
+    {
+      "unit": "Unit 4: Materialized views and stored functions",
+      "q": "What are the two parts of a materialized view?",
+      "a": "The materialized part, holding precomputed results from processed data, and the delta, holding data that arrived since the last background update."
+    },
+    {
+      "unit": "Unit 4: Materialized views and stored functions",
+      "q": "How does a materialized view stay current between background updates?",
+      "a": "Querying it automatically combines the materialized part with the delta at query time.\n\nExam tip: Results are current regardless of when materialization last ran."
+    },
+    {
+      "unit": "Unit 4: Materialized views and stored functions",
+      "q": "What does the background materialization process do?",
+      "a": "It periodically moves data from the delta part into the materialized part, keeping the precomputed results current."
+    },
+    {
+      "unit": "Unit 4: Materialized views and stored functions",
+      "q": "Which KQL statement does a materialized view encapsulate, and how is it created?",
+      "a": "A summarize statement, created with .create materialized-view <name> on table <table>."
+    },
+    {
+      "unit": "Unit 4: Materialized views and stored functions",
+      "q": "How do you query a materialized view?",
+      "a": "Like a regular table: reference it by name and pipe operators such as where, project, and sort after it."
+    },
+    {
+      "unit": "Unit 4: Materialized views and stored functions",
+      "q": "What is a KQL stored function?",
+      "a": "A query encapsulated as a reusable object that can take parameters, so the same logic runs with variable values."
+    },
+    {
+      "unit": "Unit 4: Materialized views and stored functions",
+      "q": "Which command creates or updates a KQL function, and how is the function called?",
+      "a": "The .create-or-alter function command creates it, and you call it like a table, for example trips_by_min_passenger_count(3)."
+    },
+    {
+      "unit": "Unit 4: Materialized views and stored functions",
+      "q": "Why are stored functions valuable when many people query the same eventhouse?",
+      "a": "They avoid rewriting the same filtering or transformation logic and ensure calculations are performed consistently across the team."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at Contoso Logistics. You create an eventhouse named FleetTelemetry in a new workspace so the team can begin ingesting vehicle sensor events with the least possible setup effort. What exists immediately after the eventhouse is created?",
+      "options": [
+        "A KQL database with the same name as the eventhouse",
+        "No database until you create one manually afterwards",
+        "A lakehouse created to stage the incoming sensor events",
+        "A warehouse created for T-SQL reporting on the events"
+      ],
+      "answer": 0,
+      "explain": "Why: Creating an eventhouse automatically creates a default KQL database that shares the eventhouse name. Why not: A database always exists, so no manual creation is needed; lakehouses and warehouses are separate Fabric items and are never provisioned by creating an eventhouse."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "type": "single_mcq",
+      "q": "An analyst at Contoso Taxi runs the query taxitrips | take 10 in a KQL queryset against a table that was created as TaxiTrips. The query fails because the table cannot be resolved. What explains the failure?",
+      "options": [
+        "The take operator must precede any table reference",
+        "Table names must be enclosed in square brackets",
+        "KQL is case-sensitive, so the name must match the table exactly",
+        "KQL resolves table names only after a project operator"
+      ],
+      "answer": 2,
+      "explain": "Why: KQL is case-sensitive for table names, column names, functions, operators, keywords, and string values, so taxitrips never matches TaxiTrips. Why not: Square brackets are not required, and neither the take nor the project operator affects how a table name is resolved."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "type": "single_mcq",
+      "q": "Another team at Contoso stores telemetry in a separate eventhouse, and a partner stores reference events in an Azure Data Explorer database. Your analysts must query both from your own eventhouse without duplicating any data. What should you create?",
+      "options": [
+        "A Data Factory copy activity that loads both sources nightly",
+        "A database shortcut to each external KQL database",
+        "OneLake availability on your own KQL database",
+        "An eventstream that replicates both sources into your tables"
+      ],
+      "answer": 1,
+      "explain": "Why: Database shortcuts let you query KQL databases in other eventhouses or in Azure Data Explorer as if the data were local, with no copy. Why not: A copy activity and an eventstream both duplicate data; OneLake availability exposes your own data outward instead of reading theirs."
+    },
+    {
+      "unit": "Unit 3: Use KQL effectively",
+      "type": "single_mcq",
+      "q": "You join a small VendorInfo lookup table to the very large TaxiTrips table in an eventhouse, and the query is slow. You must reduce the work the join performs without changing the results. What should you do?",
+      "options": [
+        "Place the large trips table first in the join",
+        "Run the join before applying any time filter",
+        "Project every column so the join has full context",
+        "Place the small vendor table first in the join"
+      ],
+      "answer": 3,
+      "explain": "Why: KQL processes the first table in a join to match against the second, so leading with the smaller vendor table means fewer rows to process. Why not: Leading with the large table increases work, and joining before filtering or keeping every column both increase the data processed."
+    },
+    {
+      "unit": "Unit 3: Use KQL effectively",
+      "type": "single_mcq",
+      "q": "A query over an eventhouse table filters on a one-day time window, on a single vendor, and on a positive fare amount. The time window removes the most rows and the fare check removes the fewest. How should you arrange the filters for best performance?",
+      "options": [
+        "Order the where clauses so the one eliminating the most rows runs first",
+        "Order the where clauses so the narrowest value filter runs first",
+        "Move the summarize operator ahead of all the where clauses",
+        "Combine the conditions into one where clause placed after the summarize"
+      ],
+      "answer": 0,
+      "explain": "Why: Order filters by how much data they eliminate, so the time filter that removes the most rows runs first and later filters see fewer rows. Why not: Leading with the narrowest value filter ignores selectivity, and aggregating before or without early filtering processes data that should already be gone."
+    },
+    {
+      "unit": "Unit 4: Materialized views and stored functions",
+      "type": "single_mcq",
+      "q": "A Real-Time Dashboard at Contoso reads a materialized view that aggregates taxi revenue by vendor. Operations staff confirm the dashboard reflects trips ingested seconds ago, even though the background materialization last ran minutes earlier. Why are the results current?",
+      "options": [
+        "The background materialization process runs once for every query",
+        "The view is recomputed from all historical rows at query time",
+        "The query combines the materialized part with the newly arrived delta",
+        "The view returns only rows already moved into the materialized part"
+      ],
+      "answer": 2,
+      "explain": "Why: Querying a materialized view automatically combines the precomputed materialized part with the delta of data that arrived since the last update. Why not: The background process runs periodically, not per query; the view never recomputes all history; and it does not ignore the delta."
+    },
+    {
+      "unit": "Unit 4: Materialized views and stored functions",
+      "type": "single_mcq",
+      "q": "Several analysts repeatedly write the same KQL filter over the TaxiTrips table, each using a different minimum passenger count. You must ensure the logic is written once and applied consistently with the least ongoing effort. What should you create?",
+      "options": [
+        "A materialized view that summarizes trips by passenger count",
+        "A database shortcut to a second KQL database",
+        "A saved queryset tab holding each analyst's own threshold",
+        "A stored function that takes the minimum count as a parameter"
+      ],
+      "answer": 3,
+      "explain": "Why: A stored function encapsulates the query once and accepts the threshold as a parameter, so every analyst applies identical logic. Why not: A materialized view stores fixed aggregations rather than parameterized filters; a shortcut only reaches another database; per-analyst tabs duplicate the logic again."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "type": "multi_select",
+      "q": "Your team includes analysts who know T-SQL but not KQL, and you want them productive in a new eventhouse quickly. Which two statements about KQL querysets are correct? (Choose two.)",
+      "options": [
+        "A queryset can run only one saved query at a time",
+        "An attached KQL queryset is created with a new KQL database",
+        "Queries saved in a queryset cannot be shared with other users",
+        "A queryset requires Copilot to be enabled before any query runs",
+        "A queryset can run T-SQL queries as well as KQL queries",
+        "Query results in a queryset cannot be rendered as charts"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "explain": "Why: An attached queryset is created automatically with a new KQL database, and querysets support T-SQL alongside KQL. Why not: Querysets organize multiple query tabs, allow saved queries to be shared, and render results as charts; Copilot is optional and enabled separately by an administrator."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "type": "multi_select",
+      "q": "Contoso streams sensor readings through a managed streaming service and also runs a Fabric eventstream for application events. Both must land in your eventhouse KQL database. Which two options are data sources that ingest into the database? (Choose two.)",
+      "options": [
+        "Fabric Eventstream",
+        "A Real-Time Dashboard tile",
+        "Fabric Activator",
+        "An Amazon Kinesis connector",
+        "A Power BI paginated report"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explain": "Why: A Fabric Eventstream and an Amazon Kinesis connector both deliver data into a KQL database. Why not: Real-Time Dashboards visualize data that is already ingested, Activator automates actions based on it, and a paginated report is a reporting output rather than an ingestion source."
+    },
+    {
+      "unit": "Unit 3: Use KQL effectively",
+      "type": "multi_select",
+      "q": "A KQL query scans a wide eventhouse table containing billions of rows and returns far more data than analysts need. You must improve its performance with the least change to the result set. Which two techniques should you apply? (Choose two.)",
+      "options": [
+        "Apply the time-based where clause before the other operators",
+        "Place the largest table first in every join",
+        "Project only the needed columns early in the query",
+        "Remove the limit clause so all aggregation groups are returned",
+        "Run the summarize operator before any where clause",
+        "Return extra columns so the engine can cache the table"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: Filtering on time first uses the time index to cut rows scanned, and projecting only needed columns reduces processing overhead on wide tables. Why not: Largest table first slows joins, removing limit returns more rows, summarize before filtering aggregates everything, and extra columns add overhead."
+    },
+    {
+      "unit": "Unit 4: Materialized views and stored functions",
+      "type": "multi_select",
+      "q": "You create a materialized view over a KQL table that receives continuous IoT telemetry, so dashboards get instant aggregate results. Which two statements about the materialized view are correct? (Choose two.)",
+      "options": [
+        "It must be refreshed manually before each query returns current data",
+        "It stores precomputed aggregation results that update as new data arrives",
+        "It accepts parameters so each caller can supply a different value",
+        "It can be queried by name just like a regular table",
+        "It blocks ingestion into the source table while materialization runs"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explain": "Why: A materialized view holds precomputed aggregations that update automatically as data arrives, and you query it by name like a table. Why not: No manual refresh is needed because query time adds the delta; parameters belong to stored functions; and materialization never blocks ingestion."
+    },
+    {
+      "unit": "Unit 3: Use KQL effectively",
+      "type": "build_list",
+      "q": "You are tuning a KQL query over the TaxiTrips table in an eventhouse. Order the operators to process the least data.",
+      "options": [
+        "| summarize avg_fare = avg(fare_amount) by vendor_id",
+        "| where vendor_id == \"VTS\"",
+        "| project trip_id, vendor_id, fare_amount",
+        "| where pickup_datetime > ago(1d)"
+      ],
+      "answer": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "explain": "Why: The time filter eliminates the most rows and uses the time index, so it runs first, followed by the more specific vendor filter, then column reduction, with the resource-intensive aggregation applied last to the smallest data set."
+    },
+    {
+      "unit": "Unit 4: Materialized views and stored functions",
+      "type": "build_list",
+      "q": "You must deliver precomputed daily revenue metrics to a Real-Time Dashboard. Order the required steps.",
+      "options": [
+        "Create a materialized view that encapsulates the summarize statement",
+        "Ingest the streaming events into a table in the KQL database",
+        "Query the materialized view from the Real-Time Dashboard",
+        "Create an eventhouse with its default KQL database"
+      ],
+      "answer": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "explain": "Why: The eventhouse and its KQL database must exist before events can be ingested, the table must hold data before a materialized view can summarize it, and the dashboard queries the view only once it exists."
+    },
+    {
+      "unit": "Unit 2: Get started with an Eventhouse",
+      "type": "matching",
+      "q": "Match each KQL operator to what it does in a query.",
+      "options": [
+        "where -> Filters the rows that meet a condition",
+        "project -> Returns only the columns you name",
+        "summarize -> Aggregates rows into groups, such as a count by column",
+        "take -> Returns a number of rows for sampling a table"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: where filters rows by condition; project narrows the returned columns; summarize aggregates grouped rows; take returns a limited sample of rows."
+    },
+    {
+      "unit": "Unit 4: Materialized views and stored functions",
+      "type": "matching",
+      "q": "Match each eventhouse concept to its description.",
+      "options": [
+        "Materialized part -> Precomputed results from data already processed",
+        "Delta -> Data that arrived since the last background update",
+        "Materialized view -> Encapsulates a summarize statement that updates automatically",
+        "Stored function -> Encapsulates a query that can accept parameters"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: The materialized part holds already-processed results; the delta holds newly arrived data; a materialized view wraps an auto-updating summarize; a stored function wraps a reusable parameterized query."
+    }
+  ]
+}

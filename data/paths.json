@@ -54,6 +54,29 @@
   ]
  },
  {
+  "id": "ingest-data",
+  "title": "Ingest data with Microsoft Fabric",
+  "summary": "Dataflows Gen2, pipelines, Spark and Eventhouse ingestion.",
+  "modules": [
+   {
+    "id": "ingest-dataflows-gen2",
+    "title": "Ingest Data with Dataflows Gen2 in Microsoft Fabric"
+   },
+   {
+    "id": "orchestrate-data-movement",
+    "title": "Orchestrate processes and data movement with Microsoft Fabric"
+   },
+   {
+    "id": "apache-spark",
+    "title": "Use Apache Spark in Microsoft Fabric"
+   },
+   {
+    "id": "eventhouse-real-time",
+    "title": "Work with real-time data in an Eventhouse in Microsoft Fabric"
+   }
+  ]
+ },
+ {
   "id": "semantic-models",
   "title": "Design and manage semantic models in Microsoft Fabric",
   "summary": "DAX, scale, performance, security and lifecycle.",

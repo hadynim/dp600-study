@@ -1,0 +1,325 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "q": "In ETL terms, what kind of tool is a dataflow?",
+      "a": "A cloud-based ETL tool for building and running scalable data transformation processes."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "q": "Which three ways can the output of a Dataflow Gen2 be consumed?",
+      "a": "Loaded into a new table, included in a data pipeline, or used directly as a data source by data analysts."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "q": "What happens to a dataflow's transformation logic if you never configure a data destination?",
+      "a": "The dataflow still preserves every transformation step; the destination is optional and can be added later.\n\nExam tip: no destination means nothing is landed, but the logic is not lost."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "q": "How do you run extra tasks or reach a different destination after a dataflow has transformed the data?",
+      "a": "Create a data pipeline and add the Dataflow Gen2 activity to that orchestration."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "q": "In an ELT pattern that pairs a pipeline with a Dataflow Gen2, what does each component do?",
+      "a": "The pipeline extracts and loads raw data into a destination such as the lakehouse; the dataflow then connects to that lakehouse data to cleanse and transform it."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "q": "What does it mean to horizontally partition dataflows?",
+      "a": "You build one global dataflow, then analysts use dataflows on top of it to create specialized semantic models for specific needs."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "q": "How do dataflows reduce the number of connections made to a source system?",
+      "a": "They promote reusable ETL logic, so consumers share the dataflow instead of each creating another connection to the source."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "q": "Why should you make a dataflow discoverable?",
+      "a": "So data analysts can connect to it from Power BI Desktop, which reduces data preparation work during report development."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "q": "How do dataflows improve refresh performance when a source system is slow?",
+      "a": "Data is extracted once and reused by many consumers, which reduces overall data refresh time."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "q": "How do dataflows simplify data source complexity for large groups of analysts?",
+      "a": "Only the dataflows are exposed to the analyst groups, hiding the underlying source systems."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "q": "Which security feature is not supported by dataflows?",
+      "a": "Row-level security.\n\nExam tip: a per-user row filtering requirement rules out a dataflow-only design."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "q": "What workspace prerequisite do Dataflows Gen2 have, and can they replace a data warehouse?",
+      "a": "They require a Fabric capacity workspace, and they are not a replacement for a data warehouse."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "q": "Where in Fabric can you create a Dataflow Gen2?",
+      "a": "In the Data Factory workload, in a Power BI workspace, or directly in the lakehouse."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "q": "What are data sources called inside a dataflow, and what are they called once loaded?",
+      "a": "They are queries in the Queries pane, and they become tables when loaded into the data store."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "q": "When would you duplicate or reference a query in a dataflow?",
+      "a": "When you need multiple copies of the same data, such as building a star schema by splitting data into separate, smaller tables."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "q": "How do you keep a query from being written to the data store when you only need a one-time import?",
+      "a": "Disable the load of that query in the Queries pane."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "q": "What does Diagram view show, and can it be turned off?",
+      "a": "It shows how the data sources connect and the transformations applied, each query drawn as a shape joined by lines; the view can be toggled on or off."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "q": "How much data does the Data Preview pane display?",
+      "a": "Only a subset of the data, showing all transformations applied to the selected query."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "q": "Which actions can you perform directly inside the Data Preview pane?",
+      "a": "Drag and drop columns to change their order, and right-click a column to filter it or make other changes."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "q": "When can you view the underlying data source query generated for a step?",
+      "a": "When the dataflow connects to a data source that supports query folding."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "q": "Besides transformations, what can you configure from the Power Query ribbon?",
+      "a": "Create and manage data source connections, manage parameters, and configure the default data destination."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "q": "Which Fabric data stores can a Dataflow Gen2 use as a data destination?",
+      "a": "Lakehouse, warehouse, or SQL database."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "q": "Which Azure destinations can a Dataflow Gen2 load data into?",
+      "a": "Azure SQL Database, Azure Data Explorer, and Azure Synapse Analytics."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "q": "Can Dataflows Gen2 ingest from on-premises systems?",
+      "a": "Yes. Connectors cover both cloud and on-premises relational databases, as well as sources such as flat files, SharePoint, Salesforce, Spark, and Fabric lakehouses."
+    },
+    {
+      "unit": "Unit 4: Integrate Dataflows Gen2 and Pipelines in Microsoft Fabric",
+      "q": "When is combining a Dataflow Gen2 with a data pipeline most useful?",
+      "a": "When you need to perform additional operations on the data after the dataflow has transformed it."
+    },
+    {
+      "unit": "Unit 4: Integrate Dataflows Gen2 and Pipelines in Microsoft Fabric",
+      "q": "Which pipeline activity runs an existing Dataflow Gen2?",
+      "a": "The dataflow activity, which incorporates the dataflow into the pipeline orchestration."
+    },
+    {
+      "unit": "Unit 4: Integrate Dataflows Gen2 and Pipelines in Microsoft Fabric",
+      "q": "Which pipeline activity would you add to run a stored procedure once the dataflow finishes?",
+      "a": "The activity that executes a script or stored procedure."
+    },
+    {
+      "unit": "Unit 4: Integrate Dataflows Gen2 and Pipelines in Microsoft Fabric",
+      "q": "What does a pipeline add to a dataflow in terms of ordering?",
+      "a": "A visual way to complete activities in a specific order, so later activities wait for the dataflow to complete."
+    },
+    {
+      "unit": "Unit 4: Integrate Dataflows Gen2 and Pipelines in Microsoft Fabric",
+      "q": "How can a pipeline remove the need to run a dataflow manually?",
+      "a": "The pipeline can be scheduled or started by a trigger, refreshing the data whenever it is needed."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at a global retail company. A Dataflow Gen2 cleanses store sales data and loads it into a lakehouse. After the load completes, a stored procedure must run to rebuild aggregate tables. You want the least administrative effort. What should you do?",
+      "options": [
+        "Add the Dataflow Gen2 activity to a data pipeline and run a stored procedure activity after it",
+        "Configure a second data destination on the dataflow",
+        "Add the stored procedure call as an applied step in the dataflow",
+        "Schedule the dataflow and the stored procedure to start at the same time"
+      ],
+      "answer": 0,
+      "explain": "Why: A pipeline orchestrates the dataflow activity and then runs the stored procedure activity after the dataflow completes. Why not: A second destination only lands more data; applied steps transform query data and cannot call procedures; identical schedules do not guarantee the dataflow finishes first."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "Your team proposes replacing a warehouse with Dataflows Gen2 so that each regional manager sees only the rows for their own region. Which limitation of Dataflows Gen2 makes this design unworkable?",
+      "options": [
+        "Dataflows can only be started manually by an engineer",
+        "Dataflows cannot connect to on-premises data sources",
+        "Dataflows do not support row-level security",
+        "Dataflows cannot use a lakehouse as a destination"
+      ],
+      "answer": 2,
+      "explain": "Why: Row-level security isn't supported in dataflows, so per-manager row filtering cannot be enforced there. Why not: Dataflows run manually, on a refresh schedule, or from a pipeline; connectors include on-premises relational databases; a lakehouse is a supported destination."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "Raw point-of-sale files already land in your lakehouse each night through a data pipeline. Analysts now need a cleansed, curated source they can connect to from Power BI Desktop, and the raw files must not be copied again. What should you do?",
+      "options": [
+        "Create a second pipeline that copies the lakehouse data into a warehouse",
+        "Add a notebook activity that rewrites the raw files in place",
+        "Share the raw lakehouse Files folder with the analysts",
+        "Create a Dataflow Gen2 over the lakehouse data and make it discoverable"
+      ],
+      "answer": 3,
+      "explain": "Why: In an ELT pattern the pipeline loads raw data first, then a Dataflow Gen2 cleanses that lakehouse data and is published as a curated source analysts reach from Power BI Desktop. Why not: Copying to a warehouse or rewriting files duplicates or alters raw data; sharing raw files leaves the data uncleansed."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "You are building a star schema in a Dataflow Gen2 from one wide product feed. You must split it into several smaller tables, each keeping its own transformation steps, without adding more connections to the source system. What should you do?",
+      "options": [
+        "Create a separate dataflow for each table",
+        "Duplicate or reference the query once per table",
+        "Disable the load of the original query",
+        "Add a new data source connection for each table"
+      ],
+      "answer": 1,
+      "explain": "Why: Duplicating or referencing a query gives multiple copies of the same data, each with its own applied steps, which is how you split data into smaller star schema tables. Why not: Separate dataflows and extra source connections add connections and effort; disabling load only stops a query from becoming a table."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "A Dataflow Gen2 contains a lookup query that is needed only for a one-time import and must not be written as a table in the lakehouse destination. Every other query in the dataflow must still load. What should you do?",
+      "options": [
+        "Delete the query after the first refresh",
+        "Move the query into its own dataflow",
+        "Disable the load for that query",
+        "Remove the data destination from the dataflow"
+      ],
+      "answer": 2,
+      "explain": "Why: Disabling the load keeps the query available in the dataflow but stops it from being written to the data store as a table. Why not: Deleting it breaks queries that depend on it; a separate dataflow adds maintenance; removing the destination would stop every query from loading."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "A Dataflow Gen2 must land cleansed inventory data directly in a Fabric data store without involving a pipeline. Which option can you configure as the data destination in the Query Settings pane?",
+      "options": [
+        "A warehouse",
+        "A Power BI report",
+        "A OneLake shortcut",
+        "An Excel workbook on SharePoint"
+      ],
+      "answer": 0,
+      "explain": "Why: A Dataflow Gen2 can set a lakehouse, warehouse, or SQL database as its data destination, so a warehouse works. Why not: Reports consume data rather than store it; a shortcut only references existing storage; SharePoint files are a supported source, not a destination."
+    },
+    {
+      "unit": "Unit 4: Integrate Dataflows Gen2 and Pipelines in Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "Your dataflow currently runs only when an engineer starts it, and enterprise sales data changes several times a day. The dataflow must run automatically whenever new data is expected, with the least ongoing effort. What should you do?",
+      "options": [
+        "Ask analysts to refresh the dataflow from Power BI Desktop",
+        "Duplicate the dataflow so one copy exists per load",
+        "Add a Get metadata activity to the dataflow",
+        "Add the dataflow to a pipeline that is scheduled or started by a trigger"
+      ],
+      "answer": 3,
+      "explain": "Why: A pipeline can run the dataflow on a schedule or from a trigger, so the data is refreshed when needed instead of manually. Why not: Power BI Desktop refreshes are still manual; duplicating dataflows multiplies maintenance; Get metadata is a pipeline activity that returns information, not a scheduler."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "type": "multi_select",
+      "q": "Dozens of Power BI reports at your company connect directly to a slow on-premises ERP system, and each report author writes their own cleansing logic. You propose Dataflows Gen2. Which two benefits apply to this situation? (Choose two.)",
+      "options": [
+        "Data is extracted once and reused, reducing refresh time for slow sources",
+        "Dataflows remove the need for a data warehouse",
+        "Row-level security can be applied per report author",
+        "Cleansing happens once before load, giving consistent data quality",
+        "Dataflows run outside Fabric capacity, lowering cost",
+        "Reports are automatically converted to Direct Lake storage mode"
+      ],
+      "answer": [0, 3],
+      "explain": "Why: Extracting once for reuse cuts refresh time against slow sources, and cleansing before load gives every consumer consistent data. Why not: Dataflows aren't a warehouse replacement and don't support row-level security; they require a Fabric capacity workspace; they don't change a report's storage mode."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "type": "multi_select",
+      "q": "You inherit a colleague's Dataflow Gen2 in Power Query Online. You need to see how the queries relate to each other and what the applied steps did to the rows. Which two parts of the editor should you use? (Choose two.)",
+      "options": [
+        "Diagram view",
+        "Data Preview pane",
+        "The data destination settings",
+        "The data source connection manager",
+        "The parameters list"
+      ],
+      "answer": [0, 1],
+      "explain": "Why: Diagram view shows how queries connect and the transformations each one applies, and the Data Preview pane shows a subset of rows reflecting every step of the selected query. Why not: Destination settings control where data lands; connections and parameters configure the source, not the resulting rows."
+    },
+    {
+      "unit": "Unit 4: Integrate Dataflows Gen2 and Pipelines in Microsoft Fabric",
+      "type": "multi_select",
+      "q": "After a Dataflow Gen2 lands cleansed data in the lakehouse, the same pipeline must also move a reference file into the lakehouse and then run a stored procedure. Which two pipeline activities meet these requirements? (Choose two.)",
+      "options": [
+        "Copy data",
+        "Get metadata",
+        "Execute a script or stored procedure",
+        "Append queries",
+        "Unpivot columns",
+        "Disable load"
+      ],
+      "answer": [0, 2],
+      "explain": "Why: The Copy data activity moves the reference file and the script or stored procedure activity runs the procedure after the dataflow completes. Why not: Get metadata only returns information about data; Append queries and Unpivot columns are Power Query transformations; disabling load is a query setting."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "type": "build_list",
+      "q": "Your team uses an ELT approach that combines a data pipeline with a Dataflow Gen2. Order the steps.",
+      "options": [
+        "Create a Dataflow Gen2 that connects to the lakehouse data",
+        "Use a pipeline to extract source data and load it into the lakehouse",
+        "Offer the dataflow as a curated semantic model for analysts",
+        "Apply cleansing and transformation steps in the dataflow"
+      ],
+      "answer": [1, 0, 3, 2],
+      "explain": "Why: In ELT the pipeline lands raw data in the lakehouse first, then a dataflow connects to that data and transforms it, and only then can it be offered as a curated source for analysts."
+    },
+    {
+      "unit": "Unit 3: Explore Dataflows Gen2 in Microsoft Fabric",
+      "type": "matching",
+      "q": "Match each authoring task to the Power Query Online feature that performs it.",
+      "options": [
+        "Create multiple copies of one source query -> Duplicate or reference the query",
+        "Keep a query from becoming a table -> Disable load",
+        "See queries drawn as connected shapes -> Diagram view",
+        "Change the settings of an existing step -> Gear icon on the applied step"
+      ],
+      "answer": [0, 1, 2, 3],
+      "explain": "Why: Duplicating or referencing copies a query; disabling load stops it loading as a table; Diagram view draws queries as connected shapes; the gear icon reopens a step's settings."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2 in Microsoft Fabric",
+      "type": "matching",
+      "q": "Match each requirement to the Dataflows Gen2 approach that meets it.",
+      "options": [
+        "Run extra activities after the transformations finish -> Add the dataflow to a data pipeline",
+        "Cleanse data a pipeline already loaded into the lakehouse -> Build the dataflow over the lakehouse",
+        "Let report authors reuse prepared data in Power BI Desktop -> Make the dataflow discoverable",
+        "Refresh the data without anyone starting it -> Set a refresh schedule"
+      ],
+      "answer": [0, 1, 2, 3],
+      "explain": "Why: Pipelines orchestrate work after a dataflow; a dataflow can read lakehouse data loaded earlier; a discoverable dataflow is reusable from Power BI Desktop; a refresh schedule removes manual runs."
+    }
+  ]
+}

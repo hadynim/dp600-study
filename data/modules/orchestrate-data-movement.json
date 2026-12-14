@@ -1,0 +1,390 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Understand pipelines",
+      "q": "What does a data pipeline in Microsoft Fabric encapsulate?",
+      "a": "A sequence of activities that perform data movement and processing tasks, orchestrated by control flow activities that handle branching and looping."
+    },
+    {
+      "unit": "Unit 2: Understand pipelines",
+      "q": "How much coding is needed to build a pipeline in Fabric?",
+      "a": "Minimal or none. The graphical pipeline canvas in the Fabric interface builds even complex pipelines without code."
+    },
+    {
+      "unit": "Unit 2: Understand pipelines",
+      "q": "What are the three broad categories of pipeline activity?",
+      "a": "Data movement activities, data transformation activities, and control flow activities."
+    },
+    {
+      "unit": "Unit 2: Understand pipelines",
+      "q": "Which activity outcomes can be used to direct the flow to the next activity?",
+      "a": "Success, failure, or completion of the preceding activity."
+    },
+    {
+      "unit": "Unit 2: Understand pipelines",
+      "q": "Which activities belong to the data transformation category?",
+      "a": "Dataflow Gen2 activities, Notebook activities that run Spark code, Stored procedure activities that run SQL code, and Delete data activities."
+    },
+    {
+      "unit": "Unit 2: Understand pipelines",
+      "q": "What logic do control flow activities let you implement?",
+      "a": "Loops, conditional branching, and management of variable and parameter values.\n\nExam tip: Control flow orchestrates the ingestion and transformation flow; it does not move data itself."
+    },
+    {
+      "unit": "Unit 2: Understand pipelines",
+      "q": "Why would you parameterize a pipeline?",
+      "a": "To supply specific values at each run, such as a destination folder name, which increases reusability and flexibility."
+    },
+    {
+      "unit": "Unit 2: Understand pipelines",
+      "q": "What is created every time a pipeline is executed, and what is it used for?",
+      "a": "A pipeline run with a unique run ID, used to review run details, confirm activities completed, and inspect the settings used."
+    },
+    {
+      "unit": "Unit 3: Use the Copy Data activity",
+      "q": "What is the purpose of the Copy Data activity?",
+      "a": "It moves data between supported data stores as part of a pipeline, for example ingesting an external source into a lakehouse file or table."
+    },
+    {
+      "unit": "Unit 3: Use the Copy Data activity",
+      "q": "When should you choose a Copy job instead of a Copy Data activity?",
+      "a": "When you need a simplified experience for a copy-only workload, including bulk, incremental, or change data capture movement."
+    },
+    {
+      "unit": "Unit 3: Use the Copy Data activity",
+      "q": "When is the Copy Data activity the right data movement option?",
+      "a": "When the copy is one step inside a pipeline, or when you need detailed control over the copy operation."
+    },
+    {
+      "unit": "Unit 3: Use the Copy Data activity",
+      "q": "When should you use a Dataflow Gen2 activity rather than a Copy Data activity?",
+      "a": "When you need to transform data with Power Query or combine data from multiple sources."
+    },
+    {
+      "unit": "Unit 3: Use the Copy Data activity",
+      "q": "What happens when you add a Copy Data activity to a pipeline?",
+      "a": "A graphical Copy Data tool walks you through configuring the source and destination of the copy operation."
+    },
+    {
+      "unit": "Unit 3: Use the Copy Data activity",
+      "q": "Which OneLake destinations does the Copy Data activity support?",
+      "a": "Lakehouse, warehouse, and SQL Database, among others, alongside a wide range of external source connections."
+    },
+    {
+      "unit": "Unit 3: Use the Copy Data activity",
+      "q": "How do you transform data when the ingestion step is a Copy Data activity?",
+      "a": "Apply transformations in later pipeline activities, such as a Dataflow Gen2 activity running multiple Power Query steps."
+    },
+    {
+      "unit": "Unit 3: Use the Copy Data activity",
+      "q": "Which activity combination creates a repeatable refresh of a lakehouse table from an external source?",
+      "a": "A Delete data activity to remove existing data, a Copy Data activity to replace it, then a Notebook activity to transform and load the table."
+    },
+    {
+      "unit": "Unit 3: Use the Copy Data activity",
+      "q": "Where do you edit the settings of a Copy Data activity?",
+      "a": "Select the activity on the pipeline canvas and edit its settings in the pane underneath."
+    },
+    {
+      "unit": "Unit 4: Use pipeline templates",
+      "q": "How do you create a pipeline from a predefined template?",
+      "a": "Select the Templates tile in a new pipeline, choose the most appropriate template, then customize it in the pipeline canvas."
+    },
+    {
+      "unit": "Unit 4: Use pipeline templates",
+      "q": "How do you save an existing pipeline so it can be reused elsewhere?",
+      "a": "Select Export on the Home tab to save the pipeline as a .zip template file."
+    },
+    {
+      "unit": "Unit 4: Use pipeline templates",
+      "q": "From where can you import a custom pipeline template file?",
+      "a": "From the Home tab, or by selecting Import template in the template gallery."
+    },
+    {
+      "unit": "Unit 4: Use pipeline templates",
+      "q": "What must you do after importing a pipeline template, before using it?",
+      "a": "Review its activities and select the required connections.\n\nExam tip: Connection settings stay specific to each environment, even when the structure is shared."
+    },
+    {
+      "unit": "Unit 4: Use pipeline templates",
+      "q": "What benefit do custom pipeline templates give a team working across several workspaces?",
+      "a": "A consistent pipeline structure can be applied in every workspace while each environment keeps its own connection settings."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "q": "What should you do after completing a pipeline, before running it?",
+      "a": "Use Validate to check the pipeline configuration."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "q": "What are the three ways Fabric can start a pipeline run?",
+      "a": "An on-demand run, a scheduled run, or an event-based run."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "q": "What happens when you select Run on the Home tab of a pipeline?",
+      "a": "The pipeline starts immediately, and Fabric prompts you to save changes before the run begins."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "q": "What does a pipeline schedule define, and how many can a pipeline have?",
+      "a": "Start and end dates, a frequency, and a time zone. A pipeline can have multiple schedules."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "q": "Which events can start an event-based pipeline run?",
+      "a": "File, job, or workspace events, such as a storage event when a file arrives in OneLake or Azure Blob Storage."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "q": "What rule applies to pipeline parameters used in scheduled runs?",
+      "a": "The parameter names defined in the schedule must match the parameter names defined in the pipeline."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "q": "Where can you open the run history of a pipeline?",
+      "a": "From the pipeline canvas, or by selecting View run history on the pipeline item in the workspace."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "q": "What details does run history show when you select an individual run?",
+      "a": "Its run ID, activity durations, inputs, outputs, and error details, along with the run status."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "q": "What can you do in the Monitoring hub that run history alone does not offer?",
+      "a": "Filter pipeline and activity runs, export monitoring data, and open performance details across items."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "q": "What is the Gantt view in the Monitoring hub used for?",
+      "a": "Comparing run durations to identify delays or overlapping runs."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "q": "After correcting the cause of a failed pipeline run, what two restart options do you have?",
+      "a": "Rerun the entire pipeline, or rerun from the failed activity."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "q": "How do you get log-level analysis across all pipelines in a workspace?",
+      "a": "Enable workspace monitoring. Fabric stores workspace execution logs in a monitoring eventhouse that you query with KQL."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 3: Use the Copy Data activity",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at Contoso Logistics. You must move 40 tables from an operational SQL Server into a lakehouse using change data capture. No transformation and no other orchestration steps are required, and you want the simplest possible experience. What should you use?",
+      "options": [
+        "A Copy job",
+        "A Copy Data activity in a pipeline",
+        "A Dataflow Gen2 activity",
+        "A Notebook activity"
+      ],
+      "answer": 0,
+      "explain": "Why: A Copy job is the simplified experience for copy-only workloads, including bulk, incremental, and change data capture movement. Why not: The Copy Data activity fits a copy that is one step in a pipeline or needs detailed control; Dataflow Gen2 is for Power Query transformation; Notebook activities run Spark code."
+    },
+    {
+      "unit": "Unit 3: Use the Copy Data activity",
+      "type": "single_mcq",
+      "q": "Your ingestion pipeline already lands raw sales extracts in a lakehouse. The team must now merge data from three different sources and apply several Power Query transformation steps, with the least coding effort. Which activity should you add to the pipeline?",
+      "options": [
+        "Copy Data activity",
+        "Delete data activity",
+        "Dataflow Gen2 activity",
+        "Stored procedure activity"
+      ],
+      "answer": 2,
+      "explain": "Why: A Dataflow Gen2 activity runs a dataflow that combines multiple sources and applies Power Query transformation steps without code. Why not: Copy Data only moves data between stores; Delete data removes existing data; a stored procedure activity requires you to write SQL code."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "type": "single_mcq",
+      "q": "A partner drops CSV files into Azure Blob Storage at unpredictable times. Your ingestion pipeline must start as soon as each file arrives, and you want to avoid running it repeatedly when no file is waiting. How should you start the pipeline?",
+      "options": [
+        "Select Run on the Home tab whenever a file arrives",
+        "Add a schedule with a 15-minute frequency",
+        "Add a pipeline parameter for the incoming file name",
+        "Configure a trigger for storage events"
+      ],
+      "answer": 3,
+      "explain": "Why: Trigger starts a pipeline in response to file, job, or workspace events, such as a file arriving in Azure Blob Storage or OneLake. Why not: Run is a manual on-demand start; a frequent schedule still runs when nothing arrived; a parameter only passes a value into a run."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "type": "single_mcq",
+      "q": "A nightly pipeline failed at its final Notebook activity, after a long Copy Data activity had already succeeded. You corrected the notebook code and need the run to complete without repeating the expensive copy. What should you do?",
+      "options": [
+        "Rerun the entire pipeline",
+        "Rerun from the failed activity",
+        "Create an additional schedule for the pipeline",
+        "Export the pipeline as a template and import it again"
+      ],
+      "answer": 1,
+      "explain": "Why: After correcting the issue, Fabric lets you rerun from the failed activity, so activities that already succeeded are not repeated. Why not: Rerunning the entire pipeline repeats the copy; an extra schedule only changes timing; exporting a template copies the structure and does not resume a run."
+    },
+    {
+      "unit": "Unit 2: Understand pipelines",
+      "type": "single_mcq",
+      "q": "A pipeline saves ingested files into a folder in a lakehouse. Three teams need to run the same process but write to their own folder name each time, and you want to avoid maintaining three copies of the pipeline. What should you implement?",
+      "options": [
+        "A separate schedule for each team",
+        "A Delete data activity before the copy",
+        "Pipeline parameters for the folder name",
+        "A control flow loop over the team names"
+      ],
+      "answer": 2,
+      "explain": "Why: Parameters let you provide specific values, such as a folder name, each time the pipeline runs, which increases reusability. Why not: Schedules only control when a run starts; Delete data removes existing data; a loop repeats activities but still needs a supplied value to vary the folder."
+    },
+    {
+      "unit": "Unit 4: Use pipeline templates",
+      "type": "single_mcq",
+      "q": "You built an ingestion pipeline in a development workspace and want the same activity structure reused in two other workspaces, while each workspace keeps its own connections. What should you do first?",
+      "options": [
+        "Select Export on the Home tab to save a .zip template file",
+        "Select the Templates tile and pick a predefined template",
+        "Add a schedule for each of the other workspaces",
+        "Enable workspace monitoring in each workspace"
+      ],
+      "answer": 0,
+      "explain": "Why: Export saves your pipeline as a .zip template file that you import into the other workspaces, where you then select the required connections. Why not: Predefined templates are Microsoft's starting points, not your pipeline; schedules control timing; workspace monitoring only collects execution logs."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "type": "single_mcq",
+      "q": "Your operations team needs log-level analysis of execution across every pipeline in a workspace, and wants to query those logs with Kusto Query Language. What should you do?",
+      "options": [
+        "Open the Gantt view in the Monitoring hub",
+        "Enable workspace monitoring for the workspace",
+        "Export monitoring data for each pipeline run",
+        "Select View run history on each pipeline"
+      ],
+      "answer": 1,
+      "explain": "Why: Workspace monitoring stores workspace execution logs in a monitoring eventhouse that you can query with KQL. Why not: The Gantt view only compares run durations visually; exporting monitoring data and opening run history give per-run details rather than queryable workspace-wide logs."
+    },
+    {
+      "unit": "Unit 2: Understand pipelines",
+      "type": "multi_select",
+      "q": "You are designing a pipeline that must repeat an ingestion step for each sales region and take a different path when a validation activity fails. Which two capabilities do control flow activities provide? (Choose two.)",
+      "options": [
+        "Loops that repeat activities",
+        "Conditional branching between activities",
+        "Extraction of data from an external source into a lakehouse",
+        "Execution of Spark code in a notebook",
+        "Execution of SQL code in a stored procedure"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: Control flow activities implement loops, conditional branching, and management of variable and parameter values. Why not: Extracting data into a lakehouse is data movement, handled by Copy Data; running Spark code and running SQL code are data transformation activities, handled by Notebook and stored procedure activities."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "type": "multi_select",
+      "q": "You are configuring a recurring run for a Fabric pipeline so that it loads data every weekday morning for a team in another region. Which two settings are part of the pipeline schedule? (Choose two.)",
+      "options": [
+        "A frequency for the recurrence",
+        "A time zone",
+        "A unique run ID",
+        "A .zip template file",
+        "A Gantt view of previous runs"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: A schedule includes start and end dates, a frequency, and a time zone, and one pipeline can have multiple schedules. Why not: Run IDs are generated automatically for each run; .zip files are exported pipeline templates; the Gantt view is a Monitoring hub display of past run durations."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "type": "multi_select",
+      "q": "A pipeline run ended with an error last night. You open run history for that pipeline and select the failed run to investigate before escalating. Which two details can you review there? (Choose two.)",
+      "options": [
+        "Activity durations",
+        "Activity inputs, outputs, and error details",
+        "The Power Query steps inside each source connector",
+        "The workspace role of the user who created the pipeline",
+        "The capacity cost consumed by the run"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: Selecting a run in run history shows its run ID, activity durations, inputs, outputs, and error details. Why not: Power Query steps live in the dataflow itself; workspace roles are managed in workspace settings; run history does not report the capacity cost of a run."
+    },
+    {
+      "unit": "Unit 3: Use the Copy Data activity",
+      "type": "build_list",
+      "q": "You are building a repeatable pipeline that refreshes a lakehouse table from an external source. Order the steps.",
+      "options": [
+        "Add a Notebook activity that transforms the data and loads it into a table",
+        "Add a Delete data activity that removes the existing data",
+        "Select Validate to check the finished pipeline configuration",
+        "Add a Copy Data activity that loads the replacement data from the external source"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": "Why: The existing data must be deleted before the Copy Data activity replaces it from the source, the Notebook can only transform data that has already landed, and validation checks the finished pipeline configuration."
+    },
+    {
+      "unit": "Unit 4: Use pipeline templates",
+      "type": "build_list",
+      "q": "You want to reuse a pipeline you built in one workspace inside a second workspace. Order the steps.",
+      "options": [
+        "Select the required connections for the target environment",
+        "Select Export on the Home tab to save the pipeline as a .zip template file",
+        "Review the activities in the imported pipeline",
+        "Import the template file from the Home tab or the template gallery"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "explain": "Why: The pipeline must be exported as a .zip template before it can be imported into the other workspace, and you review the imported activities before selecting the connections that are specific to that environment."
+    },
+    {
+      "unit": "Unit 2: Understand pipelines",
+      "type": "matching",
+      "q": "Match each pipeline activity to what it does.",
+      "options": [
+        "Copy Data activity -> Moves data between supported sources and destinations",
+        "Notebook activity -> Runs Spark code",
+        "Stored procedure activity -> Runs SQL code",
+        "Dataflow Gen2 activity -> Runs a dataflow built with Power Query"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Copy Data moves data between stores; Notebook activities run Spark code; stored procedure activities run SQL code; Dataflow Gen2 activities run Power Query dataflows."
+    },
+    {
+      "unit": "Unit 5: Run and monitor pipelines",
+      "type": "matching",
+      "q": "Match each pipeline run or monitoring option to its description.",
+      "options": [
+        "On-demand run -> Starts the pipeline immediately from Run on the Home tab",
+        "Event-based run -> Starts the pipeline when a file, job, or workspace event occurs",
+        "Gantt view -> Compares run durations to reveal delays or overlapping runs",
+        "Workspace monitoring -> Stores workspace execution logs in an eventhouse queried with KQL"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Run starts a pipeline immediately; a trigger reacts to file, job, or workspace events; the Gantt view compares durations; workspace monitoring writes logs to an eventhouse for KQL queries."
+    }
+  ]
+}
