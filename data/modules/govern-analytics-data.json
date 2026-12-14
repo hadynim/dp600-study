@@ -1,0 +1,362 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Classify and protect data in Microsoft Fabric",
+      "q": "What is a sensitivity label in Microsoft Fabric?",
+      "a": "A metadata tag that classifies a Fabric item by sensitivity level and is visible in the Fabric portal for every item type."
+    },
+    {
+      "unit": "Unit 2: Classify and protect data in Microsoft Fabric",
+      "q": "Which sensitivity levels are commonly used, and who defines them?",
+      "a": "Public, General, Confidential, and Highly Confidential, defined together with their policies by your own organization."
+    },
+    {
+      "unit": "Unit 2: Classify and protect data in Microsoft Fabric",
+      "q": "How can a sensitivity label do more than simply inform consumers?",
+      "a": "Protection policies attached to the label can enforce access restrictions that control who opens the item."
+    },
+    {
+      "unit": "Unit 2: Classify and protect data in Microsoft Fabric",
+      "q": "How does a label applied to a lakehouse reach the semantic models and reports built on it?",
+      "a": "Automatically, through inheritance as the data flows downstream.\n\nExam tip: Labeling at ingestion protects every item later built from that source."
+    },
+    {
+      "unit": "Unit 2: Classify and protect data in Microsoft Fabric",
+      "q": "Through which export paths does a sensitivity label travel with the data?",
+      "a": "Supported paths such as Excel, PDF, PowerPoint, and Power BI Desktop files."
+    },
+    {
+      "unit": "Unit 2: Classify and protect data in Microsoft Fabric",
+      "q": "Which kinds of content most warrant explicit classification?",
+      "a": "Personally identifiable information, financial data such as salaries or account numbers, health records, and internal business data not meant for external audiences."
+    },
+    {
+      "unit": "Unit 2: Classify and protect data in Microsoft Fabric",
+      "q": "Why give exploratory or experimental data a baseline label?",
+      "a": "An unlabeled item tells consumers nothing about its sensitivity, which leaves them uncertain about how to use it."
+    },
+    {
+      "unit": "Unit 2: Classify and protect data in Microsoft Fabric",
+      "q": "Who must set sensitivity labels up before you can apply them in Fabric?",
+      "a": "Your organization's security team, which configures the labels and the policies behind them."
+    },
+    {
+      "unit": "Unit 2: Classify and protect data in Microsoft Fabric",
+      "q": "If sensitivity labels are not configured yet, how can you still make sensitivity visible?",
+      "a": "Use clear item descriptions, workspace naming conventions, and tags.\n\nExam tip: These inform consumers but enforce no access controls."
+    },
+    {
+      "unit": "Unit 3: Endorse and document data assets",
+      "q": "What two benefits does an endorsed item gain in Fabric?",
+      "a": "It displays an endorsement badge in the portal and gets priority in OneLake catalog searches."
+    },
+    {
+      "unit": "Unit 3: Endorse and document data assets",
+      "q": "What does the Promoted endorsement level mean, and who can apply it?",
+      "a": "It marks an item as tested and ready for team-level use, and any user with write permissions can apply it."
+    },
+    {
+      "unit": "Unit 3: Endorse and document data assets",
+      "q": "What does Certified endorsement mean, and who can apply it?",
+      "a": "It means the item meets organizational quality standards, and only authorized reviewers can apply it."
+    },
+    {
+      "unit": "Unit 3: Endorse and document data assets",
+      "q": "What does Master data endorsement signal, and which items can receive it?",
+      "a": "It marks an authoritative source for core data and applies only to items that contain data, such as lakehouses and semantic models."
+    },
+    {
+      "unit": "Unit 3: Endorse and document data assets",
+      "q": "Which Fabric or Power BI item type cannot be promoted or certified?",
+      "a": "Power BI dashboards; nearly every other Fabric and Power BI item can be promoted or certified."
+    },
+    {
+      "unit": "Unit 3: Endorse and document data assets",
+      "q": "What does the absence of any endorsement tell consumers?",
+      "a": "In a well-governed environment, unendorsed items are understood to be personal, experimental, or not yet reviewed."
+    },
+    {
+      "unit": "Unit 3: Endorse and document data assets",
+      "q": "What purpose do item descriptions serve in the OneLake catalog?",
+      "a": "They appear in the catalog so consumers can evaluate what the data contains and how it is used without opening the item."
+    },
+    {
+      "unit": "Unit 3: Endorse and document data assets",
+      "q": "Who defines tags in Fabric, and who applies them?",
+      "a": "Admins define tags; data owners apply them to items and workspaces.\n\nExam tip: Consumers can search and filter by tag in the catalog."
+    },
+    {
+      "unit": "Unit 3: Endorse and document data assets",
+      "q": "What do domains and subdomains organize, and who creates them?",
+      "a": "Domains group workspaces into business areas such as Sales or Finance; Fabric admins create them and assign workspaces, and subdomains allow finer grouping."
+    },
+    {
+      "unit": "Unit 3: Endorse and document data assets",
+      "q": "Beyond grouping workspaces, what else do domains control?",
+      "a": "They set ownership boundaries and control which items appear in each area of the catalog."
+    },
+    {
+      "unit": "Unit 3: Endorse and document data assets",
+      "q": "What does lineage let a data consumer do?",
+      "a": "Trace how data flows from source to destination and judge whether an item is built on trusted sources."
+    },
+    {
+      "unit": "Unit 3: Endorse and document data assets",
+      "q": "What practical risk does good metadata reduce?",
+      "a": "The chance that someone builds on the wrong source or duplicates work that already exists."
+    },
+    {
+      "unit": "Unit 4: Monitor and manage governance",
+      "q": "What does the Govern section of the OneLake catalog show?",
+      "a": "The governance posture of the data you own or manage."
+    },
+    {
+      "unit": "Unit 4: Monitor and manage governance",
+      "q": "What kinds of gaps do Govern insights highlight?",
+      "a": "Items without descriptions, items missing sensitivity labels, and unendorsed production data."
+    },
+    {
+      "unit": "Unit 4: Monitor and manage governance",
+      "q": "What do the recommended actions in the Govern section give you?",
+      "a": "Guidance on closing each gap, plus a filtered list of the affected items to review and fix in one place."
+    },
+    {
+      "unit": "Unit 4: Monitor and manage governance",
+      "q": "What do Govern reports break down across your data estate?",
+      "a": "Label coverage, endorsement status, and data freshness."
+    },
+    {
+      "unit": "Unit 4: Monitor and manage governance",
+      "q": "How often do tenant-wide Govern insights refresh for Fabric admins?",
+      "a": "Daily, from admin monitoring storage.\n\nExam tip: Expect a short delay between a change and its appearance in admin insights."
+    },
+    {
+      "unit": "Unit 4: Monitor and manage governance",
+      "q": "What do data owners see in the Govern section, and when does it refresh?",
+      "a": "Insights scoped to the items they own, refreshed when they access the section."
+    },
+    {
+      "unit": "Unit 4: Monitor and manage governance",
+      "q": "How can admins and data owners narrow Govern insights to one business area?",
+      "a": "Filter the view by domain."
+    },
+    {
+      "unit": "Unit 4: Monitor and manage governance",
+      "q": "What does the Secure section of the OneLake catalog provide?",
+      "a": "A centralized view of who can access what across your data estate."
+    },
+    {
+      "unit": "Unit 4: Monitor and manage governance",
+      "q": "How do OneLake security roles differ from workspace roles?",
+      "a": "OneLake security roles control access to specific tables and folders inside items, which is more granular than workspace roles alone."
+    },
+    {
+      "unit": "Unit 4: Monitor and manage governance",
+      "q": "What does role management in the Secure section let you do?",
+      "a": "Audit user access and create, edit, or delete security roles from one place instead of navigating to each item."
+    },
+    {
+      "unit": "Unit 4: Monitor and manage governance",
+      "q": "How do governance signals affect Copilot and data agents?",
+      "a": "They prioritize endorsed items, respect the same label-based access boundaries as human users, and use rich metadata for better response context."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Classify and protect data in Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at Contoso. A lakehouse holding employee salary data sits in a workspace where viewers can export it to Excel. You must make the sensitivity visible in the portal and restrict who can open the item. What should you apply?",
+      "options": [
+        "A sensitivity label backed by a protection policy",
+        "A tag created by the Fabric admin",
+        "A Certified endorsement badge",
+        "A domain assignment for the workspace"
+      ],
+      "answer": 0,
+      "explain": "Why: Sensitivity labels classify the item visibly in the portal, and their protection policies can restrict who opens it. Why not: Tags and domain assignments only categorize and group items; a Certified badge signals quality and trust, and none of these enforce access."
+    },
+    {
+      "unit": "Unit 2: Classify and protect data in Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "Your security team has not yet configured sensitivity labels in the tenant. Consumers still need some signal that a Finance lakehouse holds restricted data. You must act now with the least effort. What should you do?",
+      "options": [
+        "Wait until labels are configured before publishing the item",
+        "Add clear item descriptions and apply tags, and follow workspace naming conventions",
+        "Create a protection policy directly on the lakehouse",
+        "Remove all users from the workspace until labels exist"
+      ],
+      "answer": 1,
+      "explain": "Why: Without labels, descriptions, tags, and naming conventions still give consumers sensitivity information. Why not: Waiting leaves consumers with no information; protection policies come with labels the security team configures; removing all users blocks legitimate work instead of informing consumers."
+    },
+    {
+      "unit": "Unit 2: Classify and protect data in Microsoft Fabric",
+      "type": "single_mcq",
+      "q": "At Fabrikam, raw HR data lands in a lakehouse and feeds a warehouse, a semantic model, and dozens of reports. You must classify the whole chain with the least administrative effort. Where should you apply the sensitivity label?",
+      "options": [
+        "On each report after it is published",
+        "On the semantic model only",
+        "On the lakehouse at ingestion time",
+        "On the workspace that holds the items"
+      ],
+      "answer": 2,
+      "explain": "Why: Labels flow downstream through inheritance, so labeling the lakehouse at ingestion protects every item built from it. Why not: Labeling reports or the semantic model covers only part of the chain and repeats work; labels apply to items, not to workspaces."
+    },
+    {
+      "unit": "Unit 3: Endorse and document data assets",
+      "type": "single_mcq",
+      "q": "A reporting team asks you to endorse their content so it is badged and ranked higher in OneLake catalog searches. Their collection includes semantic models, reports, and Power BI dashboards. Which item type cannot be promoted or certified?",
+      "options": [
+        "Semantic models",
+        "Lakehouses",
+        "Power BI reports",
+        "Power BI dashboards"
+      ],
+      "answer": 3,
+      "explain": "Why: Nearly all Fabric and Power BI items can be promoted or certified, except Power BI dashboards. Why not: Semantic models, lakehouses, and reports all support endorsement, and data-bearing items such as semantic models and lakehouses can even carry Master data."
+    },
+    {
+      "unit": "Unit 3: Endorse and document data assets",
+      "type": "single_mcq",
+      "q": "You have write permissions on a semantic model that your team has tested and now uses daily, but you are not an authorized reviewer. You want to signal that the model is ready for team-level use. Which endorsement should you apply?",
+      "options": [
+        "Master data",
+        "Certified",
+        "Promoted",
+        "Leave it unendorsed"
+      ],
+      "answer": 2,
+      "explain": "Why: Promoted means tested and ready for team-level use, and any user with write permissions can apply it. Why not: Certified and Master data can only be set by authorized reviewers; leaving it unendorsed signals that the model is personal or unreviewed."
+    },
+    {
+      "unit": "Unit 4: Monitor and manage governance",
+      "type": "single_mcq",
+      "q": "As a Fabric admin you add descriptions to several lakehouses, but the tenant-wide Govern insights still list them as missing descriptions an hour later. What explains the discrepancy?",
+      "options": [
+        "Descriptions are never included in governance insights",
+        "Admin insights refresh daily from admin monitoring storage",
+        "Insights only appear after the items are certified",
+        "Insights are limited to items inside a single domain"
+      ],
+      "answer": 1,
+      "explain": "Why: Tenant-wide admin insights refresh daily from admin monitoring storage, so changes take a short time to appear. Why not: Missing descriptions are a tracked gap; endorsement is not a prerequisite for insights; domain is an optional filter, not a scope limit."
+    },
+    {
+      "unit": "Unit 4: Monitor and manage governance",
+      "type": "single_mcq",
+      "q": "An auditor asks which users can read two specific tables inside a production lakehouse, not the whole workspace. You must review and adjust that access from one central place. What should you use?",
+      "options": [
+        "Workspace roles in the Secure section",
+        "Govern insights filtered by domain",
+        "Sensitivity label protection policies",
+        "OneLake security roles in the Secure section"
+      ],
+      "answer": 3,
+      "explain": "Why: OneLake security roles control access to specific tables and folders within items, and role management lets you audit and edit them centrally. Why not: Workspace roles are item-wide; Govern insights report gaps rather than access; protection policies enforce label-based restrictions, not table scope."
+    },
+    {
+      "unit": "Unit 2: Classify and protect data in Microsoft Fabric",
+      "type": "multi_select",
+      "q": "Compliance asks you to prove that a Confidential label on a lakehouse keeps working after analysts build downstream content and share files outside Fabric. Which two behaviors of sensitivity labels support this? (Choose two.)",
+      "options": [
+        "Labels are inherited automatically as data moves into warehouses, semantic models, and reports",
+        "Labels travel with data exported through supported paths such as Excel and PDF",
+        "Labels are applied automatically by Fabric to every new item",
+        "Labels replace workspace role assignments for the item",
+        "Labels can only be applied to semantic models and reports"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: Labels flow downstream through inheritance and persist in exports to supported formats such as Excel, PDF, PowerPoint, and Power BI Desktop. Why not: Someone must apply the initial label; labels do not replace workspace roles; labels are visible on all item types, not just models and reports."
+    },
+    {
+      "unit": "Unit 3: Endorse and document data assets",
+      "type": "multi_select",
+      "q": "Consumers keep rebuilding datasets that already exist because they cannot tell what your curated lakehouse contains or which project it belongs to. You want to improve discoverability in the OneLake catalog. Which two actions should you take? (Choose two.)",
+      "options": [
+        "Write a clear description explaining what the data contains and how it is used",
+        "Apply tags that categorize the item by project and refresh frequency",
+        "Grant every user the Viewer role on the workspace",
+        "Apply a Highly Confidential sensitivity label to the item",
+        "Export the item definition to a Power BI Desktop file"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: Descriptions let consumers evaluate an item without opening it, and tags let them search and filter by project or refresh frequency. Why not: Broad Viewer access grants permissions rather than context; a sensitivity label classifies risk; exporting a file does not surface the item in the catalog."
+    },
+    {
+      "unit": "Unit 4: Monitor and manage governance",
+      "type": "multi_select",
+      "q": "A new data owner asks what the Secure section of the OneLake catalog offers compared with the Govern section. Which two capabilities belong to the Secure section? (Choose two.)",
+      "options": [
+        "A view of workspace roles showing which users and groups have access and at what level",
+        "Role management for creating, editing, and deleting security roles from one place",
+        "Reports breaking down label coverage and data freshness",
+        "Insights listing items that have no description",
+        "Recommended actions with guidance for closing governance gaps"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: The Secure section shows workspace roles and OneLake security roles and lets you manage and audit those roles centrally. Why not: Coverage and freshness reports, insights about missing descriptions, and recommended actions all come from the Govern section."
+    },
+    {
+      "unit": "Unit 2: Classify and protect data in Microsoft Fabric",
+      "type": "build_list",
+      "q": "A sensitivity label applied at ingestion is inherited along a typical Fabric data flow. Order the stages the label passes through.",
+      "options": [
+        "Semantic model",
+        "Lakehouse where the data is ingested",
+        "Reports delivered to consumers",
+        "Warehouse or SQL analytics endpoint"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": "Why: Data is ingested into the lakehouse, served through a warehouse or SQL analytics endpoint, modeled in a semantic model, and finally consumed in reports, and the label is inherited at each step."
+    },
+    {
+      "unit": "Unit 3: Endorse and document data assets",
+      "type": "matching",
+      "q": "Match each endorsement state to what it tells data consumers.",
+      "options": [
+        "Promoted -> Tested and ready for team-level use",
+        "Certified -> Meets organizational quality standards",
+        "Master data -> Authoritative source for core data",
+        "No endorsement -> Personal, experimental, or not yet reviewed"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Promoted marks team-ready content; Certified meets organizational quality standards; Master data is the authoritative source for core data; an absent badge marks personal or unreviewed items."
+    },
+    {
+      "unit": "Unit 4: Monitor and manage governance",
+      "type": "matching",
+      "q": "Match each OneLake catalog governance capability to what it provides.",
+      "options": [
+        "Govern insights -> Highlight items missing descriptions or sensitivity labels",
+        "Govern reports -> Break down label coverage, endorsement status, and data freshness",
+        "Workspace roles -> Show which users and groups can access each workspace",
+        "OneLake security roles -> Control access to specific tables and folders inside items"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Insights surface governance gaps; reports summarize coverage, endorsement, and freshness; workspace roles show workspace-level access; OneLake security roles scope access to tables and folders."
+    }
+  ]
+}

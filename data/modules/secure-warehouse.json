@@ -1,0 +1,455 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "q": "What does dynamic data masking change about the values stored in a warehouse column?",
+      "a": "Nothing. Masking is applied to query results at query time, so the real values stay intact in storage."
+    },
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "q": "At what level are dynamic data masking rules defined, and what T-SQL applies one?",
+      "a": "At the column level, with ALTER TABLE ... ALTER COLUMN ... ADD MASKED WITH (FUNCTION = '...')."
+    },
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "q": "Why can dynamic data masking be added to an existing warehouse with little effort?",
+      "a": "Masking happens at query time rather than in storage, so no schema changes and no application modifications are needed."
+    },
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "q": "What does the default() masking function return for numeric, string, and date columns?",
+      "a": "Numbers become 0, strings become XXXX, and dates become 1900-01-01."
+    },
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "q": "How does the email() masking function display a value such as johndoe@contoso.com?",
+      "a": "It shows only the first character and appends a fixed .com suffix, producing j*****@contoso.com."
+    },
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "q": "Which masking function exposes a chosen number of characters at the start and end of a value?",
+      "a": "partial(prefix, padding, suffix), which is useful for partial identifiers such as the last four digits of a credit card."
+    },
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "q": "What does the random(low, high) masking function do?",
+      "a": "It replaces numeric or binary values with a random number inside the specified range."
+    },
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "q": "Which T-SQL statement removes an existing mask from a column?",
+      "a": "ALTER TABLE ... ALTER COLUMN ... DROP MASKED."
+    },
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "q": "Which users see unmasked values by default, without any additional grant?",
+      "a": "Users holding the CONTROL permission, which includes workspace Admins, Members, and Contributors.\n\nExam tip: Everyone else needs an explicit UNMASK grant on the object."
+    },
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "q": "Which permission lets a specific non-admin user read the real values behind a mask?",
+      "a": "UNMASK, granted on the object, for example GRANT UNMASK ON dbo.Customers TO [user@contoso.com]; REVOKE UNMASK removes it."
+    },
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "q": "Which permission allows a data engineer to add or remove masking rules without admin rights?",
+      "a": "ALTER ANY MASK.\n\nExam tip: UNMASK only reveals values; ALTER ANY MASK manages the masking rules themselves."
+    },
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "q": "Why is dynamic data masking never enough as a single control?",
+      "a": "The column can still be queried, so a crafted query that triggers a divide-by-zero error can infer the hidden value."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "q": "Which two components work together to enforce row-level security?",
+      "a": "A filter predicate, written as an inline table-valued function, and a security policy that binds the predicate to one or more tables."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "q": "What does a row-level security filter predicate evaluate, and what happens to rows that fail it?",
+      "a": "It evaluates each row and returns true or false; rows returning false are invisible to that user."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "q": "Which statements does a row-level security filter predicate affect?",
+      "a": "SELECT, UPDATE, and DELETE are filtered; INSERT is not affected by filter predicates."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "q": "Why do applications need no code changes when row-level security is enabled?",
+      "a": "Filtering happens in the database engine, so users query the same table and simply receive results scoped to their rows."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "q": "Which function is typically used inside the filter predicate to identify the querying user?",
+      "a": "USER_NAME(), compared against the column that stores the owning user, such as SalesPerson."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "q": "How do you temporarily stop a security policy from filtering rows?",
+      "a": "Set STATE = OFF on the policy; it is created with WITH (STATE = ON) to be active."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "q": "What clause must the inline table-valued function used as a filter predicate include?",
+      "a": "WITH SCHEMABINDING. The function is usually created in a dedicated security schema such as Sec."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "q": "Are workspace Admins, Members, and Contributors exempt from row-level security predicates?",
+      "a": "No. Predicates apply to all users, so the predicate needs an explicit condition if admins require full visibility.\n\nExam tip: Contrast with masking, where CONTROL holders always see real values."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "q": "Which attack can reveal the values of rows that row-level security filters out?",
+      "a": "A side-channel attack, where a crafted query forces an error such as divide-by-zero only when a hidden value meets a condition."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "q": "How can you reduce side-channel risk on a table protected by row-level security?",
+      "a": "Combine it with column-level security and dynamic data masking, and monitor changes to security policies."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "q": "Which permission should be restricted to trusted users to protect row-level security configuration?",
+      "a": "ALTER ANY SECURITY POLICY."
+    },
+    {
+      "unit": "Unit 4: Implement column-level security",
+      "q": "What does a user see when they select a column that column-level security protects from them?",
+      "a": "They receive a permission error for that query, while the rest of the table remains accessible to them normally."
+    },
+    {
+      "unit": "Unit 4: Implement column-level security",
+      "q": "Which T-SQL pattern implements column-level security on a shared table?",
+      "a": "Grant SELECT on the table to each role, then explicitly DENY SELECT on the sensitive column to the roles that must not read it."
+    },
+    {
+      "unit": "Unit 4: Implement column-level security",
+      "q": "Does column-level security require any change to the table's structure?",
+      "a": "No. The restriction is expressed through permissions, so the table keeps all of its columns unchanged."
+    },
+    {
+      "unit": "Unit 4: Implement column-level security",
+      "q": "What happens to a Power BI Direct Lake query when the table has column-level security applied?",
+      "a": "It automatically falls back to DirectQuery mode; security is still enforced, but performance differs from the Direct Lake baseline."
+    },
+    {
+      "unit": "Unit 4: Implement column-level security",
+      "q": "Which steps come before granting and denying permissions in the column-level security workflow?",
+      "a": "Identify the sensitive columns, create roles that reflect job functions, and assign each user to the matching role."
+    },
+    {
+      "unit": "Unit 5: Configure SQL granular permissions using T-SQL",
+      "q": "What is the result when a user holds both a GRANT and a DENY on the same permission?",
+      "a": "DENY always wins, so the access is blocked regardless of which role supplied the grant."
+    },
+    {
+      "unit": "Unit 5: Configure SQL granular permissions using T-SQL",
+      "q": "Which four core data manipulation permissions apply to warehouse tables and views?",
+      "a": "SELECT, INSERT, UPDATE, and DELETE."
+    },
+    {
+      "unit": "Unit 5: Configure SQL granular permissions using T-SQL",
+      "q": "Which permissions apply to warehouse functions and stored procedures?",
+      "a": "EXECUTE to run the object, ALTER to modify its definition, and CONTROL for full ownership-level rights."
+    },
+    {
+      "unit": "Unit 5: Configure SQL granular permissions using T-SQL",
+      "q": "How do you let an application read data without granting access to the base tables?",
+      "a": "Grant EXECUTE on the stored procedures it uses and deny SELECT on the underlying tables."
+    },
+    {
+      "unit": "Unit 5: Configure SQL granular permissions using T-SQL",
+      "q": "Under least privilege, what should a read-only reporting role receive?",
+      "a": "SELECT on the specific views it needs, rather than broad access to the underlying tables."
+    },
+    {
+      "unit": "Unit 5: Configure SQL granular permissions using T-SQL",
+      "q": "What should happen to temporary elevated access once the task is finished?",
+      "a": "It should be revoked, limiting the impact if a credential is compromised or a destructive query runs."
+    },
+    {
+      "unit": "Unit 5: Configure SQL granular permissions using T-SQL",
+      "q": "Besides whole tables and views, at what finer scope can these permissions be applied?",
+      "a": "At the column level within a table or view, which pairs naturally with column-level security."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at Contoso Retail. Analysts must keep querying the Customers table in the warehouse, but they must not be able to read full email addresses. The stored values must stay unchanged and no existing report query may be rewritten. What should you do?",
+      "options": [
+        "Deny SELECT on the Email column to the analysts",
+        "Create a security policy with a filter predicate on the Customers table",
+        "Add a mask to the Email column using ADD MASKED WITH (FUNCTION = 'email()')",
+        "Create a view that omits Email and grant the analysts SELECT on the view"
+      ],
+      "answer": 2,
+      "explain": "Why: Dynamic data masking obscures the value in query results at query time, leaving stored data and existing queries untouched. Why not: Denying SELECT on the column makes their queries fail with an error; a filter predicate removes rows rather than hiding column values; a view forces the analysts to query a different object."
+    },
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "type": "single_mcq",
+      "q": "A data engineer at Contoso must add and remove masking rules on warehouse columns as new sensitive fields arrive. You must grant the minimum permission required and must not make the engineer a workspace Admin. Which permission should you grant?",
+      "options": [
+        "ALTER ANY MASK",
+        "UNMASK on each masked table",
+        "CONTROL on the warehouse",
+        "ALTER ANY SECURITY POLICY"
+      ],
+      "answer": 0,
+      "explain": "Why: ALTER ANY MASK lets a user add or drop masks without admin rights or table ownership. Why not: UNMASK only reveals real values behind existing masks; CONTROL grants ownership-level rights, far more than needed; ALTER ANY SECURITY POLICY governs row-level security policies, not masking rules."
+    },
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "type": "single_mcq",
+      "q": "After masking the CreditCardNumber column in the Customers table, a colleague who holds the workspace Contributor role reports that she still sees the full numbers. Other analysts see only the last four digits. What explains this behavior?",
+      "options": [
+        "The partial() function reveals the full value for numeric columns",
+        "The mask takes effect only after the policy is set to STATE = ON",
+        "Masks apply only to users who were granted the UNMASK permission",
+        "Contributors hold the CONTROL permission, which always returns real values"
+      ],
+      "answer": 3,
+      "explain": "Why: Admins, Members, and Contributors hold CONTROL, so they always see unmasked data. Why not: partial() masks the column for every nonprivileged user; STATE = ON belongs to row-level security policies, not masks; UNMASK is what lets a user bypass a mask, so it cannot be what enforces one."
+    },
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "type": "multi_select",
+      "q": "At Contoso, an auditor must read the real values in the masked Customers table, and a data engineer must be able to add and remove masks on warehouse columns. Neither user may receive workspace Admin rights. Which two permissions should you grant? (Choose two.)",
+      "options": [
+        "GRANT UNMASK ON dbo.Customers to the auditor",
+        "GRANT CONTROL ON dbo.Customers to the auditor",
+        "GRANT ALTER ANY MASK to the data engineer",
+        "GRANT ALTER ANY SECURITY POLICY to the data engineer",
+        "Add both users to the Member workspace role"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: UNMASK on the table lets the auditor read real values, and ALTER ANY MASK lets the engineer manage masking rules without admin rights. Why not: CONTROL grants ownership-level rights; ALTER ANY SECURITY POLICY applies to row-level security; the Member role grants broad workspace access and already returns unmasked data."
+    },
+    {
+      "unit": "Unit 2: Explore dynamic data masking",
+      "type": "matching",
+      "q": "Match each dynamic data masking function to the result it produces.",
+      "options": [
+        "default() on a string column -> XXXX",
+        "email() -> j*****@contoso.com",
+        "partial(prefix, padding, suffix) -> Last four digits shown after custom padding",
+        "random(low, high) -> A random number inside a specified range"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: default() replaces a string with XXXX; email() keeps the first character and adds a fixed .com suffix; partial() exposes characters at the start and end with padding between them; random() substitutes a number from the given range."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "type": "single_mcq",
+      "q": "At Contoso, one shared Sales table is queried by every salesperson. Each salesperson must see only their own orders, while the sales administrator must see all rows. Existing application queries and reports must not be modified. What should you implement?",
+      "options": [
+        "Column-level security that denies SELECT on the SalesPerson column",
+        "A filter predicate function and a security policy on the Sales table",
+        "A separate view per salesperson with SELECT granted individually",
+        "A mask on the SalesPerson column that hides other users' identities"
+      ],
+      "answer": 1,
+      "explain": "Why: Row-level security applies a filter predicate through a security policy, and the predicate can include a condition that lets the administrator see every row. Why not: Denying a column hides a field, not rows; per-salesperson views force query changes and extra maintenance; a mask hides values but still returns all rows."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "type": "single_mcq",
+      "q": "You enable row-level security on the Sales table at Contoso. Afterward, the workspace Admin reports that the reports she owns return no rows at all, while analysts see exactly the rows they expect. What is the most likely cause?",
+      "options": [
+        "Security policies stay disabled for Admins until the policy is recreated",
+        "The policy was created with STATE = OFF, so owners receive no rows",
+        "The filter predicate has no explicit condition that matches the Admin account",
+        "The Admin account also needs the UNMASK permission on the Sales table"
+      ],
+      "answer": 2,
+      "explain": "Why: Predicates apply to every user, including Admins, Members, and Contributors, so admin visibility requires an explicit condition in the predicate. Why not: Admins are not exempt by design; STATE = OFF disables filtering and would return all rows; UNMASK affects dynamic data masking, not row filtering."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "type": "single_mcq",
+      "q": "A security policy with a filter predicate is active on the Contoso Sales table. You are reviewing how that policy affects a nightly process that writes to the same table while salespeople query it. How does the predicate affect their statements?",
+      "options": [
+        "SELECT, UPDATE, and DELETE are filtered, but INSERT is not affected",
+        "SELECT, UPDATE, DELETE, and INSERT are all filtered by the predicate",
+        "Only SELECT is filtered, while UPDATE, DELETE, and INSERT are unaffected",
+        "Only UPDATE and DELETE are filtered, while SELECT returns every row"
+      ],
+      "answer": 0,
+      "explain": "Why: A filter predicate makes non-matching rows invisible for SELECT, UPDATE, and DELETE, while INSERT is not affected. Why not: Including INSERT overstates the predicate's reach; limiting filtering to SELECT ignores that hidden rows also cannot be updated or deleted; the final option would leave every row readable."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "type": "multi_select",
+      "q": "You must ensure that each salesperson querying the shared Sales table in the Contoso warehouse sees only their own rows, without changing any application query. Which two objects should you create? (Choose two.)",
+      "options": [
+        "A database role for each salesperson",
+        "An inline table-valued function that returns a row when the user matches",
+        "A view that filters the Sales table with a WHERE clause",
+        "A security policy that adds the function as a filter predicate on Sales",
+        "A mask on the SalesPerson column of the Sales table"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explain": "Why: Row-level security needs a filter predicate written as an inline table-valued function, plus a security policy that binds that predicate to the table. Why not: Database roles alone filter nothing; a filtering view forces applications to query a different object; a mask hides column values rather than removing rows."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "type": "multi_select",
+      "q": "Your Contoso warehouse uses row-level security on a table that holds commission data. A security review warns that crafted queries could infer the values of rows the policy filters out. Which two actions should you take to reduce that risk? (Choose two.)",
+      "options": [
+        "Combine the policy with column-level security and dynamic data masking",
+        "Set the security policy to STATE = OFF outside business hours",
+        "Restrict the ALTER ANY SECURITY POLICY permission to trusted users",
+        "Grant all analysts CONTROL on the table so filtering stays consistent",
+        "Replace the filter predicate with filtering in the reporting application"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: Layering column-level security and masking over row-level security narrows what a crafted query can infer, and limiting ALTER ANY SECURITY POLICY protects the policy itself. Why not: Turning the policy off removes filtering entirely; CONTROL would let analysts read everything; application-side filtering leaves direct queries unprotected."
+    },
+    {
+      "unit": "Unit 3: Implement row-level security",
+      "type": "build_list",
+      "q": "Order the steps to enforce row-level security on the shared Sales table.",
+      "options": [
+        "Create a security policy that adds the function as a filter predicate on Sales",
+        "Create a dedicated schema to hold the security objects",
+        "Query Sales as a salesperson to confirm only their rows return",
+        "Create a schema-bound inline function that compares the row to USER_NAME()"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": "Why: The security schema must exist before the predicate function is created in it, the function must exist before a policy can reference it, and verification is only meaningful once the policy is active."
+    },
+    {
+      "unit": "Unit 4: Implement column-level security",
+      "type": "single_mcq",
+      "q": "A Power BI semantic model at Contoso reads a warehouse table in Direct Lake mode. After you apply column-level security to that table, report users notice different query performance, although the restricted column is still protected. What has changed?",
+      "options": [
+        "The semantic model now imports the table on a scheduled refresh",
+        "The restricted column is dropped from the model, forcing a reload",
+        "Direct Lake caching is disabled until the DENY statements are revoked",
+        "Queries fall back to DirectQuery mode while security is still enforced"
+      ],
+      "answer": 3,
+      "explain": "Why: When column-level security is applied, Direct Lake queries automatically fall back to DirectQuery, so enforcement continues but performance differs from the Direct Lake baseline. Why not: No switch to import or scheduled refresh occurs; the column is not dropped from the model; DENY statements do not toggle caching."
+    },
+    {
+      "unit": "Unit 4: Implement column-level security",
+      "type": "multi_select",
+      "q": "In the Contoso healthcare warehouse, the Patients table includes a MedicalHistory column. Receptionists must keep querying the table but must never read MedicalHistory, and the table structure must not change. Which two actions should you take for the Receptionist role? (Choose two.)",
+      "options": [
+        "Grant SELECT on dbo.Patients to the Receptionist role",
+        "Deny SELECT on dbo.Patients (MedicalHistory) to the Receptionist role",
+        "Revoke SELECT on dbo.Patients from the Receptionist role",
+        "Add a default() mask to the MedicalHistory column",
+        "Create a security policy with a filter predicate on dbo.Patients"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: Column-level security grants table access to the role and then explicitly denies SELECT on the sensitive column, which returns a permission error only for that column. Why not: Revoking SELECT removes access to the whole table; a mask still allows the column to be queried; a filter predicate restricts rows, not columns."
+    },
+    {
+      "unit": "Unit 4: Implement column-level security",
+      "type": "build_list",
+      "q": "Order the steps to apply column-level security to the MedicalHistory column.",
+      "options": [
+        "Assign each user to the role that matches their job",
+        "Grant SELECT on the table, then deny SELECT on MedicalHistory",
+        "Identify the columns that hold data requiring restricted access",
+        "Create roles that reflect job functions, such as Doctor and Receptionist"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "explain": "Why: You must know which columns are sensitive before defining roles, roles must exist before users can be assigned to them, and permissions are granted and denied once role membership reflects each job function."
+    },
+    {
+      "unit": "Unit 5: Configure SQL granular permissions using T-SQL",
+      "type": "single_mcq",
+      "q": "An internal application at Contoso reads warehouse data only through stored procedures. You must configure permissions so that the application cannot query the underlying tables directly, following the principle of least privilege. What should you do?",
+      "options": [
+        "Grant the application CONTROL on the warehouse and audit its queries",
+        "Grant EXECUTE on the procedures and deny SELECT on the tables",
+        "Grant SELECT on the tables and deny ALTER on the stored procedures",
+        "Grant the application the Contributor workspace role for the warehouse"
+      ],
+      "answer": 1,
+      "explain": "Why: EXECUTE lets the application run its procedures while DENY SELECT blocks direct table reads, enforcing a controlled access pattern. Why not: CONTROL confers ownership-level rights; granting SELECT on the tables is exactly the direct access you must prevent; the Contributor role grants broad workspace access well beyond what the application needs."
+    },
+    {
+      "unit": "Unit 5: Configure SQL granular permissions using T-SQL",
+      "type": "single_mcq",
+      "q": "A Contoso user belongs to two database roles in the warehouse. One role is granted SELECT on dbo.Payroll, and the other role is denied SELECT on the same table. The user reports an error when querying the table. Why does this happen?",
+      "options": [
+        "The two role assignments cancel out and the permission stays unresolved",
+        "The permission that was granted most recently is the one the engine applies",
+        "DENY always takes precedence over GRANT for the same permission",
+        "Role permissions apply only after REVOKE is run on the older role"
+      ],
+      "answer": 2,
+      "explain": "Why: When a user holds both a GRANT and a DENY on the same permission, DENY always wins and access is blocked. Why not: The assignments do not cancel out or stay unresolved; the engine does not favor the most recent grant; REVOKE removes a permission entry but is not needed for DENY to take effect."
+    },
+    {
+      "unit": "Unit 5: Configure SQL granular permissions using T-SQL",
+      "type": "multi_select",
+      "q": "You are tightening permissions on a Contoso warehouse. A service application reads data through stored procedures, and a reporting team needs read access to curated views. You must apply the principle of least privilege. Which two permission assignments should you make? (Choose two.)",
+      "options": [
+        "Grant the application EXECUTE on the stored procedures it calls",
+        "Grant the application SELECT on the tables those procedures read",
+        "Grant the reporting team SELECT on the specific curated views",
+        "Grant the reporting team SELECT on every table in the warehouse",
+        "Grant the application and the reporting team CONTROL on the warehouse"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: The application needs only EXECUTE on the procedures it calls, and the reporting team needs only SELECT on the views it reads. Why not: Granting SELECT on the underlying tables, or on every table, exceeds what each identity requires; CONTROL hands both of them ownership-level rights over the warehouse."
+    },
+    {
+      "unit": "Unit 5: Configure SQL granular permissions using T-SQL",
+      "type": "matching",
+      "q": "Match each T-SQL permission to what it allows on a warehouse object.",
+      "options": [
+        "SELECT -> Read data from a table or view",
+        "INSERT -> Add new rows to a table or view",
+        "EXECUTE -> Run a stored procedure or function",
+        "CONTROL -> Hold full ownership-level rights over the object"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: SELECT reads data from the object; INSERT adds new rows; EXECUTE runs a stored procedure or function; CONTROL confers full ownership-level rights over the object."
+    }
+  ]
+}

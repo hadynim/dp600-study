@@ -1,0 +1,387 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Get started with Fabric IQ",
+      "q": "In Microsoft Fabric, what does an ontology define?",
+      "a": "A shared definition of business concepts and their connections, expressed as entity types, properties, and relationships, with rules for business logic and metrics from source semantic models."
+    },
+    {
+      "unit": "Unit 2: Get started with Fabric IQ",
+      "q": "Does defining ontology data bindings copy source data into the ontology?",
+      "a": "No. Bindings create a semantic reference layer over the source; only optional graph materialization loads selected data into a queryable graph."
+    },
+    {
+      "unit": "Unit 2: Get started with Fabric IQ",
+      "q": "Which Microsoft IQ area supplies context from policies and authoritative documents?",
+      "a": "Foundry IQ. Work IQ covers how employees work, and Web IQ brings context from the web."
+    },
+    {
+      "unit": "Unit 2: Get started with Fabric IQ",
+      "q": "Through which three layers does Fabric IQ deliver business context?",
+      "a": "Unified data in OneLake, business intelligence in Power BI semantic models, and operational intelligence in ontologies."
+    },
+    {
+      "unit": "Unit 2: Get started with Fabric IQ",
+      "q": "How do Plan mode and Act mode differ in the built-in ontology agent?",
+      "a": "Plan mode only proposes changes for your review; Act mode lets the agent apply changes after you review them."
+    },
+    {
+      "unit": "Unit 2: Get started with Fabric IQ",
+      "q": "Which workspace permission level is required to apply ontology definitions?",
+      "a": "Contributor or higher.\n\nExam tip: Read-only users can still explain and query an existing ontology."
+    },
+    {
+      "unit": "Unit 2: Get started with Fabric IQ",
+      "q": "What are the three main steps of the Fabric IQ ontology workflow?",
+      "a": "Build the vocabulary of entity types, properties, and relationship types; bind definitions to prepared sources; then query through consuming experiences."
+    },
+    {
+      "unit": "Unit 2: Get started with Fabric IQ",
+      "q": "Which permissions do you need on a semantic model to generate an ontology from it?",
+      "a": "Read and Build permissions on the source semantic model."
+    },
+    {
+      "unit": "Unit 2: Get started with Fabric IQ",
+      "q": "Which two tenant settings must a Fabric administrator enable before ontologies can be created?",
+      "a": "Users can create Fabric items, and Users can create ontology (preview) items.\n\nExam tip: Agent experiences add tenant settings, including regional AI processing."
+    },
+    {
+      "unit": "Unit 2: Get started with Fabric IQ",
+      "q": "What does the Configure page expose for an entity type?",
+      "a": "Its properties, identifiers, data bindings, and relationships, so you can verify generated definitions or finish the configuration."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "q": "How many data sources can a Fabric data agent use, and of which types?",
+      "a": "Up to five, in any combination of lakehouses, warehouses, KQL databases, Power BI semantic models, and ontologies."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "q": "What access model do Fabric data agents enforce?",
+      "a": "Read-only access that runs with the requesting user's permissions.\n\nExam tip: Sharing an agent does not grant access to its underlying sources."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "q": "Which two customizations improve a data agent's accuracy?",
+      "a": "Data agent instructions that steer source selection, and example question-query pairs.\n\nExam tip: Example queries are unsupported for Power BI semantic-model sources."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "q": "Which graph model and query language does Graph in Microsoft Fabric use?",
+      "a": "A labeled property graph whose nodes and edges carry labels and properties, queried with GQL, an international standard."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "q": "Does an ontology automatically load entity instances into a graph?",
+      "a": "No. You opt in to graph materialization and select the eligible entity types and relationships to load into a queryable graph."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "q": "Which entities are eligible for graph projection from an ontology?",
+      "a": "Bound, keyed entities backed by Delta tables in lakehouses or mirrored databases.\n\nExam tip: Entities bound to semantic models or multiple tables are ineligible."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "q": "When should you choose Graph in Microsoft Fabric over a direct source query?",
+      "a": "When the relationship path itself explains the answer; simple lookups and trusted aggregates stay with their source engine, avoiding needless materialization and refresh work."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "q": "What does Fabric IQ create when you generate an ontology from a Power BI semantic model?",
+      "a": "Entity types from tables, properties from columns, relationship types from model relationships, and metrics linked to its DAX measures."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "q": "What happens to a DAX measure that becomes an ontology metric?",
+      "a": "The metric keeps its source-owned DAX calculation, so an agent reuses the established measure instead of inventing a formula."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "q": "How does an operations agent differ from a data agent?",
+      "a": "A data agent answers questions with read-only queries; an operations agent evaluates monitoring conditions and responds through configured, approved actions."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "q": "What is Planning in the Fabric IQ workload?",
+      "a": "A no-code platform for collaborative planning, forecasting, and reporting that connects directly to Power BI semantic models and reuses their dimensions, measures, and hierarchies."
+    },
+    {
+      "unit": "Unit 4: Understand the ontology modeling paradigm",
+      "q": "How does the starting question differ between traditional analytical modeling and ontology modeling?",
+      "a": "Traditional modeling starts from the reports, dimensions, and facts needed; ontology modeling starts from core business concepts, how they relate, and which facts matter."
+    },
+    {
+      "unit": "Unit 4: Understand the ontology modeling paradigm",
+      "q": "How does an entity type differ from a database table?",
+      "a": "An entity type is a conceptual definition created before binding; a table combines schema definition with data storage."
+    },
+    {
+      "unit": "Unit 4: Understand the ontology modeling paradigm",
+      "q": "What is the difference between an entity type and an entity instance?",
+      "a": "Vessel is the entity type; vessel V001 resolved from a bound record is an instance, and VesselType is a property value on it."
+    },
+    {
+      "unit": "Unit 4: Understand the ontology modeling paradigm",
+      "q": "How does an ontology relationship differ from a foreign key?",
+      "a": "A relationship is named and directional, carrying reusable business meaning; a foreign key only identifies a connection between records."
+    },
+    {
+      "unit": "Unit 4: Understand the ontology modeling paradigm",
+      "q": "Why does the carries relationship not substitute for requiresEquipment when judging task risk?",
+      "a": "A vessel carrying equipment is not a task requiring it, so a fault in unrelated onboard equipment should not flag every task on that vessel."
+    },
+    {
+      "unit": "Unit 4: Understand the ontology modeling paradigm",
+      "q": "How are business rules stored in the updated ontology experience?",
+      "a": "As natural-language definitions linked to relevant entity types, properties, or relationships.\n\nExam tip: Ontology never executes a rule or authorizes an operational decision."
+    },
+    {
+      "unit": "Unit 4: Understand the ontology modeling paradigm",
+      "q": "For intervals that exclude their end time, which test shows a blocking maintenance order overlaps a planned task?",
+      "a": "BlockedFrom < PlannedEnd and BlockedUntil > PlannedStart."
+    },
+    {
+      "unit": "Unit 4: Understand the ontology modeling paradigm",
+      "q": "What does marking EquipmentId as the entity type key do, and what does it not do?",
+      "a": "It identifies each equipment instance, but it does not reconcile identifiers that differ between source systems."
+    },
+    {
+      "unit": "Unit 4: Understand the ontology modeling paradigm",
+      "q": "What must you define when an entity type takes a secondary property binding?",
+      "a": "How the secondary source relates to the primary source through common columns.\n\nExam tip: Extra bindings never reconcile inconsistent identifiers or units."
+    },
+    {
+      "unit": "Unit 4: Understand the ontology modeling paradigm",
+      "q": "Why can a materialized graph answer differ from a direct source query?",
+      "a": "A source query reads the bound source, while a materialized graph can retain older data until its manual or scheduled refresh runs."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Get started with Fabric IQ",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at an offshore construction company. A production Power BI semantic model already defines project, vessel, equipment, and task tables with trusted DAX measures. Teams now need shared entity definitions and relationship exploration across domains with the least effort. What should you do?",
+      "options": [
+        "Generate an initial ontology from the existing semantic model",
+        "Design a new star schema in a warehouse for each domain",
+        "Replace the semantic model with an ontology item",
+        "Materialize a graph directly from the semantic model"
+      ],
+      "answer": 0,
+      "explain": "Why: Fabric generates entity types, properties, relationship types, and metrics from a semantic model, reusing established definitions. Why not: New star schemas repeat report-specific modeling; an ontology complements a semantic model rather than replacing it; semantic-model-bound entities are not eligible for graph projection."
+    },
+    {
+      "unit": "Unit 2: Get started with Fabric IQ",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer. The equipment register and maintenance orders sit in lakehouse Delta tables, and governance forbids duplicating them. Business users must reach these records through shared ontology concepts. What should you configure?",
+      "options": [
+        "Graph materialization of every entity type and relationship",
+        "Data bindings that map source columns to ontology properties",
+        "An import of the tables into the ontology item as stored instances",
+        "An import-mode semantic model over the two tables"
+      ],
+      "answer": 1,
+      "explain": "Why: Data bindings create a semantic reference layer over the sources and do not copy data into the ontology. Why not: Graph materialization loads selected data into a separate store; importing into the ontology item or into an import-mode model both duplicate the records."
+    },
+    {
+      "unit": "Unit 2: Get started with Fabric IQ",
+      "type": "single_mcq",
+      "q": "A business analyst with read-only workspace access opens your ontology, switches the built-in ontology agent to Act mode, and asks it to add a requiresEquipment relationship. The change is not applied. What does the analyst need?",
+      "options": [
+        "Build permission on the source semantic model",
+        "Contributor or higher permission on the workspace",
+        "The Users can create Fabric items tenant setting",
+        "A supported nontrial capacity for the workspace"
+      ],
+      "answer": 1,
+      "explain": "Why: Applying ontology definitions requires Contributor or higher; read-only users can only explain and query. Why not: Build permission applies to generating an ontology from a semantic model; the tenant setting is an administrator prerequisite for creating items; nontrial capacity is an operations agent requirement."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "type": "single_mcq",
+      "q": "A project manager wants natural-language answers that span a project lakehouse, a warehouse, a maintenance KQL database, a finance semantic model, and your ontology, all in one experience. You must avoid asking the manager to write queries. What should you configure?",
+      "options": [
+        "Five separate agents, one for each source",
+        "A Planning sheet connected to the semantic model",
+        "One Fabric data agent with all five sources",
+        "An operations agent for each source"
+      ],
+      "answer": 2,
+      "explain": "Why: A data agent accepts up to five sources in any combination, picks the relevant one, and generates SQL, DAX, or KQL. Why not: Separate agents add needless items; Planning supports forecasting from semantic models; operations agents monitor conditions and take actions instead of answering questions."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "type": "single_mcq",
+      "q": "You generated an ontology from a Power BI semantic model and now want to traverse maintenance-to-equipment-to-task paths in Graph in Microsoft Fabric. The entity types are bound only to that semantic model. What must you do first?",
+      "options": [
+        "Enable Act mode on the ontology agent",
+        "Publish the ontology to Microsoft 365 Copilot",
+        "Add a natural-language rule describing the dependency",
+        "Bind the entity types to keyed Delta tables in a lakehouse"
+      ],
+      "answer": 3,
+      "explain": "Why: Graph projection requires bound, keyed entities backed by Delta tables in lakehouses or mirrored databases, so semantic-model bindings must be replaced. Why not: Act mode only lets the agent apply definition changes; publishing extends agent reach; a natural-language rule adds context but loads no graph data."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "type": "single_mcq",
+      "q": "A maintenance supervisor wants to be notified whenever a crane's hydraulic temperature passes the team's threshold. You already saved a natural-language rule in the ontology describing that condition. What else is required?",
+      "options": [
+        "Nothing, because the saved rule evaluates bound data automatically",
+        "Graph materialization of Equipment and MaintenanceOrder",
+        "An operations agent with the condition and an approved action",
+        "Sharing the ontology item with the maintenance team"
+      ],
+      "answer": 2,
+      "explain": "Why: Monitoring needs an operations agent with an explicit condition and configured action, reviewed before you start it. Why not: An ontology rule supplies context and never runs itself; graph materialization supports relationship traversal; sharing the item grants access but creates no alert."
+    },
+    {
+      "unit": "Unit 4: Understand the ontology modeling paradigm",
+      "type": "single_mcq",
+      "q": "Crane E002 sits on vessel V001 and has an open, operation-blocking maintenance order. Task T001 is assigned to V001 but requires only crane E001. A planner asks whether T001 is blocked. What does the ontology evidence support?",
+      "options": [
+        "T001 is at risk because its vessel carries affected equipment",
+        "Every task assigned to V001 should be flagged until E002 is repaired",
+        "V001 should be marked unavailable for the planned window",
+        "T001 is not blocked, because carries is not requiresEquipment"
+      ],
+      "answer": 3,
+      "explain": "Why: The dependency that matters is requiresEquipment, and T001 requires E001 rather than E002. Why not: Carrying equipment is not requiring it, so neither the vessel-based risk claim nor flagging every task on V001 follows; marking the vessel unavailable is an operational decision the ontology does not authorize."
+    },
+    {
+      "unit": "Unit 4: Understand the ontology modeling paradigm",
+      "type": "single_mcq",
+      "q": "Task T001 is planned from 08:00 to 14:00 and maintenance order M001 blocks crane E001 from 06:00 to 18:00 the same day. Both intervals use one time zone and exclude their end time. Which test should your query use to detect the conflict?",
+      "options": [
+        "BlockedFrom < PlannedEnd and BlockedUntil > PlannedStart",
+        "BlockedFrom > PlannedStart and BlockedUntil < PlannedEnd",
+        "BlockedFrom = PlannedStart and BlockedUntil = PlannedEnd",
+        "BlockedUntil < PlannedStart or BlockedFrom > PlannedEnd"
+      ],
+      "answer": 0,
+      "explain": "Why: With end-exclusive intervals, an overlap means the block starts before the task ends and ends after the task starts. Why not: The containment test catches only blocks wholly inside the window; the equality test demands identical intervals; the last test describes intervals that do not overlap at all."
+    },
+    {
+      "unit": "Unit 2: Get started with Fabric IQ",
+      "type": "multi_select",
+      "q": "You are a Fabric analytics engineer for an offshore construction company that already publishes a certified Power BI semantic model. Teams now ask how projects, tasks, equipment, and maintenance orders depend on one another. Which two needs are better served by adding a Fabric ontology than by extending the semantic model? (Choose two.)",
+      "options": [
+        "Exploring dependencies among specific projects, tasks, equipment, and maintenance orders",
+        "Publishing a certified set of DAX measures for finance reporting",
+        "Providing shared entity definitions and named directional relationships across domains",
+        "Delivering interactive slicing of installation cost by project and time period",
+        "Storing curated hierarchies tuned for report performance"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: An ontology emphasizes shared business entities, named directional relationships, and cross-domain dependency exploration. Why not: Certified DAX measures, interactive slicing by project and period, and curated hierarchies are all semantic model strengths for consistent calculations and reporting."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "type": "multi_select",
+      "q": "You share a Fabric data agent configured over a project lakehouse and a finance semantic model with a colleague who has no access to that lakehouse. You also want to supply richer guidance for the semantic-model source. Which two statements are true? (Choose two.)",
+      "options": [
+        "The agent answers using the requesting user's own permissions",
+        "Sharing the agent also grants read access to the lakehouse source",
+        "Example question-query pairs are unsupported for semantic-model sources",
+        "The agent can write corrected values back to the lakehouse",
+        "The agent can be configured with up to ten data sources"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: Data agents run read-only under the requesting user's permissions, and example question-query pairs are not currently supported for Power BI semantic-model sources. Why not: Sharing grants no access to sources; agents never write back to data; the configured source limit is five, not ten."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "type": "multi_select",
+      "q": "You must decide whether the Equipment and MaintenanceOrder entity types can be projected into Graph in Microsoft Fabric for dependency traversal. Which two conditions must each entity type meet? (Choose two.)",
+      "options": [
+        "It is bound to a source and has a key defined",
+        "It is backed by Delta tables in a lakehouse or mirrored database",
+        "It was generated from a Power BI semantic model",
+        "It is bound to several different backing tables",
+        "It has a natural-language business rule linked to it"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: Graph projection currently requires bound, keyed entities backed by Delta tables in lakehouses or mirrored databases. Why not: Generation from a semantic model does not make entities graph-ready, multiple backing tables make an entity ineligible, and a linked rule only supplies context."
+    },
+    {
+      "unit": "Unit 4: Understand the ontology modeling paradigm",
+      "type": "multi_select",
+      "q": "You prepared a lakehouse equipment register and an eventhouse of equipment measurements. The two systems use different codes for the same crane, and their capacity columns are named rated_tonnes and capacity_t. Which two actions must you complete before binding both sources to the Equipment entity type? (Choose two.)",
+      "options": [
+        "Reconcile the identifiers that differ between the source systems",
+        "Confirm the candidate columns represent the same quantity and units",
+        "Materialize a graph of the Equipment entity type",
+        "Copy both source tables into the ontology item",
+        "Publish the ontology to Microsoft Copilot Studio"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: Identifiers must agree before binding, and similarly named columns must be verified as the same measure in consistent units. Why not: Graph materialization is an optional execution choice, bindings never copy source tables into the ontology, and publishing to Copilot Studio extends agent reach only."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "type": "build_list",
+      "q": "In a materialized instance graph, order the traversal that explains why project P001 is affected by maintenance order M001.",
+      "options": [
+        "Traverse requiresEquipment in reverse to reach task T001",
+        "Start at maintenance order M001",
+        "Traverse hasTask in reverse to reach project P001",
+        "Follow affects to reach crane E001"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": "Why: The path starts at the maintenance order, follows affects to the blocked equipment, then traverses requiresEquipment and hasTask in reverse to reach the dependent task and the project that owns it."
+    },
+    {
+      "unit": "Unit 2: Get started with Fabric IQ",
+      "type": "matching",
+      "q": "Match each Microsoft IQ area to the context it provides.",
+      "options": [
+        "Work IQ -> How employees work",
+        "Foundry IQ -> Policies and authoritative documents",
+        "Web IQ -> Information from the web",
+        "Fabric IQ -> Business entities and data"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Work IQ covers employee working context; Foundry IQ covers policies and authoritative documents; Web IQ brings web information; Fabric IQ supplies context on business entities and data."
+    },
+    {
+      "unit": "Unit 3: Explore Microsoft Fabric IQ components",
+      "type": "matching",
+      "q": "Match each Fabric IQ workload item to its primary role.",
+      "options": [
+        "Ontology item -> Define business vocabulary and bind it to sources",
+        "Data agent -> Answer natural language questions across sources",
+        "Graph in Microsoft Fabric -> Store and traverse connected data",
+        "Operations agent -> Monitor data and take configured actions"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: An ontology item defines and binds the vocabulary; a data agent answers natural language questions; Graph stores and traverses relationships; an operations agent monitors conditions and runs configured actions."
+    }
+  ]
+}

@@ -1,0 +1,664 @@
+MODULE: Understand Microsoft Fabric IQ fundamentals
+https://learn.microsoft.com/en-us/training/modules/understand-fabric-iq-fundamentals/
+
+
+===== Unit 1: Introduction =====
+https://learn.microsoft.com/en-us/training/modules/understand-fabric-iq-fundamentals/1-introduction
+Read in English
+
+Add
+
+Add to Plans
+
+Introduction
+
+Completed
+
+- 2 minutes
+
+Imagine checking whether equipment is ready for tomorrow's work. For an offshore construction team, a crane under maintenance can put a scheduled foundation installation at risk, even when the vessel is available.
+
+Project schedules, vessel records, equipment registers, and maintenance orders sit in separate lakehouse tables. Equipment measurements arrive in an eventhouse. When a project manager asks, "Which planned foundation installations are at risk tomorrow because required equipment is unavailable?", you need to connect records across systems. The problem is that separate records don't provide shared definitions of required equipment and blocking maintenance, so teams can reach different conclusions about the same task.
+
+For example, task T001 in project P001 installs foundation F001 using crane E001 on vessel V001. An open maintenance order blocks the crane during the planned installation window. You need shared definitions of which equipment a task requires and which maintenance orders block operation to explain why the task is at risk.
+
+Fabric IQ uses an ontology to connect shared business meaning to prepared data, helping teams trace which tasks depend on unavailable equipment. This shared context supports a consistent readiness decision, but identifying task risk still requires explicit logic that checks whether operation-blocking maintenance overlaps the planned use of required equipment.
+
+The goal of this module is to explain how Fabric IQ connects shared business meaning to data so teams can investigate readiness consistently. After completing the module, you can distinguish the roles of its workload items and recognize when an ontology adds reusable business context beyond a reporting schema. This helps you choose how to investigate a dependency without mistaking a shared definition for an automatically calculated risk or action.
+
+Important
+
+The Fabric IQ workload and ontology items covered in this module are in preview. Other workload items can have different release statuses. Check the Fabric IQ overview for the latest availability, including updates about general availability (GA). For preview conditions and limitations, see Microsoft Fabric preview features.
+
+Note
+
+We recognize that different people like to learn in different ways. You can choose to complete this module in video-based format or you can read the content as text and images. The text contains greater detail than the videos, so in some cases you might want to refer to it as supplemental material to the video presentation.
+
+Feedback
+
+Was this page helpful?
+
+Yes
+
+No
+
+No
+
+Need help with this topic?
+
+Want to try using Ask Learn to clarify or guide you through this topic?
+
+Ask Learn
+
+Ask Learn
+
+Suggest a fix?
+
+===== Unit 2: Get started with Fabric IQ =====
+https://learn.microsoft.com/en-us/training/modules/understand-fabric-iq-fundamentals/2-get-started-with-fabric-iq
+Read in English
+
+Add
+
+Add to Plans
+
+Get started with Fabric IQ
+
+Completed
+
+- 11 minutes
+
+Tip
+
+See the Text and images tab for more details!
+
+The installation-readiness question needs shared definitions of tasks, equipment, and maintenance. Fabric IQ supplies this business context as part of Microsoft IQ, the enterprise intelligence layer of the Microsoft stack. - Within Microsoft Fabric, IQ is a dedicated workload where you create ontology items.
+
+Define an ontology
+
+An ontology is a shared definition of business concepts and how they connect. These concepts are represented as entity types, their facts as properties, and their connections as relationships. Rules express business logic, while metrics preserve trusted calculations from source semantic models.
+
+You can also think of an ontology like a business context layer, containing:
+
+- A catalog of concepts (like Project, Vessel, and Equipment) with their properties and relationships
+
+- Data bindings that map concepts to sources such as lakehouse tables, eventhouse tables, and Power BI semantic models
+
+- Business rules linked to the concepts they describe
+
+- Context that agents and other consumers use to query the appropriate sources, with optional graph execution for relationship analysis
+
+Instead of requiring data experts to translate business questions into SQL queries, you model data using business concepts that everyone understands.
+
+The ontology provides a single definition of each concept that can be used by data agents and Graph in Microsoft Fabric for querying and visualization.
+
+Position ontologies alongside semantic models
+
+Power BI semantic models and Fabric ontologies both provide business meaning over data and can ground AI agents. They serve different primary needs within Fabric.
+
+Use the following guidance to decide where each item fits:
+
+Aspect |
+Power BI semantic model |
+Fabric ontology |
+
+Primary emphasis |
+Consistent calculations and interactive analysis |
+Shared business entities and their connections across domains |
+
+Modeling elements |
+Tables, columns, relationships, measures, and hierarchies |
+Entity types, properties, named directional relationships, and data bindings |
+
+Typical use |
+Analyze metrics by project, vessel, or time period |
+Explore dependencies among specific projects, tasks, equipment, and maintenance orders |
+
+An ontology complements a semantic model rather than replacing it.
+
+- Use a semantic model for trusted metrics and reporting.
+
+- Add an ontology when you need shared entity definitions and relationship exploration across business domains.
+
+Fabric can generate an initial ontology from an existing semantic model, so you can build on established definitions.
+
+Where Fabric IQ fits in the data platform
+
+Microsoft IQ works across four areas:
+
+- Work IQ provides context on how employees work.
+
+- Foundry IQ provides context on policies and authoritative documents.
+
+- Web IQ provides context from the web.
+
+- Fabric IQ provides context on business entities and data.
+
+For the readiness question, the missing context is how business records connect, rather than employee activity or web information.
+
+Fabric IQ delivers business context through three layers.
+
+Unified data (OneLake): OneLake is the foundation for accessing governed business data. Fabric IQ uses bindings to connect business definitions to source data. Defining those bindings doesn't copy source data into the ontology.
+
+Business intelligence (Power BI semantic models): Semantic models provide a curated analytics layer with measures, hierarchies, and relationships optimized for reporting. You can generate ontologies directly from semantic models already in production, keeping business language consistent across reports and agents.
+
+Operational intelligence (ontologies): The ontology defines core business entities, relationships, properties, and rules. Humans and AI agents use this shared language for cross-domain reasoning. Natural-language rules provide context, not executable monitoring. An operations agent needs its own configured and reviewed monitoring logic and actions.
+
+These layers establish shared meaning. The remaining choice is which consuming experience fits the question: a trusted metric, a dependency path, or a monitored condition.
+
+Explore the ontology interface
+
+After a definition is published, the Explorer and canvas show the entity types and relationships. From this view, you inspect concepts and open their configuration details.
+
+The built-in Ontology agent helps you draft definitions and bindings or ask questions about bound data. In Plan mode, you review proposals without changing the ontology. Act mode permits the agent to apply changes after you review them. Applying definitions requires Contributor or higher workspace permissions; read-only users can explain and query an existing ontology.
+
+The Configure page shows an entity type's properties, identifiers, data bindings, and relationships. Use this page to verify generated definitions or complete the configuration.
+
+You still own the business meaning. For example, inspect whether the proposed requiresEquipment relationship uses task requirements rather than every item carried on a vessel. A structurally valid draft can still represent the wrong dependency.
+
+For more information, see Use the ontology agent.
+
+Understand the build-bind-query workflow
+
+Creating an ontology in Fabric IQ follows three main steps:
+
+Build: Define your business vocabulary by creating entity types, properties, and relationship types. For the offshore construction team, you define an InstallationTask as a scheduled operation to install a foundation. Its properties include TaskId, PlannedStart, PlannedEnd, and TaskStatus. Its relationships identify the assigned vessel, the foundation to install, and the required equipment.
+
+Bind: Connect your ontology definitions to prepared data sources. Lakehouse tables provide vessel records, task schedules, equipment registers, and maintenance orders. An optional eventhouse source provides timestamped equipment measurements. Data binding maps source columns to ontology properties, while a task-equipment mapping table links tasks to their required equipment. Reconcile identifiers across source systems before you bind the data.
+
+Query: Once your ontology is bound to data, consuming experiences use business concepts to answer questions. The ontology agent can query lakehouse data with SQL, eventhouse data with KQL, and semantic-model data with DAX. When a dependency path is central to the question, you can opt in to graph materialization for eligible entities and relationships, then explore those connections with Graph in Microsoft Fabric.
+
+This workflow separates business meaning from physical data structures.
+
+How Fabric IQ connects to OneLake
+
+Ontology bindings create a semantic reference layer over existing sources:
+
+- Lakehouse tables contain static data (project records, vessel information, task schedules, and maintenance orders)
+
+- Eventhouse tables contain time-series data (timestamped measurements from vessel equipment)
+
+- Power BI semantic models contain curated analytics definitions, including measures, hierarchies, and relationships, that ontologies can build on
+
+These mappings let consumers use business terminology while the source retains its data and calculation logic. Optional graph materialization is different: it loads selected source data into a queryable graph. Choose that extra execution layer for relationship-heavy questions, not as a required step for every ontology. Source support and refresh behavior differ between direct source queries and graph queries.
+
+Two paths to create an ontology
+
+Fabric IQ offers two approaches for creating ontologies:
+
+Generate from a Power BI semantic model: If you already have a well-structured Power BI semantic model, generate an initial ontology from it. Fabric IQ creates entity types matching your tables, properties matching your columns, relationship types following your semantic model relationships, and metrics linked to its DAX measures. You need Read and Build permissions on the source semantic model. You then verify keys and bindings, complete relationship bindings, and add other data such as time-series measurements.
+
+Build from prepared sources: If you don't have a suitable semantic model, define the business concepts and bind them to prepared data. You can configure them manually or use the ontology agent to propose definitions from supported sources such as lakehouses and eventhouses. Review either approach against the business question before accepting the result.
+
+Both paths establish the same foundation: shared business concepts mapped to data. You now need to distinguish which workload items use that foundation to answer, explore, monitor, or plan.
+
+Important
+
+Your Fabric administrator must enable Users can create Fabric items and Users can create ontology (preview) items. Agent experiences have additional tenant settings, including regional AI processing requirements. For more information, see Ontology (preview) required tenant settings.
+
+Feedback
+
+Was this page helpful?
+
+Yes
+
+No
+
+No
+
+Need help with this topic?
+
+Want to try using Ask Learn to clarify or guide you through this topic?
+
+Ask Learn
+
+Ask Learn
+
+Suggest a fix?
+
+===== Unit 3: Explore Microsoft Fabric IQ components =====
+https://learn.microsoft.com/en-us/training/modules/understand-fabric-iq-fundamentals/3-explore-fabric-iq-components
+Read in English
+
+Add
+
+Add to Plans
+
+Explore Microsoft Fabric IQ components
+
+Completed
+
+- 10 minutes
+
+Tip
+
+See the Text and images tab for more details!
+
+Shared definitions connect installation tasks to their required equipment. You now need to choose how to use that context: answer a question, trace a dependency, monitor a condition, or plan future work. The six items in the Fabric IQ workload serve different parts of that decision.
+
+The six items in the IQ workload are:
+
+- Ontology items define your business vocabulary and bind concepts to data sources
+
+- Data agents answer natural language questions across multiple data sources
+
+- Graph stores and queries connected data using relationships
+
+- Power BI semantic models provide trusted calculations and a starting point for generating ontologies
+
+- Operations agents monitor data and recommend or take configured actions
+
+- Planning enables collaborative planning, forecasting, and reporting from a shared data foundation
+
+Ontology items: Define your business vocabulary
+
+An ontology item is where you build your shared business vocabulary. You define the business concepts that matter to your organization, then bind them to actual data sources. For the offshore construction team, you bind Equipment to a prepared lakehouse equipment register and optionally add time-series bindings for equipment measurements in an eventhouse.
+
+Your team defines Project, Vessel, Equipment, Foundation, InstallationTask, and MaintenanceOrder as entity types. Properties include ProjectId, VesselName, and PlannedStart. Relationships such as Project hasTask InstallationTask and InstallationTask requiresEquipment Equipment connect these concepts into a shared vocabulary for installation readiness.
+
+The ontology supplies context for supported consumers, including agents and optional Graph in Microsoft Fabric execution. Its built-in ontology agent helps authors propose and review definitions and lets users ask questions about bound data. This authoring and exploration experience is distinct from a separately configured Fabric data agent.
+
+Data agents: Query data with natural language
+
+A Fabric data agent is a conversational Q&A system powered by generative AI. You configure it with up to five data sources in any combination (lakehouses, warehouses, KQL databases, Power BI semantic models, or ontologies), and it uses Azure OpenAI Assistant APIs to process natural language questions.
+
+When you ask a question, the data agent parses it, identifies the most relevant data source, and generates the appropriate query. For lakehouses and warehouses, it generates SQL. For Power BI semantic models, it generates DAX. For KQL databases, it generates KQL. For ontologies, it uses the defined business vocabulary to understand context.
+
+A project manager asks, "Which installation tasks require crane E001, and which projects do they belong to?" When the selected source is an ontology, it supplies the meaning of Equipment, InstallationTask, and Project, along with their relationships. The data agent uses this business context to answer without requiring the project manager to write queries.
+
+To answer the broader question, "Which installations are at risk tomorrow?", you also need explicit logic that checks maintenance status, whether an order blocks operation, and whether its blocking interval overlaps the task's planned interval. Validate the agent's answers against known examples such as task T001 and maintenance order M001.
+
+You enhance data agent accuracy by providing data agent instructions (guidance on which data source to use for specific question types) and, where supported, example queries (sample question-query pairs that illustrate expected responses). Example question-query pairs aren't currently supported for Power BI semantic-model sources. This customization aligns the data agent with your organization's specific terminology and data access patterns.
+
+Data agents enforce read-only access and use the requesting user's permissions. Sharing an agent doesn't grant access to its sources. You can publish data agents to Microsoft 365 Copilot or integrate them with Microsoft Copilot Studio to extend their reach beyond Fabric.
+
+Graph in Microsoft Fabric: Visualize and traverse relationships
+
+Graph in Microsoft Fabric offers native graph storage and compute for connected data. Unlike relational databases that require complex joins to navigate relationships, it uses a labeled property graph model where nodes (entities) and edges (relationships) carry labels and properties that make connections explicit and easy to traverse.
+
+An ontology doesn't automatically load entity instances into a graph. You opt in to graph materialization, selecting the eligible entity types and relationships needed for your question. Materialization loads that data into a queryable graph. Graph uses GQL (Graph Query Language), an international standard for graph queries.
+
+In a materialized instance graph for the offshore construction team, maintenance order M001 affects crane E001. Task T001 requires that crane, and project P001 has that task. Starting at the maintenance order, you follow affects to the equipment, then traverse requiresEquipment and hasTask in reverse to find the dependent task and its project. These connections explain a dependency; checking schedule overlap determines whether the task is at risk.
+
+Choose Graph when the path itself explains the answer, such as a maintenance-to-equipment-to-task-to-project dependency. A simple equipment lookup or trusted aggregate can stay with its source query engine, avoiding unnecessary materialization and refresh work.
+
+Graph projection has narrower support than ontology binding. Currently, it requires bound, keyed entities backed by Delta tables in lakehouses or mirrored databases. Entities bound to semantic models or multiple backing tables aren't eligible. Generating an ontology from a semantic model therefore doesn't automatically make those entities graph-ready. Source changes can also leave materialized graph data stale until refresh.
+
+For details, see Materialize a graph from an ontology.
+
+Semantic models: Generate ontologies from existing data models
+
+A Power BI semantic model provides a structured representation of your data with tables, columns, relationships, and business logic already defined. It remains the place for trusted metrics and interactive reporting, while also providing a starting point for an ontology.
+
+When you generate an ontology from an existing semantic model, Fabric IQ automatically creates:
+
+- Entity types matching your semantic model tables (like Project, Vessel, Equipment, and InstallationTask)
+
+- Properties matching your table columns (like ProjectId, VesselName, and PlannedStart)
+
+- Relationship types based on your semantic model relationships (like those linking projects to tasks and tasks to vessels)
+
+- Metrics linked to DAX measures in the source semantic model
+
+This approach reuses existing definitions rather than requiring you to create each element manually. A metric retains its source-owned DAX calculation, so an agent can use an established measure rather than invent a new formula. The generated structure is a starting point that needs review, not a guarantee of complete business meaning.
+
+The offshore construction team generates an ontology from an existing semantic model with project, vessel, equipment, foundation, task, and maintenance tables. The team reviews the generated entity types, names the relationships to express business meaning, and verifies that task-equipment mappings represent requiresEquipment. They then extend Equipment with time-series measurements from an eventhouse.
+
+After generating an ontology, you refine it by:
+
+- Verifying entity type keys and adding missing keys where needed
+
+- Confirming that data bindings map to the right source columns
+
+- Adding additional data from other sources (like eventhouse tables)
+
+- Enhancing relationships with binding information that links to actual data
+
+This workflow reuses existing modeling work while adding cross-domain context. If you also need a materialized graph, check its source eligibility separately.
+
+Operations agents: Monitor data and trigger actions
+
+An operations agent monitors data and recommends or takes configured business actions. Where data agents answer questions through read-only queries, operations agents evaluate monitoring conditions and respond through approved actions.
+
+For the offshore construction team, consider a monitoring rule: "If a crane's hydraulic temperature exceeds the maintenance team's configured threshold, notify that team." This requires an explicit condition and a configured response in the monitoring solution. Defining Vessel carries Equipment alone doesn't create an alert, declare a crane unavailable, or authorize changes to an installation schedule.
+
+An operations agent uses a selected source, such as an eventhouse or ontology, with instructions and configured actions. You review the generated playbook and the queries behind its rules before starting it. A natural-language rule saved in the ontology supplies business context; it doesn't run itself or create monitoring automatically. Operations agents also require a supported nontrial capacity and their own tenant settings.
+
+Planning: Collaborate on business planning
+
+Planning is a no-code platform for collaborative planning, forecasting, and reporting from the same data foundation that powers your analytics and ontologies. Teams build planning sheets, forecasts, and actuals comparisons without switching tools or exporting data.
+
+Planning connects directly to Power BI semantic models, so dimensions, measures, and hierarchies already defined in your semantic models flow into planning sheets automatically. This means business concepts like revenue targets, inventory thresholds, and budget allocations stay consistent across reports, ontologies, and planning experiences.
+
+The project planning team uses Planning to forecast vessel utilization and installation costs for the coming weeks. The team connects to the Power BI semantic model used to generate its ontology. Shared project and vessel definitions help align forecasts with the task and equipment dependencies explored through the ontology. Each experience still depends on its own data refresh behavior; shared definitions don't guarantee a continuously live view of operational readiness.
+
+The items serve different decisions, but each depends on clear business meaning. To make their answers consistent, you need to distinguish a reusable concept from a schema designed for one report.
+
+Feedback
+
+Was this page helpful?
+
+Yes
+
+No
+
+No
+
+Need help with this topic?
+
+Want to try using Ask Learn to clarify or guide you through this topic?
+
+Ask Learn
+
+Ask Learn
+
+Suggest a fix?
+
+===== Unit 4: Understand the ontology modeling paradigm =====
+https://learn.microsoft.com/en-us/training/modules/understand-fabric-iq-fundamentals/4-understand-ontology-modeling-paradigm
+Read in English
+
+Add
+
+Add to Plans
+
+Understand the ontology modeling paradigm
+
+Completed
+
+- 10 minutes
+
+Tip
+
+See the Text and images tab for more details!
+
+The workload items can share business context only when the definitions mean the same thing across teams. Ontology modeling starts with those reusable concepts, so a report, agent, or dependency analysis doesn't need to redefine what equipment a task requires.
+
+Shift from report schemas to business concepts
+
+Traditional analytical data modeling designs tables optimized for specific reporting and analytics needs. You start with questions like "What reports do we need to support? Which dimensions and facts are required?" and design star schemas or dimensional models accordingly.
+
+Ontology modeling inverts this. You start by asking: "What are the core concepts in our business? How do they relate? What facts matter about each concept?" Analytical considerations come after you've captured business meaning.
+
+For the offshore construction team, a traditional approach might create ProjectDim, VesselDim, and EquipmentDim tables for separate reports, with abbreviated column names like proj_id, vsl_id, and eq_id. If project planning, fleet management, and maintenance teams build their own data marts, they might define "required equipment" differently.
+
+With ontology modeling, you start with shared business concepts: projects, vessels, equipment, foundations, installation tasks, and maintenance orders. You define properties such as ProjectName, VesselName, and PlannedStart, and named relationships such as Project hasTask InstallationTask.
+
+You could answer a project-impact question with SQL joins. The ontology's value is that the definitions and relationships become reusable business context, rather than logic each report or agent interprets independently.
+
+Model entity types as reusable concepts
+
+Entity types are conceptual definitions that you create before binding them to data, unlike database tables that combine schema definition with data storage.
+
+An entity type standardizes the name, description, identifiers, and properties for a business concept. By defining what "equipment" means, including its properties and identifier, you create a definition that you then bind to prepared data. This separates the conceptual model from the underlying table structure.
+
+For the foundation-installation scenario, you define six entity types:
+
+Entity type |
+Business meaning |
+Example properties |
+
+Project |
+A contracted delivery project |
+ProjectId, ProjectName, ProjectDeadline |
+
+Vessel |
+A vessel used to execute work |
+VesselId, VesselName, VesselType |
+
+Equipment |
+An individually managed piece of equipment |
+EquipmentId, EquipmentName, RatedCapacityTonnes |
+
+Foundation |
+A physical foundation to install |
+FoundationId, FoundationDesign, FoundationStatus |
+
+InstallationTask |
+A scheduled operation to install a foundation |
+TaskId, PlannedStart, PlannedEnd, TaskStatus |
+
+MaintenanceOrder |
+A maintenance job affecting equipment |
+OrderId, OrderStatus, BlocksOperation, BlockedFrom, BlockedUntil |
+
+Understand entity instances
+
+Once an entity type is defined and data binding is applied, consuming experiences resolve entity instances: concrete occurrences of each entity type from your bound data.
+
+Vessel is an entity type. Vessel V001 is one entity instance populated from a bound vessel record. VesselType = "Heavy-lift installation vessel" is a property value on that instance.
+
+This distinction matters because business questions concern specific records, not just definitions. When a data agent answers "Which installation tasks are assigned to vessel V001?", it uses specific vessel and task instances and their relationship instances. If you materialize an eligible graph, Graph in Microsoft Fabric shows those entity instances as nodes and relationship instances as edges.
+
+Data bindings preserve the mapping between each concept and its source. You can inspect those mappings when you need to understand which records or calculations support an answer.
+
+Define properties with semantic meaning
+
+Properties provide a way to standardize names and data types at the conceptual level, which you then map to actual columns during data binding.
+
+Source systems might use rated_tonnes, capacity_t, or max_lift for an equipment capacity field. Before you map these fields, confirm that they represent the same quantity and use consistent units. A rated capacity isn't the same as a current load measurement.
+
+In your ontology, you define standard property names on Equipment and bind them to columns in prepared data. For example:
+
+Property |
+Meaning |
+Binding |
+
+EquipmentId |
+The identifier for an equipment instance |
+Static equipment register |
+
+EquipmentName |
+A descriptive equipment name |
+Static equipment register |
+
+RatedCapacityTonnes |
+Rated lifting capacity in metric tonnes |
+Static equipment register |
+
+HydraulicTemperatureC |
+A timestamped hydraulic temperature in degrees Celsius |
+Optional time-series equipment measurements |
+
+Marking EquipmentId as the entity type key identifies each equipment instance. Source identifiers must already agree: if one system uses E001 and another uses a different code for the same crane, reconcile those codes during data preparation. Defining a key doesn't resolve inconsistent identifiers automatically.
+
+Establish relationships between concepts
+
+Relationships in ontology modeling are named, directional connections between entity types. A foreign key identifies a connection between records; an ontology relationship also names its business meaning so consumers can reuse it.
+
+For the offshore scenario, you define these directional relationships:
+
+Source entity type |
+Relationship |
+Target entity type |
+
+Project |
+hasTask |
+InstallationTask |
+
+InstallationTask |
+assignedTo |
+Vessel |
+
+InstallationTask |
+installs |
+Foundation |
+
+InstallationTask |
+requiresEquipment |
+Equipment |
+
+Vessel |
+carries |
+Equipment |
+
+MaintenanceOrder |
+affects |
+Equipment |
+
+A vessel carrying equipment is different from a task requiring it. A fault in unrelated onboard equipment shouldn't automatically flag every task assigned to that vessel.
+
+If crane E002 is on the same vessel but task T001 doesn't require it, should its maintenance block T001? Not on that evidence alone: the relevant dependency is requiresEquipment, not just carries.
+
+To investigate a dependency, follow maintenance order M001 through affects to crane E001. Traverse requiresEquipment in reverse to find task T001, then hasTask in reverse to find project P001. The relationship directions remain as defined even when you explore them in reverse.
+
+Define explicit business rules
+
+Relationships describe how concepts connect. Business rules specify how you interpret those connections and property values. In the updated ontology experience, you save a rule as a natural-language definition and link it to relevant entity types, properties, or relationships. Supported consumers use it as shared context. Ontology doesn't execute the rule against data or authorize an operational decision.
+
+Suppose task T001 installs foundation F001 tomorrow from 08:00 to 14:00, using crane E001 on vessel V001. Maintenance order M001 is open and blocks the crane from 06:00 to 18:00 on the same day. Both intervals use the same time zone.
+
+You can record the shared rule as:
+
+Flag a planned task when it requires equipment affected by an unresolved, operation-blocking maintenance order whose blocking interval overlaps the task's planned interval.
+
+The consuming query or application still needs to implement and validate the logic. The checks include OrderStatus, BlocksOperation, and the two time intervals. For intervals that exclude their end time, overlap means BlockedFrom < PlannedEnd and BlockedUntil > PlannedStart. Linking the rule to these concepts helps consumers discover the intended meaning, but it doesn't replace these checks.
+
+The result is explainable: Task T001 is at risk because maintenance order M001 blocks its required crane E001 throughout the planned installation window. The affected project is P001. This finding identifies a dependency conflict, not a calculated project delay.
+
+Bind concepts to data without duplication
+
+Data binding connects your entity types to actual data sources without copying source data into the ontology. The ontology creates a semantic reference layer over sources such as lakehouse tables and eventhouse tables. Optional graph materialization separately loads selected eligible data into a graph.
+
+You bind the offshore construction team's concepts to prepared sources:
+
+Prepared source |
+Ontology binding |
+
+Fleet master table |
+Vessel instances |
+
+Equipment register |
+Equipment instances |
+
+Project, planning, and foundation tables |
+Project, InstallationTask, and Foundation instances, respectively |
+
+Maintenance orders table |
+MaintenanceOrder instances |
+
+Task-equipment mapping table |
+requiresEquipment relationships using TaskId and EquipmentId |
+
+Optional eventhouse equipment measurements |
+Time-series properties on Equipment, matched by EquipmentId |
+
+For example, a task record containing TaskId = T001 and VesselId = V001 supplies the keys for an assignedTo relationship binding. A mapping record containing TaskId = T001 and EquipmentId = E001 supplies the keys for requiresEquipment.
+
+An entity type can have multiple property bindings. When you add a secondary source, define how it relates to the primary source through common columns. Multiple bindings don't resolve inconsistent identifiers or units automatically. If you need a materialized graph, an entity with multiple backing tables isn't eligible for graph projection; a consolidated prepared table can be appropriate for that path. For details, see Data binding in ontology.
+
+Freshness depends on the consuming experience. A source query uses the bound source, while a materialized graph can retain older data after source changes. Manage its manual or scheduled refresh before relying on its results.
+
+Check data freshness before you use an answer to assess installation readiness. The ontology gives maintenance and project planning shared business meaning, but it doesn't replace data preparation, refresh management, or operational judgment.
+
+Feedback
+
+Was this page helpful?
+
+Yes
+
+No
+
+No
+
+Need help with this topic?
+
+Want to try using Ask Learn to clarify or guide you through this topic?
+
+Ask Learn
+
+Ask Learn
+
+Suggest a fix?
+
+===== Unit 5: Module assessment =====
+https://learn.microsoft.com/en-us/training/modules/understand-fabric-iq-fundamentals/5-knowledge-check
+Read in English
+
+Add
+
+Add to Plans
+
+Module assessment
+
+Completed
+
+- 5 minutes
+
+Feedback
+
+Was this page helpful?
+
+Yes
+
+No
+
+No
+
+Need help with this topic?
+
+Want to try using Ask Learn to clarify or guide you through this topic?
+
+Ask Learn
+
+Ask Learn
+
+Suggest a fix?
+
+===== Unit 6: Summary =====
+https://learn.microsoft.com/en-us/training/modules/understand-fabric-iq-fundamentals/6-summary
+Read in English
+
+Add
+
+Add to Plans
+
+Summary
+
+Completed
+
+- 2 minutes
+
+Tip
+
+See the Text and images tab for more details!
+
+The installation-readiness question starts with separate project, equipment, and maintenance records. Microsoft Fabric IQ helps connect those records through shared business concepts, so teams and supported agents use consistent definitions when they investigate a dependency.
+
+In this module, you learned how Fabric IQ fits within Microsoft IQ and how its build-bind-query workflow connects business meaning to prepared data. You distinguished entity types from instances and connected properties, relationships, and rules to the business questions they support.
+
+You can now distinguish trusted metrics and reporting from relationship exploration, read-only questions, configured monitoring, and planning. An ontology complements a Power BI semantic model rather than replacing it. Graph materialization is an optional choice for eligible data when dependency paths matter, not a prerequisite for every question.
+
+You also compared report-specific analytical schemas with concept-driven ontology modeling. Starting with shared concepts makes definitions reusable across consumers instead of requiring each team to reinterpret source columns and relationships.
+
+In the offshore construction example, task T001 is at risk because maintenance order M001 blocks its required crane E001 during the planned installation window. Shared definitions identify the dependency; explicit overlap checks and current source or graph data make the conclusion useful. You can recognize when an ontology provides that shared context while keeping data preparation, query validation, and operational judgment separate.
+
+Continue learning
+
+- Explore Fabric IQ and its workload items.
+
+- Use the ontology agent to build and query definitions.
+
+- Choose and manage an optional ontology graph.
+
+- Define business rules and understand their limits.
+
+Feedback
+
+Was this page helpful?
+
+Yes
+
+No
+
+No
+
+Need help with this topic?
+
+Want to try using Ask Learn to clarify or guide you through this topic?
+
+Ask Learn
+
+Ask Learn
+
+Suggest a fix?

@@ -1,0 +1,427 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Choose an ontology creation approach",
+      "q": "Which two approaches can you use to create an ontology in Fabric IQ?",
+      "a": "Generate the initial structure from an existing Power BI semantic model, or build directly from OneLake data. Both paths still require definition review and data bindings."
+    },
+    {
+      "unit": "Unit 2: Choose an ontology creation approach",
+      "q": "What does ontology generation do with the DAX measures in a source semantic model?",
+      "a": "They appear as metrics, but the source semantic model keeps ownership of the calculation."
+    },
+    {
+      "unit": "Unit 2: Choose an ontology creation approach",
+      "q": "Which work remains after generating an ontology from a semantic model?",
+      "a": "Entity type keys need review, and relationship bindings plus any required time-series sources need configuration. Generation creates only property data bindings."
+    },
+    {
+      "unit": "Unit 2: Choose an ontology creation approach",
+      "q": "When should you build an ontology directly from OneLake instead of generating one?",
+      "a": "When no semantic model exists, when existing models are optimized for reporting rather than business vocabulary, or when you want full naming control.\n\nExam tip: Manual creation still needs refinement and mapping validation."
+    },
+    {
+      "unit": "Unit 2: Choose an ontology creation approach",
+      "q": "What is the release status of ontology in Fabric IQ, including its data-binding features?",
+      "a": "Preview. Fabric preview conditions and limitations apply, so check the ontology documentation for current availability."
+    },
+    {
+      "unit": "Unit 3: Build an ontology manually",
+      "q": "What are the three steps of creating an ontology manually?",
+      "a": "Define entity types with properties and identifiers, define relationship types that connect them, then bind the definitions to OneLake data sources."
+    },
+    {
+      "unit": "Unit 3: Build an ontology manually",
+      "q": "Which property type should you choose when a concept is defined before its source or data type is known?",
+      "a": "Unknown. The property stays untyped and unbound until you bind a source column, and untyped properties are excluded from data previews and query results."
+    },
+    {
+      "unit": "Unit 3: Build an ontology manually",
+      "q": "What does an entity type key do, and what must its values be?",
+      "a": "It identifies each unique instance of the entity type, so the key property values must be unique, such as one HospitalId or PatientId per record."
+    },
+    {
+      "unit": "Unit 3: Build an ontology manually",
+      "q": "Which property types can an entity type key use?",
+      "a": "String or integer properties; you can choose one or more properties that uniquely identify instances."
+    },
+    {
+      "unit": "Unit 3: Build an ontology manually",
+      "q": "Does every entity type need a key?",
+      "a": "No. Ontology supports keyless entity types, so a key is not a universal prerequisite for defining or binding an entity.\n\nExam tip: Keys are required to project entities into a materialized graph."
+    },
+    {
+      "unit": "Unit 3: Build an ontology manually",
+      "q": "Which metadata can you add to an entity type to give people and AI agents more context?",
+      "a": "A description, synonyms for alternate terms, and additional metadata as key-value pairs, such as BusinessDomain: Healthcare."
+    },
+    {
+      "unit": "Unit 3: Build an ontology manually",
+      "q": "What must you specify when you create a relationship type?",
+      "a": "A business-vocabulary name plus the origin entity type and the target entity type that it connects."
+    },
+    {
+      "unit": "Unit 3: Build an ontology manually",
+      "q": "Why does relationship direction matter in an ontology?",
+      "a": "Direction shapes how users navigate and query, so define it to match the questions people ask, such as Hospital contains Department."
+    },
+    {
+      "unit": "Unit 3: Build an ontology manually",
+      "q": "Does a newly created relationship type include a data binding?",
+      "a": "No. The configuration pane shows only origin, target, name, description, and metadata; binding comes later when you connect the ontology to data sources."
+    },
+    {
+      "unit": "Unit 4: Generate an ontology from a Power BI semantic model",
+      "q": "How does generation map Power BI semantic model objects to ontology objects?",
+      "a": "Tables become entity types, columns become properties with data types preserved, model relationships become relationship types, and DAX measures become metrics."
+    },
+    {
+      "unit": "Unit 4: Generate an ontology from a Power BI semantic model",
+      "q": "Which prerequisites must be in place before you generate an ontology from a semantic model?",
+      "a": "A Fabric-enabled capacity, permission to create items in the destination workspace, Read and Build on the semantic model, and the required tenant settings."
+    },
+    {
+      "unit": "Unit 4: Generate an ontology from a Power BI semantic model",
+      "q": "Which tenant settings must an administrator enable before you create ontology items?",
+      "a": "Users can create Fabric items, and Users can create ontology (preview) items."
+    },
+    {
+      "unit": "Unit 4: Generate an ontology from a Power BI semantic model",
+      "q": "Is an entity bound to a semantic model eligible for graph projection?",
+      "a": "No. An entity bound to a semantic model is not currently eligible for optional graph projection."
+    },
+    {
+      "unit": "Unit 4: Generate an ontology from a Power BI semantic model",
+      "q": "Does generation create time-series properties and bindings?",
+      "a": "No. Eventhouse readings need an additional source linked to the equipment entity through EquipmentId.\n\nExam tip: Generation produces property bindings, not relationship bindings."
+    },
+    {
+      "unit": "Unit 4: Generate an ontology from a Power BI semantic model",
+      "q": "Does generation guarantee that every required entity type key is complete?",
+      "a": "No. Keys need review after generation, including missing keys and composite identifiers."
+    },
+    {
+      "unit": "Unit 5: Connect an ontology to data",
+      "q": "What does a data binding do in an ontology?",
+      "a": "It maps each ontology property to a column in a source table, so a consuming experience can retrieve values for your business vocabulary."
+    },
+    {
+      "unit": "Unit 5: Connect an ontology to data",
+      "q": "Which source types can ontology data bindings use?",
+      "a": "Lakehouses, eventhouses, and semantic models."
+    },
+    {
+      "unit": "Unit 5: Connect an ontology to data",
+      "q": "How do descriptive attributes differ from time-series observations?",
+      "a": "Descriptive attributes describe an entity, such as equipment type; time-series observations record values at particular times and need an identifier, a timestamp, and the measured value."
+    },
+    {
+      "unit": "Unit 5: Connect an ontology to data",
+      "q": "Must timestamped observations arrive continuously to be bound to an ontology?",
+      "a": "No. A fixed sample file can supply historical time-series data."
+    },
+    {
+      "unit": "Unit 5: Connect an ontology to data",
+      "q": "How can one entity type combine descriptive attributes with observation data?",
+      "a": "Bind a primary source plus a related observation source that share a common column, such as EquipmentId linking lakehouse equipment records to eventhouse readings."
+    },
+    {
+      "unit": "Unit 5: Connect an ontology to data",
+      "q": "Which property type should a Timestamp property use, and why?",
+      "a": "Datetime, so consumers can distinguish successive observations over time instead of reading them as conflicting values for one attribute."
+    },
+    {
+      "unit": "Unit 6: Configure ontology relationships",
+      "q": "Which two things does a relationship type need before it can be queried?",
+      "a": "A definition stating which entity types can connect, and a binding to the table and columns that hold the actual connection data."
+    },
+    {
+      "unit": "Unit 6: Configure ontology relationships",
+      "q": "Which two ways can you supply the source data for a relationship?",
+      "a": "Direct matching of a property in the origin source to a property in the target source, or a mapping table that records pairs of connected entities."
+    },
+    {
+      "unit": "Unit 6: Configure ontology relationships",
+      "q": "When is direct matching the right choice for a relationship binding?",
+      "a": "When the connection is already encoded in an entity source column, such as department records carrying the parent HospitalId.\n\nExam tip: The matching column need not be the target entity's own key."
+    },
+    {
+      "unit": "Unit 6: Configure ontology relationships",
+      "q": "What must a table supply to serve as a mapping table for a relationship?",
+      "a": "Both endpoints: origin and target columns that map to properties of the two entity types, such as HospitalId and DepartmentId in the departments table."
+    },
+    {
+      "unit": "Unit 6: Configure ontology relationships",
+      "q": "Which columns connect Patient to Room, and what makes a match valid?",
+      "a": "CurrentRoomId in the patient source matches RoomId in the room source. Columns need compatible data types and values identifying the same business concept, not matching names."
+    },
+    {
+      "unit": "Unit 7: Preview the ontology",
+      "q": "What does the Instances page of an entity type show?",
+      "a": "The populated instances and their static property values, opened through the View Entity Type details command."
+    },
+    {
+      "unit": "Unit 7: Preview the ontology",
+      "q": "How do the ontology canvas and the Instances page differ?",
+      "a": "The canvas shows definitions and modeled connections; Instances shows the source records associated with those definitions."
+    },
+    {
+      "unit": "Unit 7: Preview the ontology",
+      "q": "What do you need in order to explore relationship connections as a graph of actual records?",
+      "a": "A separate, optional materialized graph; a canvas relationship definition only describes which entity types can connect."
+    },
+    {
+      "unit": "Unit 7: Preview the ontology",
+      "q": "What determines whether entities and relationships are eligible for graph materialization?",
+      "a": "Keys, bindings, and supported sources, so a valid ontology is not necessarily eligible in its entirety.\n\nExam tip: Graph data requires refresh after source changes."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Choose an ontology creation approach",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at Lamna Healthcare. A well-structured Power BI semantic model already describes hospitals, departments, rooms, and patients with the relationships between them. You must stand up an ontology with the least setup effort. What should you do?",
+      "options": [
+        "Start an empty ontology and define each entity type manually from OneLake tables",
+        "Create a materialized graph from the lakehouse tables and project it into an ontology",
+        "Generate an ontology from the existing semantic model, then refine the definitions",
+        "Rebuild the semantic model as an eventhouse and bind the ontology to it"
+      ],
+      "answer": 2,
+      "explain": "Why: Generation turns tables into entity types, columns into properties, and model relationships into relationship types within minutes, leaving only refinement. Why not: Manual definition from OneLake recreates that structure by hand; a materialized graph explores existing bindings rather than creating an ontology; rebuilding as an eventhouse discards the structure and suits time-series data."
+    },
+    {
+      "unit": "Unit 3: Build an ontology manually",
+      "type": "single_mcq",
+      "q": "You are modeling a Patient entity type for Lamna Healthcare. The team agrees patients have an AdmissionSource characteristic, but nobody has decided which lakehouse column supplies it or what values it holds. You must capture the concept now without blocking the rest of the model. What should you do?",
+      "options": [
+        "Add the property with Unknown as its property type and bind a column later",
+        "Add the property as a string and change the type after you bind the column",
+        "Define the property as the entity type key so the name is reserved",
+        "Create a separate AdmissionSource entity type and relate it to Patient"
+      ],
+      "answer": 0,
+      "explain": "Why: Unknown records the concept while the property stays untyped and unbound until a source column is bound. Why not: Guessing string commits to a type the source might not match; an entity type key must hold unique identifying values; a separate entity type models a business concept, not an undecided attribute."
+    },
+    {
+      "unit": "Unit 3: Build an ontology manually",
+      "type": "single_mcq",
+      "q": "You define a Hospital entity type in a Fabric IQ ontology and plan to project it into a materialized graph later. Hospital records are distinguished by an integer HospitalId column. What should you configure?",
+      "options": [
+        "A synonym that records HospitalId as an alternate name for the entity type",
+        "A relationship type from Hospital back to Hospital that uses HospitalId",
+        "A datetime property that timestamps each hospital record",
+        "An entity type key on the HospitalId property"
+      ],
+      "answer": 3,
+      "explain": "Why: The entity type key identifies each unique instance, uses string or integer properties, and is required before entities can be projected into a materialized graph. Why not: Synonyms only add alternate vocabulary; a relationship models connections between entity types; a datetime property suits time-series observations rather than stable identity."
+    },
+    {
+      "unit": "Unit 4: Generate an ontology from a Power BI semantic model",
+      "type": "single_mcq",
+      "q": "You generated the Lamna Healthcare ontology from a Power BI semantic model. Entity types and properties look correct, but the ICU heart-rate readings stored in an eventhouse do not appear anywhere in the ontology. What should you do?",
+      "options": [
+        "Regenerate the ontology and select the eventhouse as an extra semantic model source",
+        "Add a time-series source to the equipment entity, linked through EquipmentId",
+        "Materialize the graph so the eventhouse readings are projected into the ontology",
+        "Configure the readings table's Timestamp column as the entity type key"
+      ],
+      "answer": 1,
+      "explain": "Why: Generation does not create time-series properties or bindings, so eventhouse readings need an additional source linked to the equipment entity through EquipmentId. Why not: Regeneration repeats the same gap; materializing a graph explores existing bindings instead of creating one; a Timestamp key does not bind the readings source."
+    },
+    {
+      "unit": "Unit 5: Connect an ontology to data",
+      "type": "single_mcq",
+      "q": "A VitalSignEquipment entity type is bound to lakehouse records holding EquipmentType and MonitoringStartDate. Clinicians also need the heart-rate values captured in an eventhouse, and you must avoid copying descriptive fields into every measurement. What should you do?",
+      "options": [
+        "Replace the lakehouse binding with a binding to the eventhouse readings table",
+        "Create a second entity type for readings and leave the two entity types unconnected",
+        "Add the readings table as a related observation source that shares the EquipmentId column",
+        "Copy EquipmentType and MonitoringStartDate into the readings table before binding"
+      ],
+      "answer": 2,
+      "explain": "Why: An entity can use more than one source, and a common EquipmentId column links the primary equipment source to the readings source without repeating descriptive fields. Why not: Replacing the binding loses the descriptive attributes; an unconnected second entity type breaks the shared vocabulary; copying columns duplicates data into every measurement."
+    },
+    {
+      "unit": "Unit 6: Configure ontology relationships",
+      "type": "single_mcq",
+      "q": "You configure a contains relationship from Hospital to Department in the Lamna Healthcare ontology. The departments source already stores the HospitalId of each department's parent hospital, and you must avoid creating extra artifacts. How should you configure the binding?",
+      "options": [
+        "Use direct matching from HospitalId in the origin source to HospitalId in the target source",
+        "Turn on Use mapping table and select the hospitals table from the OneLake catalog",
+        "Add DepartmentId as a second entity type key on the Hospital entity type",
+        "Create a new mapping table that repeats every hospital and department pair"
+      ],
+      "answer": 0,
+      "explain": "Why: Department records already carry the parent hospital identifier, so direct matching connects the two sources with Use mapping table off. Why not: The hospitals table holds only HospitalId and cannot supply both endpoints; DepartmentId does not identify a hospital; a new pair table repeats a connection the source already encodes."
+    },
+    {
+      "unit": "Unit 6: Configure ontology relationships",
+      "type": "single_mcq",
+      "q": "Patients are assigned to rooms at Lamna Healthcare. The patient source holds PatientId and CurrentRoomId, and the room source holds RoomId and RoomNumber. You configure a relationship from Patient to Room using direct matching. Which columns should you match?",
+      "options": [
+        "PatientId in the patient source to RoomId in the room source",
+        "PatientId in the patient source to RoomNumber in the room source",
+        "CurrentRoomId in the patient source to RoomNumber in the room source",
+        "CurrentRoomId in the patient source to RoomId in the room source"
+      ],
+      "answer": 3,
+      "explain": "Why: CurrentRoomId records the room each patient occupies, so it matches RoomId, which identifies the same business concept with a compatible type. Why not: Both PatientId pairings identify patients rather than rooms; RoomNumber labels a room instead of identifying it, so matching values would not be reliable."
+    },
+    {
+      "unit": "Unit 7: Preview the ontology",
+      "type": "single_mcq",
+      "q": "Your Lamna Healthcare ontology has bound entity types and configured relationships. Analysts now want to visually explore the actual connected records rather than the modeled definitions on the canvas. What should you do?",
+      "options": [
+        "Open the Instances page of each entity type and compare their property values",
+        "Use Manage graph to materialize eligible entities and relationships, then Explore graph",
+        "Rebind every relationship to a mapping table so connections appear on the canvas",
+        "Regenerate the ontology from the semantic model so the canvas displays records"
+      ],
+      "answer": 1,
+      "explain": "Why: Exploring connections as a graph of actual records needs a separate materialized graph; Manage graph identifies eligible items and Explore graph opens the data for visual queries. Why not: Instances shows one entity's records without connections; rebinding to a mapping table does not materialize a graph; regeneration recreates definitions, not records."
+    },
+    {
+      "unit": "Unit 4: Generate an ontology from a Power BI semantic model",
+      "type": "multi_select",
+      "q": "You plan to generate an ontology from a Power BI semantic model into a new workspace on a Fabric-enabled capacity. Which two prerequisites must you have? (Choose two.)",
+      "options": [
+        "Read and Build permissions on the source semantic model",
+        "Contributor access to the eventhouse that stores equipment readings",
+        "Permission to create items in the destination workspace",
+        "Entity type keys defined on the semantic model tables before generation",
+        "Ownership of every Power BI report built on the semantic model"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: Generation requires Read and Build on the source semantic model plus permission to create items in the destination workspace. Why not: Eventhouse access matters only when you add time-series bindings; keys are reviewed after generation, not defined on the model first; report ownership plays no part in generation."
+    },
+    {
+      "unit": "Unit 4: Generate an ontology from a Power BI semantic model",
+      "type": "multi_select",
+      "q": "You generated the Lamna Healthcare ontology from a semantic model and are planning the remaining work. Which two elements does generation create for you automatically? (Choose two.)",
+      "options": [
+        "Relationship bindings to the appropriate source properties or mapping tables",
+        "Entity types from tables, with columns as properties that keep their data types",
+        "Time-series properties and bindings for the eventhouse readings",
+        "Metrics from DAX measures, with calculations owned by the semantic model",
+        "Business-friendly names that replace the technical table names",
+        "A complete entity type key on every generated entity type"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explain": "Why: Generation creates entity types from tables with typed properties, and surfaces DAX measures as metrics whose calculations the semantic model still owns. Why not: Relationship bindings, time-series sources, renaming to business vocabulary, and complete keys all remain manual work after generation."
+    },
+    {
+      "unit": "Unit 5: Connect an ontology to data",
+      "type": "multi_select",
+      "q": "You bind eventhouse heart-rate readings to the VitalSignEquipment entity type for Lamna Healthcare. Besides the measured value, which two elements must the reading binding supply? (Choose two.)",
+      "options": [
+        "A ReadingId column configured as the Patient entity type key",
+        "An EquipmentId column that links each reading to its equipment record",
+        "A continuous stream, because a sample file cannot supply time-series data",
+        "A Timestamp property typed as datetime",
+        "A mapping table that pairs each reading with a hospital",
+        "A DAX measure that averages heart rate across readings"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explain": "Why: A time-series observation needs an equipment identifier plus a timestamp, and Timestamp uses datetime so consumers can tell successive observations apart. Why not: ReadingId identifies an observation, not a patient; a fixed sample file can hold historical readings; mapping tables record entity pairs; DAX measures come from semantic models as metrics."
+    },
+    {
+      "unit": "Unit 3: Build an ontology manually",
+      "type": "multi_select",
+      "q": "You define a Patient entity type for Lamna Healthcare and must give it stable instance identity so you can project it into a materialized graph later. Which two conditions must the entity type key satisfy? (Choose two.)",
+      "options": [
+        "The chosen property values must be unique across all patient instances",
+        "The key must use a datetime property so that instances can be ordered",
+        "The key must combine at least three properties into a composite identifier",
+        "The key must be built from string or integer properties",
+        "The key property name must exactly match the source column name"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explain": "Why: Key properties must hold unique values per instance, and keys are built from string or integer properties. Why not: Datetime suits time-series observations; a single property can serve as the key; bindings let business-friendly property names differ from the technical source column names."
+    },
+    {
+      "unit": "Unit 3: Build an ontology manually",
+      "type": "build_list",
+      "q": "You are building the Lamna Healthcare ontology manually. Order the steps to define the Hospital entity type and connect it to Department.",
+      "options": [
+        "Define the entity type key from a property whose values are unique",
+        "Add properties such as HospitalName and HospitalId with their property types",
+        "Create the Hospital entity type with a business-friendly name",
+        "Create a relationship type with Hospital as origin and Department as target"
+      ],
+      "answer": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "explain": "Why: The entity type must exist before properties can be added, the key is chosen from properties that already exist, and a relationship type can only connect entity types that are already defined."
+    },
+    {
+      "unit": "Unit 6: Configure ontology relationships",
+      "type": "build_list",
+      "q": "Order the steps that make a monitors relationship between VitalSignEquipment and Patient queryable.",
+      "options": [
+        "Choose direct matching or a mapping table to supply the connection data",
+        "Bind the two entity types' properties to their OneLake sources",
+        "Explore the connected records once the binding is complete",
+        "Create the relationship type with VitalSignEquipment as origin and Patient as target"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": "Why: Entity properties must be bound before a relationship can reference their source columns, the relationship type definition comes next, its binding turns the definition into queryable connections, and only then can the records be explored."
+    },
+    {
+      "unit": "Unit 4: Generate an ontology from a Power BI semantic model",
+      "type": "matching",
+      "q": "Match each Power BI semantic model element to what ontology generation creates from it.",
+      "options": [
+        "Table -> Entity type",
+        "Column -> Property that keeps its data type",
+        "Model relationship -> Relationship type definition",
+        "DAX measure -> Metric calculated by the source semantic model"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Tables become entity types; columns become properties with data types preserved; model relationships become relationship type definitions; DAX measures appear as metrics whose calculation the semantic model still owns."
+    },
+    {
+      "unit": "Unit 7: Preview the ontology",
+      "type": "matching",
+      "q": "Match each ontology editor view or command to what it shows.",
+      "options": [
+        "Instances page -> Populated records and their static property values",
+        "Configure page -> Property bindings and their source mappings",
+        "Manage graph -> Entities and relationships eligible for materialization",
+        "Explore graph -> Materialized data for visual queries"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Instances lists populated records; Configure shows property bindings and source mappings; Manage graph identifies eligible items for materialization; Explore graph opens the materialized data for visual queries."
+    }
+  ]
+}

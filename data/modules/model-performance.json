@@ -1,0 +1,418 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Use Performance analyzer to diagnose issues",
+      "q": "Where do you open Performance analyzer in Power BI Desktop?",
+      "a": "On the Optimize ribbon; the pane opens on the right side of the report canvas.\n\nExam tip: In the Power BI service, open the report in edit mode and use the View menu."
+    },
+    {
+      "unit": "Unit 2: Use Performance analyzer to diagnose issues",
+      "q": "What must you do before each measurement to avoid misleading Performance analyzer timings?",
+      "a": "Clear the visual cache from the Performance analyzer pane, because cached data masks actual query execution time."
+    },
+    {
+      "unit": "Unit 2: Use Performance analyzer to diagnose issues",
+      "q": "Which Performance analyzer timing category is the most common bottleneck, and what does it measure?",
+      "a": "DAX query time: how long the visual takes to send a query to the semantic model and receive the results."
+    },
+    {
+      "unit": "Unit 2: Use Performance analyzer to diagnose issues",
+      "q": "Why can a visual's reported Duration (ms) include time when it was not actually working?",
+      "a": "Most operations run sequentially on a single UI thread, so duration can include queue time while other visuals finish."
+    },
+    {
+      "unit": "Unit 2: Use Performance analyzer to diagnose issues",
+      "q": "Which two Performance analyzer options let you inspect the DAX query a visual generates?",
+      "a": "Run in DAX query view, or Copy query to the clipboard.\n\nExam tip: Run in DAX query view is unavailable in the service; copy the query and use Open data model."
+    },
+    {
+      "unit": "Unit 2: Use Performance analyzer to diagnose issues",
+      "q": "Which diagnostics does DAX Studio add beyond Performance analyzer and DAX query view?",
+      "a": "Server Timings splitting formula engine from storage engine time, query plans, and model metrics for table and column size, cardinality, and compression."
+    },
+    {
+      "unit": "Unit 3: Optimize DAX calculations",
+      "q": "What does rewriting a measure with VAR and RETURN do for a repeated subexpression?",
+      "a": "The engine evaluates the expression once and reuses the stored result, which can roughly halve query time."
+    },
+    {
+      "unit": "Unit 3: Optimize DAX calculations",
+      "q": "Why is FILTER over an entire large table expensive, and what replaces it?",
+      "a": "FILTER forces row-by-row iteration; when the logic uses a single column, pass a Boolean column predicate to CALCULATE instead."
+    },
+    {
+      "unit": "Unit 3: Optimize DAX calculations",
+      "q": "What does KEEPFILTERS do to the filter context?",
+      "a": "It preserves the existing filter context instead of replacing it, so your condition adds to slicer filters rather than overriding them."
+    },
+    {
+      "unit": "Unit 3: Optimize DAX calculations",
+      "q": "What determines the cost of iterator functions such as SUMX, AVERAGEX, MAXX, and COUNTX?",
+      "a": "They evaluate an expression for every row, so cost scales with table size.\n\nExam tip: Swap in a plain aggregation only when an equivalent non-iterator expression exists."
+    },
+    {
+      "unit": "Unit 3: Optimize DAX calculations",
+      "q": "How should you rewrite COUNTROWS(FILTER(Sales, Sales[Amount] > 1000)) on a huge table?",
+      "a": "As CALCULATE(COUNTROWS(Sales), Sales[Amount] > 1000), which filters the column instead of iterating the whole table."
+    },
+    {
+      "unit": "Unit 3: Optimize DAX calculations",
+      "q": "Where should a static transformation such as concatenating first and last name be computed?",
+      "a": "In a Power Query computed column during load, or in the source SQL view, rather than in DAX.\n\nExam tip: DAX calculated columns run after load and compress less efficiently."
+    },
+    {
+      "unit": "Unit 3: Optimize DAX calculations",
+      "q": "Why does a slow measure also threaten Copilot chat and Fabric IQ data agents?",
+      "a": "They generate DAX queries against the model behind the scenes and often have tighter timeout thresholds than interactive reports."
+    },
+    {
+      "unit": "Unit 4: Reduce cardinality for better performance",
+      "q": "What is cardinality, and which engine behavior makes it matter?",
+      "a": "The number of unique values in a column; VertiPaq compresses column by column, so fewer unique values compress better and query faster."
+    },
+    {
+      "unit": "Unit 4: Reduce cardinality for better performance",
+      "q": "Which two problems do high-cardinality columns create?",
+      "a": "Larger model size with more memory use and slower refresh, plus slower filtering, grouping, aggregating, and relationship joins."
+    },
+    {
+      "unit": "Unit 4: Reduce cardinality for better performance",
+      "q": "Which kinds of columns are the usual high-cardinality offenders?",
+      "a": "Unused GUIDs and surrogate keys, high-precision timestamps, free-text description columns, and unique identifiers such as order or invoice numbers."
+    },
+    {
+      "unit": "Unit 4: Reduce cardinality for better performance",
+      "q": "What is the difference between vertical and horizontal filtering in data reduction?",
+      "a": "Vertical filtering drops columns no relationship, measure, visual, or security role uses; horizontal filtering drops rows, such as history beyond the reporting window."
+    },
+    {
+      "unit": "Unit 4: Reduce cardinality for better performance",
+      "q": "Which encodings does VertiPaq use for numeric versus text columns?",
+      "a": "Value encoding for numeric data, which is highly efficient, and hash encoding for text, which is less efficient.\n\nExam tip: Strip prefixes so codes like SO123456 can be stored as numbers."
+    },
+    {
+      "unit": "Unit 4: Reduce cardinality for better performance",
+      "q": "How can one model serve fast summary queries and still expose row-level detail?",
+      "a": "Use a composite model: Import storage mode for summarized data and DirectQuery for detail-level drillthrough."
+    },
+    {
+      "unit": "Unit 5: Implement aggregations",
+      "q": "Which three conditions make aggregations most valuable?",
+      "a": "Fact tables with hundreds of millions of rows, frequent summary-level query patterns, and DirectQuery or composite models with slow round trips."
+    },
+    {
+      "unit": "Unit 5: Implement aggregations",
+      "q": "Which aggregation functions can you specify in Manage aggregations?",
+      "a": "Sum, Count, Min, Max, and GroupBy."
+    },
+    {
+      "unit": "Unit 5: Implement aggregations",
+      "q": "Which storage modes do user-defined aggregations require?",
+      "a": "A composite model: Import for the aggregation table and DirectQuery for the detail table, both related to the same dimension tables."
+    },
+    {
+      "unit": "Unit 5: Implement aggregations",
+      "q": "Why should an aggregation table be hidden from report authors?",
+      "a": "The query engine selects it automatically when a query matches its grain and function, so users never need to reference it."
+    },
+    {
+      "unit": "Unit 5: Implement aggregations",
+      "q": "How do automatic aggregations decide what to summarize?",
+      "a": "Machine learning analyzes the query log, which holds seven days of query data, and adjusts aggregations as query patterns change."
+    },
+    {
+      "unit": "Unit 5: Implement aggregations",
+      "q": "What capacity and storage mode do automatic aggregations require?",
+      "a": "A Premium, Premium Per User, or Fabric capacity, plus DirectQuery storage mode on the tables that need aggregation."
+    },
+    {
+      "unit": "Unit 5: Implement aggregations",
+      "q": "Should you add aggregations to a Direct Lake semantic model by default?",
+      "a": "No. Direct Lake already reads Delta tables in OneLake without import or round trips, so measure first and add only when needed."
+    },
+    {
+      "unit": "Unit 6: Troubleshoot common performance issues",
+      "q": "What is the three-step systematic workflow for a slow report?",
+      "a": "Decide whether the visual, the DAX, or the data is slow; isolate the root cause; then fix and verify by measuring again."
+    },
+    {
+      "unit": "Unit 6: Troubleshoot common performance issues",
+      "q": "A copied DAX query runs fast in DAX query view but the visual stays slow. What does that mean?",
+      "a": "The bottleneck is rendering in the visual, not the measure or the data model."
+    },
+    {
+      "unit": "Unit 6: Troubleshoot common performance issues",
+      "q": "What does Best Practice Analyzer scan a semantic model for?",
+      "a": "More than 60 rules covering performance, DAX expressions, error prevention, and maintenance, flagging issues such as unused columns and high-cardinality keys."
+    },
+    {
+      "unit": "Unit 6: Troubleshoot common performance issues",
+      "q": "How do you run Best Practice Analyzer in Microsoft Fabric?",
+      "a": "Open the sample BPA notebook from the semantic model's Home ribbon or Model health dropdown; it runs through semantic link.\n\nExam tip: Without Fabric, Tabular Editor runs the same rules locally or over XMLA."
+    },
+    {
+      "unit": "Unit 6: Troubleshoot common performance issues",
+      "q": "What is the suggested upper limit for visuals on one report page, and why?",
+      "a": "No more than eight, because every visual sends its own queries to the semantic model on load."
+    },
+    {
+      "unit": "Unit 6: Troubleshoot common performance issues",
+      "q": "How do you support an alternate relationship path without creating ambiguity?",
+      "a": "Keep a single active relationship and apply USERELATIONSHIP inside the measures that need the alternate path."
+    },
+    {
+      "unit": "Unit 6: Troubleshoot common performance issues",
+      "q": "What happens when a Power Query transformation fails to fold in a DirectQuery model?",
+      "a": "Power BI downloads the raw data and processes it locally, which is much slower; review the native query to verify folding."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Use Performance analyzer to diagnose issues",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at a retail analytics firm. When you rerun Performance analyzer on a slow dashboard page, every visual reports very low DAX query times, yet users still wait 30 seconds on first load. You must capture realistic timings. What should you do before each recording?",
+      "options": [
+        "Clear the visual cache from the Performance analyzer pane",
+        "Switch the semantic model to DirectQuery storage mode",
+        "Enable automatic aggregations training on the model",
+        "Reduce the number of measures on each table visual"
+      ],
+      "answer": 0,
+      "explain": "Why: Cached results mask real query execution, so clearing the visual cache before every test gives true timings. Why not: Switching to DirectQuery changes the architecture rather than the measurement; automatic aggregations training is an optimization, not a diagnostic step; removing measures changes the report before you know where the bottleneck is."
+    },
+    {
+      "unit": "Unit 2: Use Performance analyzer to diagnose issues",
+      "type": "single_mcq",
+      "q": "A product detail table visual reports 4,500 ms of DAX query time and 300 ms of visual display time, while the other four visuals on the page each total under 300 ms. You must decide where to focus optimization effort. What does this pattern indicate?",
+      "options": [
+        "The visual is rendering too many on-screen elements",
+        "An expensive measure or an excessive data request in the model",
+        "Queue waits and network overhead across the report page",
+        "A slow external data source reached through DirectQuery"
+      ],
+      "answer": 1,
+      "explain": "Why: DAX query time dominating means the query the visual sends to the semantic model is expensive, pointing at the measure or the data model. Why not: Rendering problems show as high visual display time; queue waits and network overhead appear under Other; external source latency appears as Direct query time."
+    },
+    {
+      "unit": "Unit 3: Optimize DAX calculations",
+      "type": "single_mcq",
+      "q": "A measure named Large Orders is defined as COUNTROWS(FILTER(Sales, Sales[Amount] > 1000)) over a Sales table with 50 million rows, and it dominates DAX query time. You must return the same result with less work for the engine. How should you rewrite it?",
+      "options": [
+        "SUMX(Sales, IF(Sales[Amount] > 1000, 1, 0))",
+        "COUNTROWS(KEEPFILTERS(FILTER(Sales, Sales[Amount] > 1000)))",
+        "CALCULATE(COUNTROWS(Sales), Sales[Amount] > 1000)",
+        "COUNTROWS(CALCULATETABLE(FILTER(Sales, Sales[Amount] > 1000)))"
+      ],
+      "answer": 2,
+      "explain": "Why: Passing a column predicate to CALCULATE lets the engine filter the column directly instead of iterating every row of Sales. Why not: The SUMX rewrite still iterates all rows; the KEEPFILTERS and CALCULATETABLE options both keep FILTER over the whole table, so the row-by-row iteration cost remains."
+    },
+    {
+      "unit": "Unit 3: Optimize DAX calculations",
+      "type": "single_mcq",
+      "q": "A semantic model contains a DAX calculated column that concatenates customer first and last names. The source is a SQL database, the values change only at refresh, and you must cut both query time and refresh time. Where should the calculation live?",
+      "options": [
+        "A DAX measure that concatenates the names on demand",
+        "A DAX calculated column on the Customer table",
+        "An aggregation table mapped in Manage aggregations",
+        "A Power Query computed column created during data load"
+      ],
+      "answer": 3,
+      "explain": "Why: Static transformations belong upstream; Power Query computes them at load, VertiPaq compresses them better, and refresh gets shorter. Why not: A measure recalculates on every query; a DAX calculated column is evaluated after all tables load and compresses less efficiently; aggregation tables summarize fact data rather than materialize a text column."
+    },
+    {
+      "unit": "Unit 4: Reduce cardinality for better performance",
+      "type": "single_mcq",
+      "q": "An Import semantic model is very large, mostly because an OrderTimestamp column stores millisecond values across 80 million rows. Reports only analyze data by day. You must reduce model size with the least loss of detail that users actually need. What should you do?",
+      "options": [
+        "Truncate the timestamp to date granularity in Power Query before loading",
+        "Create a DAX calculated column that extracts the date from the timestamp",
+        "Bucket the order amounts into bands and keep the timestamp column",
+        "Switch the fact table to DirectQuery and keep millisecond precision"
+      ],
+      "answer": 0,
+      "explain": "Why: Reducing time precision in Power Query drops millions of unique values to a few thousand while keeping the daily grain reports need. Why not: A DAX calculated column leaves the high-cardinality column loaded; bucketing amounts targets the wrong column; DirectQuery trades in-memory speed for source round trips."
+    },
+    {
+      "unit": "Unit 5: Implement aggregations",
+      "type": "single_mcq",
+      "q": "You built an Import-mode summary table in Power Query over a billion-row DirectQuery fact table. The engine must use that summary table automatically whenever a visual queries at the matching grain. Where do you map its columns and aggregation functions?",
+      "options": [
+        "In the Settings page of the semantic model in the Power BI service",
+        "In Manage aggregations in Power BI Desktop model view",
+        "In the Optimize ribbon in Power BI Desktop report view",
+        "In the Model health dropdown of the Power BI service"
+      ],
+      "answer": 1,
+      "explain": "Why: Manage aggregations in model view is where each aggregation column is mapped to its detail column with Sum, Count, Min, Max, or GroupBy. Why not: Model settings in the service enable automatic aggregations training; the Optimize ribbon opens Performance analyzer; Model health opens the Best Practice Analyzer notebooks."
+    },
+    {
+      "unit": "Unit 5: Implement aggregations",
+      "type": "single_mcq",
+      "q": "A new Direct Lake semantic model reads a large Delta table in OneLake. A colleague proposes building user-defined aggregations before anyone tests the reports. You must follow the recommended approach for Direct Lake models. What should you do first?",
+      "options": [
+        "Add user-defined aggregations and set the detail table to DirectQuery",
+        "Enable automatic aggregations training and schedule a refresh",
+        "Measure report performance without aggregations before adding any",
+        "Convert the model to Import mode and summarize in Power Query"
+      ],
+      "answer": 2,
+      "explain": "Why: Direct Lake already avoids data import and external query round trips, so you test performance first and add aggregations only when measurement shows a clear need. Why not: Building user-defined or automatic aggregations first optimizes without evidence; converting to Import discards the benefit of reading Delta tables directly."
+    },
+    {
+      "unit": "Unit 6: Troubleshoot common performance issues",
+      "type": "single_mcq",
+      "q": "A DirectQuery semantic model over Azure SQL Database became slow after a colleague added transformation steps in Power Query. Visual display times stayed low, but Direct query times are now very high. You must identify the most likely cause. What should you check?",
+      "options": [
+        "Whether the report page exceeds eight visuals",
+        "Whether measures use iterator functions such as SUMX",
+        "Whether high-cardinality GUID columns are used in relationships",
+        "Whether the new steps still fold into a native source query"
+      ],
+      "answer": 3,
+      "explain": "Why: When a transformation cannot fold, Power BI downloads raw data and processes it locally, which is far slower; reviewing the native query verifies folding. Why not: Visual count and iterator measures raise visual display or DAX query time instead; GUID relationship columns slow joins rather than source round trips."
+    },
+    {
+      "unit": "Unit 3: Optimize DAX calculations",
+      "type": "multi_select",
+      "q": "A year-over-year growth measure calls CALCULATE with PARALLELPERIOD twice, and a second measure wraps the 50-million-row Sales table in FILTER to compare amounts against a threshold. You must cut DAX query time without changing the results. Which two changes should you make? (Choose two.)",
+      "options": [
+        "Store the prior-year calculation in a variable and reuse it",
+        "Wrap both measures in additional nested CALCULATE functions",
+        "Replace the table FILTER with a column predicate in CALCULATE",
+        "Convert both measures into DAX calculated columns",
+        "Apply KEEPFILTERS around the entire year-over-year expression"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: A variable evaluates the prior-year expression once instead of twice, and a column predicate avoids row-by-row iteration over the whole Sales table. Why not: Nested CALCULATE adds filter context transitions; calculated columns are evaluated after load and compress poorly; KEEPFILTERS preserves filter context rather than reducing work."
+    },
+    {
+      "unit": "Unit 4: Reduce cardinality for better performance",
+      "type": "multi_select",
+      "q": "An Import model loads a GUID transaction key that no relationship, measure, visual, or security role uses, and it loads five years of history although analysts review only the last two years. You must shrink the model while keeping required analysis. Which two techniques should you apply? (Choose two.)",
+      "options": [
+        "Store the GUID column as text with a descriptive prefix",
+        "Remove the unused GUID column so it is never imported",
+        "Add a DAX calculated column that shortens the GUID",
+        "Filter the fact table to the last two years during load",
+        "Enable bidirectional cross-filtering on the fact relationships"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explain": "Why: Vertical filtering drops columns nothing in the model uses, and horizontal filtering removes rows outside the reporting window. Why not: Text with a prefix forces less efficient hash encoding; a calculated column adds data rather than removing it; bidirectional filtering increases query evaluation complexity instead of shrinking the model."
+    },
+    {
+      "unit": "Unit 5: Implement aggregations",
+      "type": "multi_select",
+      "q": "Your tenant runs on Fabric capacity, and you want Power BI to create and adapt aggregations from real usage instead of maintaining mappings yourself. You must confirm the model qualifies first. Which two requirements apply to automatic aggregations? (Choose two.)",
+      "options": [
+        "The tables needing aggregation use DirectQuery storage mode",
+        "The model runs on Premium, Premium Per User, or Fabric capacity",
+        "The aggregation table is hidden from report authors manually",
+        "The model uses Direct Lake storage mode over OneLake",
+        "Every detail table is loaded into Import storage mode",
+        "Query folding is disabled for the source connection"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: Automatic aggregations need DirectQuery storage mode on the tables being aggregated plus a Premium, Premium Per User, or Fabric capacity. Why not: Hiding tables manually belongs to user-defined aggregations; Direct Lake and full Import are different storage choices; query folding is not a prerequisite for aggregations."
+    },
+    {
+      "unit": "Unit 6: Troubleshoot common performance issues",
+      "type": "multi_select",
+      "q": "A landing page holds 30 visuals, including a table with 20 measures and a scatter chart plotting 100,000 points. Performance analyzer shows high visual display time across the page while DAX query times are modest. Which two changes should you make? (Choose two.)",
+      "options": [
+        "Clear the visual cache before users open the report",
+        "Apply Top N filters so visuals return fewer data points",
+        "Move information to drillthrough pages and tooltips",
+        "Replace the measures with DAX calculated columns",
+        "Enable bidirectional cross-filtering between dimension tables"
+      ],
+      "answer": [
+        1,
+        2
+      ],
+      "explain": "Why: Top N filters cut the rows and points a visual must render, and drillthrough pages and tooltips spread content so a page stays near the eight-visual guideline. Why not: Clearing the cache is a measurement step, not a fix; calculated columns and bidirectional filtering do not reduce rendering work."
+    },
+    {
+      "unit": "Unit 6: Troubleshoot common performance issues",
+      "type": "build_list",
+      "q": "You are investigating a report page that loads slowly. Order the steps of the systematic troubleshooting workflow.",
+      "options": [
+        "Copy the slow visual's DAX query and analyze it in DAX query view",
+        "Clear the visual cache and record the page with Performance analyzer",
+        "Run Performance analyzer again to confirm the timings improved",
+        "Identify the slowest visual and its bottleneck category",
+        "Apply the targeted fix to the measure, model, or visual"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        4,
+        2
+      ],
+      "explain": "Why: You measure with a cleared cache first, find the slowest visual and its bottleneck category, isolate the root cause by running its query directly, then apply the fix and measure again rather than assuming it worked."
+    },
+    {
+      "unit": "Unit 5: Implement aggregations",
+      "type": "build_list",
+      "q": "You want Power BI to build aggregations from usage patterns on a DirectQuery model. Order the steps to enable and confirm automatic aggregations.",
+      "options": [
+        "Schedule one or more refreshes of the semantic model",
+        "Open the semantic model's Settings in the Power BI service",
+        "Review refresh history for cache memory use and queries served",
+        "Enable automatic aggregations training"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": "Why: You open the model's settings in the service, turn on automatic aggregations training, schedule refreshes so the first training cycle evaluates the query log, and then check refresh history to confirm the aggregation cache serves queries."
+    },
+    {
+      "unit": "Unit 2: Use Performance analyzer to diagnose issues",
+      "type": "matching",
+      "q": "Match each Performance analyzer timing metric to what it measures.",
+      "options": [
+        "DAX query -> Time to send a query to the semantic model and receive results",
+        "Visual display -> Time to render the visual, including web images and geocoding",
+        "Direct query -> Time for queries sent to an external source in DirectQuery mode",
+        "Other -> Background work such as queue waits, query preparation, and network overhead"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: DAX query covers the semantic model round trip; visual display covers rendering work; Direct query covers the external source in DirectQuery mode; Other covers queue waits, query preparation, and network overhead."
+    },
+    {
+      "unit": "Unit 6: Troubleshoot common performance issues",
+      "type": "matching",
+      "q": "Match each modeling problem to its recommended fix.",
+      "options": [
+        "Ambiguous active relationship paths -> Keep one active relationship and use USERELATIONSHIP",
+        "Bidirectional cross-filtering used everywhere -> Limit it to cases such as many-to-many relationships",
+        "GUID columns used in relationships -> Replace them with integer surrogate keys",
+        "ALL or REMOVEFILTERS over large tables -> Use them only at the scope the measure needs"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: A single active path plus USERELATIONSHIP removes ambiguity; bidirectional filtering belongs only where many-to-many requires it; integer keys traverse faster than GUIDs; removing filter context should be scoped to what the measure actually needs."
+    }
+  ]
+}

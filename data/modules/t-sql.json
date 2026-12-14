@@ -1,0 +1,425 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "q": "Which Fabric item gives you full read-write T-SQL, and which one is read-only?",
+      "a": "A warehouse supports SELECT, INSERT, UPDATE, DELETE, and CTAS; a lakehouse SQL analytics endpoint supports T-SQL for querying and analysis only."
+    },
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "q": "How do you open the T-SQL editor inside the warehouse explorer, and what does it offer?",
+      "a": "Select New SQL query from the ribbon; it provides IntelliSense, syntax highlighting, and multiple query tabs in the browser."
+    },
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "q": "Which external tools can query a Fabric warehouse through its T-SQL connection string?",
+      "a": "SQL Server Management Studio and Visual Studio Code with the MSSQL extension."
+    },
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "q": "What does the Visual Query Editor let you do without writing T-SQL?",
+      "a": "Drag tables onto a canvas and apply Power Query merges, filters, and aggregations; it generates T-SQL you can inspect with View SQL.\n\nExam tip: You can save its output directly as a new view or table."
+    },
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "q": "When should you choose the SQL query editor over the Visual Query Editor?",
+      "a": "For complex transformations that use window functions, CTEs, or conditional logic; the visual editor suits quick exploration and simple joins."
+    },
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "q": "How do ISNULL and COALESCE differ when handling nulls?",
+      "a": "ISNULL replaces a null with a single default value; COALESCE returns the first non-null value from a list of columns."
+    },
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "q": "Which T-SQL functions convert source strings into date or numeric types?",
+      "a": "CAST and CONVERT, for example CAST(order_date_text AS DATE) or CONVERT(DECIMAL(10,2), amount_text)."
+    },
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "q": "What is the difference between the WHERE and HAVING clauses?",
+      "a": "WHERE filters individual rows before grouping; HAVING filters groups after aggregation, such as HAVING SUM(amount) > 50000."
+    },
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "q": "How do window functions differ from GROUP BY?",
+      "a": "Window functions calculate across related rows and keep every row in the result; GROUP BY collapses rows into one output row per group."
+    },
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "q": "Which window function returns the previous row's value within a partition?",
+      "a": "LAG, which enables period-over-period change calculations without self-joins.\n\nExam tip: LEAD looks forward instead of backward."
+    },
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "q": "What problem do common table expressions solve in a transformation query?",
+      "a": "They break a complex query into readable, named intermediate steps that later steps reference, making the logic easier to debug and maintain.\n\nExam tip: Chain multiple CTEs by separating them with commas."
+    },
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "q": "When should you use CREATE TABLE AS SELECT rather than a stored procedure?",
+      "a": "Use CTAS for one-time materializations such as a summary table during an initial load; stored procedures suit recurring, parameterized, scheduled transformations."
+    },
+    {
+      "unit": "Unit 3: Create views for reusable logic",
+      "q": "Does a view store data, and what does that mean for freshness?",
+      "a": "No. A view is a stored SELECT statement that runs at query time, so results always reflect the current state of the source tables."
+    },
+    {
+      "unit": "Unit 3: Create views for reusable logic",
+      "q": "What three key benefits do views provide?",
+      "a": "Reusability of logic, abstraction of complex joins behind a simple name, and security by exposing only specific columns or filtered rows."
+    },
+    {
+      "unit": "Unit 3: Create views for reusable logic",
+      "q": "Which statement changes an existing view's definition in a Fabric warehouse?",
+      "a": "ALTER VIEW, using the same syntax as CREATE VIEW."
+    },
+    {
+      "unit": "Unit 3: Create views for reusable logic",
+      "q": "How should you organize views in a Fabric warehouse?",
+      "a": "In custom schemas such as gold or reporting, separating them from staging and intermediate objects."
+    },
+    {
+      "unit": "Unit 3: Create views for reusable logic",
+      "q": "What are the three common view patterns and what does each do?",
+      "a": "Transformation views apply business rules, aggregation views summarize at a grain, and denormalized views flatten joins for reporting tools."
+    },
+    {
+      "unit": "Unit 3: Create views for reusable logic",
+      "q": "On storage cost and data freshness, how do views compare with tables?",
+      "a": "Views consume no extra storage and are always current; tables consume storage and hold a snapshot taken at load time."
+    },
+    {
+      "unit": "Unit 3: Create views for reusable logic",
+      "q": "When should you materialize results into a table instead of using a view?",
+      "a": "When the transformation is expensive to compute, produces a large result set, or is queried frequently by performance-critical dashboards."
+    },
+    {
+      "unit": "Unit 4: Build stored procedures",
+      "q": "Why choose a stored procedure over a view?",
+      "a": "Views are limited to read-only SELECT statements; stored procedures can run INSERT, UPDATE, DELETE, and CREATE TABLE to materialize results into tables."
+    },
+    {
+      "unit": "Unit 4: Build stored procedures",
+      "q": "What do parameters add to a stored procedure?",
+      "a": "They let one procedure target a specific period, such as a given year and month, without changing its code."
+    },
+    {
+      "unit": "Unit 4: Build stored procedures",
+      "q": "Which T-SQL construct lets a stored procedure handle errors without aborting the whole transformation?",
+      "a": "TRY...CATCH blocks, which let you log issues and fail gracefully."
+    },
+    {
+      "unit": "Unit 4: Build stored procedures",
+      "q": "What naming convention distinguishes your transformation procedures from system procedures?",
+      "a": "The usp_ prefix (user stored procedure), which makes them easier to identify and manage in the Explorer pane."
+    },
+    {
+      "unit": "Unit 4: Build stored procedures",
+      "q": "Which loading pattern suits a large table where most data does not change between refreshes?",
+      "a": "Incremental load, which processes only new or changed data since the last run, usually using a watermark column such as modified_date."
+    },
+    {
+      "unit": "Unit 4: Build stored procedures",
+      "q": "What does a MERGE statement do, and which tables benefit most?",
+      "a": "It inserts new rows and updates matched rows in one atomic operation, which suits dimension tables that must stay current with source changes."
+    },
+    {
+      "unit": "Unit 4: Build stored procedures",
+      "q": "How can stored procedures run automatically when new data lands in staging?",
+      "a": "Data Factory pipelines in Fabric call them as activities, so you can schedule a nightly refresh or cascade procedures in dependency order."
+    },
+    {
+      "unit": "Unit 5: Implement dimensional tables",
+      "q": "What does each table type hold in a dimensional model?",
+      "a": "Fact tables hold quantitative measures for business events; dimension tables hold the descriptive attributes that give those measures context."
+    },
+    {
+      "unit": "Unit 5: Implement dimensional tables",
+      "q": "What is a surrogate key and how is it generated in a Fabric warehouse?",
+      "a": "An autogenerated integer key on a dimension that fact tables reference instead of the natural business key, created with an IDENTITY(1,1) column."
+    },
+    {
+      "unit": "Unit 5: Implement dimensional tables",
+      "q": "Why use surrogate keys instead of natural business keys?",
+      "a": "They are compact integers that join efficiently, insulate the warehouse from source system key changes, and support slowly changing dimension patterns."
+    },
+    {
+      "unit": "Unit 5: Implement dimensional tables",
+      "q": "Which dimension table columns support SCD Type 2 tracking?",
+      "a": "effective_date, end_date, and is_current."
+    },
+    {
+      "unit": "Unit 5: Implement dimensional tables",
+      "q": "How do you record a changed attribute under SCD Type 2?",
+      "a": "Set end_date and is_current = 0 on the existing row, then insert a new row with the updated values to preserve history."
+    },
+    {
+      "unit": "Unit 5: Implement dimensional tables",
+      "q": "When is SCD Type 1 appropriate instead of Type 2?",
+      "a": "When historical values do not matter, such as correcting a misspelled customer name; a MERGE updates the existing row in place."
+    },
+    {
+      "unit": "Unit 5: Implement dimensional tables",
+      "q": "Do Fabric warehouses enforce foreign key constraints between fact and dimension tables?",
+      "a": "No. You maintain referential integrity through naming conventions and loading logic.\n\nExam tip: The engine still optimizes joins without constraint enforcement."
+    },
+    {
+      "unit": "Unit 5: Implement dimensional tables",
+      "q": "What must a fact table load do with the natural keys in staging data?",
+      "a": "Join staging rows to dimension tables to translate them into surrogate keys, filtering on is_current = 1 for the current dimension version."
+    },
+    {
+      "unit": "Unit 5: Implement dimensional tables",
+      "q": "What is a Fabric table clone and how do you create one?",
+      "a": "A zero-copy reference to a table's data at a point in time, created with CREATE TABLE ... AS CLONE OF.\n\nExam tip: Modifying a clone writes only the changed data."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at Contoso. You must run T-SQL that cleans raw staging data and writes the results into new tables that persist for downstream reporting. Where should you run the transformation?",
+      "options": [
+        "In a lakehouse SQL analytics endpoint",
+        "In a KQL database in an eventhouse",
+        "In a Fabric warehouse",
+        "In a Power BI semantic model"
+      ],
+      "answer": 2,
+      "explain": "Why: A warehouse provides full read-write T-SQL, including INSERT, UPDATE, DELETE, and CTAS, so transformation results persist. Why not: The lakehouse SQL analytics endpoint is read-only; a KQL database is queried with KQL; a semantic model serves reporting rather than T-SQL transformation."
+    },
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "type": "single_mcq",
+      "q": "You aggregate warehouse sales by region and year for a finance report. The report must list only the region and year combinations whose total sales exceed 50,000, a threshold applied to the aggregated totals. Which clause should you use?",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "PARTITION BY",
+        "COALESCE"
+      ],
+      "answer": 1,
+      "explain": "Why: HAVING filters groups after aggregation, so it can test SUM(amount) > 50000. Why not: WHERE filters individual rows before grouping; PARTITION BY divides rows for window functions; COALESCE returns the first non-null value from a list of columns."
+    },
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "type": "single_mcq",
+      "q": "Analysts need every order row returned with a running total per customer and the previous order's amount beside it. You must keep all detail rows in the result and avoid writing self-joins. What should you use?",
+      "options": [
+        "GROUP BY with SUM",
+        "A CREATE TABLE AS SELECT statement",
+        "A HAVING clause",
+        "Window functions with OVER and PARTITION BY"
+      ],
+      "answer": 3,
+      "explain": "Why: Window functions such as SUM ... OVER and LAG calculate across related rows while keeping every row, which removes the need for self-joins. Why not: GROUP BY collapses rows into one per group; CTAS only materializes a result; HAVING filters grouped results."
+    },
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "type": "single_mcq",
+      "q": "During an initial data load you must create a regional sales summary table and populate it from a join and aggregation in a single statement. The table is built once and is not refreshed on a schedule. Which approach requires the least effort?",
+      "options": [
+        "CREATE TABLE AS SELECT",
+        "A parameterized stored procedure",
+        "A view in the gold schema",
+        "A common table expression"
+      ],
+      "answer": 0,
+      "explain": "Why: CTAS creates and populates a table in one statement, which fits one-time materializations such as an initial load. Why not: A stored procedure suits recurring parameterized refreshes; a view stores no data; a CTE only names an intermediate step inside one query."
+    },
+    {
+      "unit": "Unit 3: Create views for reusable logic",
+      "type": "single_mcq",
+      "q": "Several Power BI reports repeat the same moderate join and aggregation over warehouse tables. Results must always reflect the latest source rows, and the solution must not consume extra storage. What should you create?",
+      "options": [
+        "A table loaded by a full refresh procedure",
+        "A table clone of the fact table",
+        "A CREATE TABLE AS SELECT summary table",
+        "A view in the gold schema"
+      ],
+      "answer": 3,
+      "explain": "Why: A view stores no data and runs its query live, so results are always current with no extra storage. Why not: A refreshed table, a clone, and a CTAS table all materialize data, consume storage, and show only a snapshot from load time."
+    },
+    {
+      "unit": "Unit 4: Build stored procedures",
+      "type": "single_mcq",
+      "q": "A fact table in your warehouse holds hundreds of millions of rows, and each nightly run brings only a small set of new and changed records identified by a modified_date column. Which loading pattern should the stored procedure implement?",
+      "options": [
+        "Full refresh",
+        "Incremental load",
+        "Table clone",
+        "Denormalized view"
+      ],
+      "answer": 1,
+      "explain": "Why: Incremental load processes only new or changed data since the last run, typically using a watermark column such as modified_date, which suits very large tables. Why not: Full refresh reloads everything and suits small tables; a clone copies a table; a view loads no data."
+    },
+    {
+      "unit": "Unit 5: Implement dimensional tables",
+      "type": "single_mcq",
+      "q": "Your team loads fact.sales with key columns that point to dimension tables in a Fabric warehouse, and the model must stay referentially consistent. How should you maintain those relationships?",
+      "options": [
+        "Through naming conventions and loading logic",
+        "By adding enforced FOREIGN KEY constraints",
+        "By creating a table clone of each dimension",
+        "By enabling IDENTITY on every fact column"
+      ],
+      "answer": 0,
+      "explain": "Why: Fabric warehouses do not enforce foreign key constraints at the engine level, so relationships are maintained through naming conventions and loading logic. Why not: Enforced constraints are unavailable; clones create point-in-time copies; IDENTITY generates surrogate keys rather than relationships."
+    },
+    {
+      "unit": "Unit 5: Implement dimensional tables",
+      "type": "single_mcq",
+      "q": "Before changing a transformation that writes to fact.sales, you need an isolated copy of the current table to test against. The copy must not duplicate storage or put production data at risk. What should you create?",
+      "options": [
+        "A denormalized view over fact.sales",
+        "A staging table loaded by INSERT ... SELECT",
+        "A table clone of fact.sales",
+        "A common table expression over fact.sales"
+      ],
+      "answer": 2,
+      "explain": "Why: A table clone is a zero-copy reference to the table's data at a point in time, so you can test changes in isolation without duplicating storage. Why not: A view only reads live data; a staging copy duplicates storage; a CTE exists only inside one query."
+    },
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "type": "multi_select",
+      "q": "A business analyst on your team prefers not to write T-SQL but must build a simple join and filter over warehouse staging tables. Which two statements about the Visual Query Editor apply? (Choose two.)",
+      "options": [
+        "It generates T-SQL that you can inspect with View SQL",
+        "It requires an external tool such as SQL Server Management Studio",
+        "It executes Spark SQL against Delta tables",
+        "You can save its output as a new view or table",
+        "It is the recommended editor for window functions and CTEs"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explain": "Why: The Visual Query Editor generates T-SQL that you can review with View SQL, and its output can be saved as a view or table. Why not: It runs in the browser rather than in SSMS; it produces T-SQL, not Spark SQL; window functions and CTEs belong in the SQL query editor."
+    },
+    {
+      "unit": "Unit 3: Create views for reusable logic",
+      "type": "multi_select",
+      "q": "You must expose a curated warehouse dataset to two teams. One team may see only a subset of columns, and all consumers must pick up updated logic whenever the calculation changes. Which two benefits of views support these requirements? (Choose two.)",
+      "options": [
+        "Precomputed storage for faster dashboard queries",
+        "Security, by exposing only specific columns or filtered rows",
+        "A point-in-time snapshot of the source data",
+        "Parameterized execution for a chosen period",
+        "Reusability, with the logic updated in one definition"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "explain": "Why: Views can expose only selected columns or filtered rows, and updating one view definition gives every consumer the new logic. Why not: Precomputed storage and point-in-time snapshots describe tables; parameterized execution is a stored procedure capability."
+    },
+    {
+      "unit": "Unit 4: Build stored procedures",
+      "type": "multi_select",
+      "q": "Your nightly transformation must delete one period's rows, reload them, and keep logging if a step fails. You are deciding between a view and a stored procedure. Which two capabilities does only the stored procedure provide? (Choose two.)",
+      "options": [
+        "Running INSERT, UPDATE, and DELETE statements",
+        "Returning results from a saved SELECT statement",
+        "Handling errors with TRY...CATCH blocks",
+        "Hiding complex joins behind a simple object name",
+        "Reflecting the current state of the source tables"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: Stored procedures can run write operations such as INSERT, UPDATE, and DELETE, and they support TRY...CATCH error handling. Why not: Returning a saved SELECT, hiding complex joins, and always reflecting current source data all describe views."
+    },
+    {
+      "unit": "Unit 5: Implement dimensional tables",
+      "type": "multi_select",
+      "q": "You are designing dim.customer in a Fabric warehouse and must justify adding an IDENTITY surrogate key alongside the source customer_id. Which two benefits do surrogate keys provide? (Choose two.)",
+      "options": [
+        "They enforce foreign key constraints in the warehouse engine",
+        "They insulate the warehouse from source system key changes",
+        "They remove the need to join fact tables to dimensions",
+        "They support SCD patterns with multiple historical rows per entity",
+        "They store the descriptive attributes used in reports"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explain": "Why: Surrogate keys shield the warehouse from source key changes and let one business entity keep several historical rows for slowly changing dimensions. Why not: Fabric warehouses do not enforce foreign keys; fact tables still join to dimensions; descriptive attributes are dimension columns, not keys."
+    },
+    {
+      "unit": "Unit 5: Implement dimensional tables",
+      "type": "build_list",
+      "q": "A customer's segment changed in the source system, and you must record it using SCD Type 2 before loading new sales facts. Order the required steps.",
+      "options": [
+        "Insert the resulting rows into fact.sales",
+        "Set end_date and is_current = 0 on the existing dimension row",
+        "Join staging orders to dim.customer where is_current = 1 to look up surrogate keys",
+        "Insert a new dimension row with the updated values and is_current = 1"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "explain": "Why: SCD Type 2 first expires the existing dimension row, then adds the updated version as the current record, so the fact load can look up the correct surrogate key before inserting rows."
+    },
+    {
+      "unit": "Unit 4: Build stored procedures",
+      "type": "build_list",
+      "q": "You must automate a monthly refresh of the gold.monthly_sales table in a Fabric warehouse. Order the required steps.",
+      "options": [
+        "Test the logic by running EXEC with a specific year and month",
+        "Create the gold.monthly_sales target table",
+        "Add a stored procedure activity to a Data Factory pipeline and schedule it",
+        "Create the procedure with @year and @month parameters that delete, then insert rows"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": "Why: The target table must exist before the procedure writes to it, the procedure must be created before it can be executed with EXEC, and only a tested procedure should be scheduled as a pipeline activity."
+    },
+    {
+      "unit": "Unit 2: Transform data with T-SQL queries",
+      "type": "matching",
+      "q": "Match each T-SQL element to its purpose in a transformation query.",
+      "options": [
+        "ISNULL -> Replaces a null with a specified default value",
+        "COALESCE -> Returns the first non-null value from a list of columns",
+        "HAVING -> Filters grouped results after aggregation",
+        "LAG -> Returns the previous row's value within a partition"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: ISNULL substitutes a default for a null; COALESCE picks the first non-null column; HAVING filters groups after aggregation; LAG reads the prior row inside the partition."
+    },
+    {
+      "unit": "Unit 4: Build stored procedures",
+      "type": "matching",
+      "q": "Match each stored procedure feature to what it enables.",
+      "options": [
+        "Parameters -> Refresh a specific period without changing the procedure code",
+        "TRY...CATCH -> Log errors without aborting the entire transformation",
+        "MERGE -> Insert new rows and update matched rows in one operation",
+        "EXEC -> Run a saved procedure with supplied parameter values"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Parameters target a period at run time; TRY...CATCH handles errors gracefully; MERGE combines inserts and updates atomically; EXEC executes the saved procedure with values."
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "q": "How does row-level security decide which rows a user can see?",
+      "a": "Roles hold DAX filter expressions, and Power BI returns only the rows where the expression evaluates to TRUE for the assigned user."
+    },
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "q": "Which consumption paths does RLS apply to?",
+      "a": "All of them: Power BI reports, paginated reports, Copilot chat, and Fabric data agents.\n\nExam tip: Without roles, any user with query access sees all data."
+    },
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "q": "In a star schema, which tables should RLS filter expressions target, and why?",
+      "a": "Dimension tables. Model relationships propagate the filter to fact tables, and dimensions hold far fewer rows, so queries run faster."
+    },
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "q": "Where do you create RLS roles in Power BI Desktop?",
+      "a": "On the Modeling tab, select Manage roles.\n\nExam tip: Roles can also be created in the Fabric web modeling experience."
+    },
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "q": "What data access does a role with no filter rules provide?",
+      "a": "Access to all rows in all tables, which suits admin roles that need unrestricted data.\n\nExam tip: A FALSE() rule blocks all rows in a table instead."
+    },
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "q": "How does USERNAME() differ from USERPRINCIPALNAME() across environments?",
+      "a": "USERNAME() returns DOMAIN\\username in Desktop but user@domain.com in the service; USERPRINCIPALNAME() always returns user@domain.com.\n\nExam tip: Prefer USERPRINCIPALNAME() so Desktop testing matches the service."
+    },
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "q": "What is the security table (AppUser) pattern?",
+      "a": "A dedicated table that maps users to data partitions such as regions or departments, related to a dimension and referenced by the RLS filter."
+    },
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "q": "Which DAX function does the AppUser security table pattern use to evaluate access?",
+      "a": "CONTAINS, which checks the AppUser table for a row matching USERPRINCIPALNAME() and the region value.\n\nExam tip: It supports mapping one user to multiple regions."
+    },
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "q": "What is the main drawback of static RLS rules such as [Region] = \"Midwest\"?",
+      "a": "They don't scale: each new partition needs a new role or an updated rule, and you must republish the model for changes to apply."
+    },
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "q": "When can you skip defining RLS roles in the semantic model entirely?",
+      "a": "When a DirectQuery source supports single sign-on, Power BI passes the user identity and the source database enforces its own row-level security."
+    },
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "q": "Which DAX function should you avoid inside RLS filter expressions, and what replaces it?",
+      "a": "Avoid LOOKUPVALUE; rely on model relationships to propagate filters.\n\nExam tip: Performance Analyzer compares query durations with and without RLS enforced."
+    },
+    {
+      "unit": "Unit 3: Apply object-level security",
+      "q": "What does object-level security control that RLS does not?",
+      "a": "OLS controls whether tables and columns are visible at all; secured objects and their metadata can't be seen or queried, while RLS only filters rows."
+    },
+    {
+      "unit": "Unit 3: Apply object-level security",
+      "q": "Which tool do you use to configure OLS, and why?",
+      "a": "An external tool such as Tabular Editor, because OLS can't be configured natively in Power BI Desktop. It connects to the Analysis Services engine."
+    },
+    {
+      "unit": "Unit 3: Apply object-level security",
+      "q": "What do the None and Read table permissions mean in Tabular Editor?",
+      "a": "None hides the object and its metadata from the role; Read makes it visible and is the default for every object."
+    },
+    {
+      "unit": "Unit 3: Apply object-level security",
+      "q": "Can measures be secured directly with OLS?",
+      "a": "No. However, any measure that references a secured table or column is automatically restricted for users without access to that object."
+    },
+    {
+      "unit": "Unit 3: Apply object-level security",
+      "q": "Which users are actually subject to OLS?",
+      "a": "Only users with Viewer permissions. Admin, Member, and Contributor roles have edit permission and bypass OLS."
+    },
+    {
+      "unit": "Unit 3: Apply object-level security",
+      "q": "When can't you secure a table with OLS?",
+      "a": "When hiding it would break a relationship chain, such as the middle table in an A to B to C path.\n\nExam tip: You can still secure individual columns in that table."
+    },
+    {
+      "unit": "Unit 3: Apply object-level security",
+      "q": "Which features are unsupported in semantic models that use OLS?",
+      "a": "Quick Insights, Smart Narrative visuals, and the Excel Data Types gallery."
+    },
+    {
+      "unit": "Unit 3: Apply object-level security",
+      "q": "What do report consumers see when a visual queries an OLS-secured object?",
+      "a": "An error message saying the field can't be found, which can confuse users unaware of the security configuration.\n\nExam tip: Consider separate reports or models per audience."
+    },
+    {
+      "unit": "Unit 3: Apply object-level security",
+      "q": "How does OLS affect Copilot and Fabric data agents?",
+      "a": "AI features can't access or display OLS-secured columns, so restricted data never surfaces in natural language answers."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "q": "Which Power BI Desktop feature previews a report as a member of a role?",
+      "a": "View as, on the Modeling tab. Select Stop viewing to return to the normal view."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "q": "How do you test a dynamic RLS rule that uses USERPRINCIPALNAME() in Desktop?",
+      "a": "In View as, enter a test email address in the Other user field, repeating with several identities to confirm each data partition."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "q": "How do you test a role in the Power BI service?",
+      "a": "Open the semantic model, select More options, select Security, select the role, then select Test as role."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "q": "Why must you retest security after publishing to the service?",
+      "a": "Desktop and the service can behave differently, especially with DirectQuery and SSO, because the service passes the actual user identity to the data source."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "q": "Who can manage RLS role membership?",
+      "a": "Only semantic model owners and workspace admins."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "q": "Which security objects can you assign to a semantic model role?",
+      "a": "Individual user accounts, Microsoft Entra security groups, distribution and mail-enabled groups, and service principals.\n\nExam tip: Microsoft 365 groups aren't supported for role membership."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "q": "Why map roles to Microsoft Entra security groups instead of individual users?",
+      "a": "Fewer mappings, delegated group management by network admins without Power BI access, and consistent access across every model referencing the group."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "q": "Which workspace roles bypass RLS entirely?",
+      "a": "Admin, Member, and Contributor, because they have edit permission and see all data. Only Viewer users are subject to RLS."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "q": "What happens if a Viewer isn't assigned to any RLS role?",
+      "a": "They see all the data, so always assign Viewer users to an appropriate role."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "q": "How do RLS filters combine when a user belongs to multiple roles?",
+      "a": "They're additive: the user sees the union of all rows permitted by each role, which can unintentionally expose data when roles overlap."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "q": "What risk do bidirectional relationships introduce for RLS?",
+      "a": "Circular filter paths that expose data across security boundaries. Enable Apply security filter in both directions only when necessary and test thoroughly."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "q": "What happens if a relationship in the RLS filter path is inactive or misconfigured?",
+      "a": "The filters don't propagate to related tables, so users might see unfiltered data."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at a retail company with 50 salespeople spread across five regions. Each salesperson must see only their own sales in a Power BI semantic model, and staff join and leave every month. You must minimize ongoing model maintenance. What should you implement?",
+      "options": [
+        "One static role per region using a hardcoded [Region] filter",
+        "A single role filtering the Salesperson table with [SalesPersonEmail] = USERPRINCIPALNAME()",
+        "A role with no filter rules assigned to all salespeople",
+        "Object-level security on the Sales fact table for each salesperson"
+      ],
+      "answer": 1,
+      "explain": "Why: A dynamic rule matching the signed-in user keeps access data-driven, so staff changes never require a new role or a republish. Why not: Static per-region roles need a rule change and republish for every change; a role with no rules exposes all rows; object-level security hides objects rather than filtering rows."
+    },
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "type": "single_mcq",
+      "q": "You build dynamic RLS for a semantic model and validate it in Power BI Desktop before publishing to the Power BI service. The identity returned by your filter expression must have the same format in both environments. Which DAX function should the filter use?",
+      "options": [
+        "USERNAME()",
+        "CONTAINS()",
+        "LOOKUPVALUE()",
+        "USERPRINCIPALNAME()"
+      ],
+      "answer": 3,
+      "explain": "Why: USERPRINCIPALNAME() always returns user@domain.com in both Desktop and the service. Why not: USERNAME() returns DOMAIN\\username in Desktop but user@domain.com in the service; CONTAINS searches a table rather than returning an identity; LOOKUPVALUE retrieves a value and should be avoided in RLS filters."
+    },
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "type": "single_mcq",
+      "q": "Your semantic model uses a star schema where a Region dimension relates to a State dimension and to a large Sales fact table. You must restrict users to Midwest data while keeping query performance as high as possible. Where should you apply the RLS filter expression?",
+      "options": [
+        "Apply the filter to the Sales fact table",
+        "Use LOOKUPVALUE in a measure to limit the visible sales rows",
+        "Apply an identical filter to every table in the model",
+        "Apply the filter to the Region dimension table"
+      ],
+      "answer": 3,
+      "explain": "Why: Filtering the Region dimension lets model relationships propagate the filter to State and Sales, and dimensions hold far fewer rows. Why not: Filtering the fact table directly is slower; LOOKUPVALUE should be avoided in RLS; filtering every table is redundant work that relationships already handle."
+    },
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "type": "single_mcq",
+      "q": "A group of analysts at your company should see company-wide aggregated totals in a Power BI report, but they must not be able to read any individual transaction rows from the Transactions table. You want to achieve this with the semantic model roles. What should you configure?",
+      "options": [
+        "A role rule of FALSE() on the Transactions table",
+        "A role with no filter rules at all",
+        "A static rule such as [Region] = \"Midwest\" on the Transactions table",
+        "A dynamic rule using USERPRINCIPALNAME() on the Transactions table"
+      ],
+      "answer": 0,
+      "explain": "Why: A FALSE() expression blocks every row in that table, which is the documented way to let users see aggregated data but not detail records. Why not: A role with no rules grants all rows; the static region rule and the dynamic user rule both still return a subset of detail rows."
+    },
+    {
+      "unit": "Unit 3: Apply object-level security",
+      "type": "single_mcq",
+      "q": "An HR semantic model contains an Employee table whose Salary column must be invisible to general managers, including its metadata, while payroll staff keep full access. Managers should still query employee names and contact details. What should you do?",
+      "options": [
+        "Create an RLS role with a DAX filter expression on the Salary column",
+        "Mark the Salary column as hidden in the Power BI Desktop Fields pane",
+        "Use Tabular Editor to set the Salary column's object-level security to None for the manager role",
+        "Create a measure that returns a blank value for Salary and delete the column"
+      ],
+      "answer": 2,
+      "explain": "Why: Object-level security set to None hides the column and its metadata from that role, and it is configured with an external tool such as Tabular Editor. Why not: RLS filters rows, not columns; hiding a field in the Fields pane is cosmetic and not security; deleting the column removes payroll's access too."
+    },
+    {
+      "unit": "Unit 3: Apply object-level security",
+      "type": "single_mcq",
+      "q": "In your semantic model, table A relates to table B, and table B relates to table C. You try to secure table B with object-level security so that a role cannot see it, but the configuration is not allowed. What should you do instead?",
+      "options": [
+        "Set table C to None so the chain ends before table B",
+        "Secure the individual sensitive columns in table B and leave the table accessible",
+        "Delete the relationship between table A and table B",
+        "Replace the object-level security rule with a bidirectional relationship"
+      ],
+      "answer": 1,
+      "explain": "Why: You can't secure a table when doing so breaks a relationship chain, but you can secure individual columns as long as the table itself stays accessible. Why not: Securing table C does not protect table B; deleting the relationship breaks the model; bidirectional relationships create circular filter risks and hide nothing."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "type": "single_mcq",
+      "q": "A regional sales manager is a member of an RLS role that should limit her to Midwest data, but she still sees every region in the report. She has the Contributor role in the workspace that holds the semantic model. What should you do?",
+      "options": [
+        "Change her workspace role to Viewer",
+        "Add her to the RLS role a second time using her email address",
+        "Enable the Apply security filter in both directions option on the relationship",
+        "Republish the semantic model from Power BI Desktop"
+      ],
+      "answer": 0,
+      "explain": "Why: Admin, Member, and Contributor grant edit permission and bypass RLS entirely, so only a Viewer assignment makes her subject to the role. Why not: A duplicate membership changes nothing; bidirectional security filters risk exposing data; republishing does not alter workspace permissions."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "type": "single_mcq",
+      "q": "You must assign 50 regional managers to a Regional Managers role on a published semantic model. Network administrators already maintain the manager list, and you want the least ongoing administrative effort in Power BI. What should you add as the role member?",
+      "options": [
+        "Each manager's individual user account",
+        "A Microsoft 365 group that contains the managers",
+        "A Microsoft Entra security group that contains the managers",
+        "A separate role for each manager's territory"
+      ],
+      "answer": 2,
+      "explain": "Why: One security group assignment covers all members, and network admins can maintain membership without Power BI access. Why not: Adding 50 accounts means 50 mappings to maintain; Microsoft 365 groups aren't supported for role membership; one role per territory multiplies the roles you manage."
+    },
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "type": "multi_select",
+      "q": "You implement the AppUser security table pattern so that an RLS filter uses CONTAINS to match the signed-in user to assigned regions. Which two statements describe this pattern? (Choose two.)",
+      "options": [
+        "A single user can be mapped to multiple regions",
+        "Every access change requires republishing the semantic model",
+        "Changing access means updating the table data rather than the model definition",
+        "Each new region requires an additional role to be created",
+        "The filter expression must be written on the fact table",
+        "The pattern depends on USERNAME() rather than USERPRINCIPALNAME()"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: The mapping table supports multi-value assignments and is data-driven, so refreshed data applies new access immediately. Why not: Republishing and extra roles per region describe static RLS; the filter flows through the mapping and dimension tables, not the fact table; the pattern uses USERPRINCIPALNAME()."
+    },
+    {
+      "unit": "Unit 3: Apply object-level security",
+      "type": "multi_select",
+      "q": "You are designing object-level security for a semantic model that will be published to a shared workspace. You must document the constraints for your team before implementation. Which two statements about OLS are correct? (Choose two.)",
+      "options": [
+        "Measures can be secured directly by setting their permission to None",
+        "Users with Contributor permission in the workspace bypass OLS",
+        "Semantic models that use OLS don't support Smart Narrative visuals",
+        "OLS rules can be authored natively in Power BI Desktop",
+        "Columns secured with OLS still appear in Copilot natural language answers"
+      ],
+      "answer": [
+        1,
+        2
+      ],
+      "explain": "Why: OLS applies only to Viewer users, so edit permissions bypass it, and OLS models lose Quick Insights, Smart Narrative, and the Excel Data Types gallery. Why not: Measures can't be secured directly, only indirectly through referenced objects; OLS needs an external tool like Tabular Editor; secured columns are blocked from Copilot."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "type": "multi_select",
+      "q": "You are the owner of a published semantic model and are adding members to its security roles in the Power BI service. Which two security objects can you assign to a role? (Choose two.)",
+      "options": [
+        "Microsoft 365 groups",
+        "Microsoft Entra security groups",
+        "Power BI workspace roles",
+        "Service principals",
+        "Sensitivity labels"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explain": "Why: Role membership accepts Microsoft Entra security groups and service principals, alongside individual accounts and mail-enabled groups. Why not: Microsoft 365 groups aren't supported for role membership; workspace roles govern item access rather than being role members; sensitivity labels classify data and are not identities."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "type": "multi_select",
+      "q": "An audit of your Power BI tenant finds that some users can read data outside their authorized region. You review the semantic model security configuration to identify the causes. Which two configurations can expose data across security boundaries? (Choose two.)",
+      "options": [
+        "Viewer users who are not assigned to any RLS role",
+        "Bidirectional relationships with security filtering applied in both directions",
+        "Testing each role with the View as feature before publishing",
+        "Mapping roles to Microsoft Entra security groups",
+        "Using USERPRINCIPALNAME() in the filter expression",
+        "Writing filter expressions on dimension tables"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: An unassigned Viewer sees all data, and bidirectional security filters can create circular paths that cross security boundaries. Why not: View as testing and security group mappings are recommended practices; USERPRINCIPALNAME() is the recommended dynamic function; dimension filters are the recommended, better performing design."
+    },
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "type": "build_list",
+      "q": "You implement the security table pattern so each user sees only the regions assigned to them. Order the required steps.",
+      "options": [
+        "Create a role whose filter uses CONTAINS against the AppUser table",
+        "Add the AppUser table that maps user names to regions to the model",
+        "Refresh the data so the current mappings take effect",
+        "Create a relationship between the AppUser table and the Region dimension"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": "Why: The mapping table must exist and be related to a dimension before a CONTAINS filter can traverse it, and the mappings apply only once the data is refreshed."
+    },
+    {
+      "unit": "Unit 3: Apply object-level security",
+      "type": "build_list",
+      "q": "You hide a Salary column from a reporting role using object-level security. Order the required steps.",
+      "options": [
+        "Open Tabular Editor from the External tools ribbon",
+        "Create the role on the Modeling tab in Power BI Desktop",
+        "Publish the semantic model to the Power BI service",
+        "Set the Salary column's permission to None for the role and save"
+      ],
+      "answer": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "explain": "Why: The role must exist in the model before Tabular Editor can connect and set its table permissions, and the change only reaches users after the model is published."
+    },
+    {
+      "unit": "Unit 2: Implement row-level security",
+      "type": "matching",
+      "q": "Match each DAX element to its role in a row-level security configuration.",
+      "options": [
+        "USERPRINCIPALNAME() -> Returns the signed-in user's email in user@domain.com format",
+        "USERNAME() -> Returns DOMAIN\\username when evaluated in Power BI Desktop",
+        "CONTAINS() -> Matches the current user against rows in a security mapping table",
+        "FALSE() -> Blocks access to every row in a specific table"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: USERPRINCIPALNAME() always yields the user principal name; USERNAME() yields the domain format in Desktop; CONTAINS evaluates a mapping table; FALSE() blocks all rows in a table."
+    },
+    {
+      "unit": "Unit 4: Test security and manage roles",
+      "type": "matching",
+      "q": "Match each security concept to the behavior it produces in a published semantic model.",
+      "options": [
+        "Row-level security -> Filters which rows a role is allowed to see",
+        "Object-level security -> Hides tables or columns together with their metadata",
+        "Workspace Viewer role -> Leaves the user subject to the model's security rules",
+        "Workspace Contributor role -> Bypasses the model's security because it grants edit permission"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: RLS restricts rows; OLS hides objects and metadata; Viewer users are subject to RLS and OLS; Contributor carries edit permission and therefore bypasses both."
+    }
+  ]
+}

@@ -1,0 +1,425 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Create reusable Power BI assets",
+      "q": "What does a shared semantic model centralize for every report that consumes it?",
+      "a": "A single definition of business metrics, relationships, and calculations, so changing a measure once is reflected immediately in every connected report."
+    },
+    {
+      "unit": "Unit 2: Create reusable Power BI assets",
+      "q": "How does a report in Power BI Desktop consume an already published semantic model?",
+      "a": "Select Power BI semantic models from the data source list and choose the model; the report uses DirectQuery to a semantic model at run time."
+    },
+    {
+      "unit": "Unit 2: Create reusable Power BI assets",
+      "q": "Which data source is preferred when AI agents query your data through Fabric IQ?",
+      "a": "Endorsed shared semantic models, because they supply consistent, validated definitions.\n\nExam tip: Duplicated, unmanaged models create ambiguity for both people and AI features."
+    },
+    {
+      "unit": "Unit 2: Create reusable Power BI assets",
+      "q": "What does a Power BI template (.pbit) file capture?",
+      "a": "Report pages, visuals, data model definitions, queries, and parameters, but no data, which keeps the file small and easy to distribute."
+    },
+    {
+      "unit": "Unit 2: Create reusable Power BI assets",
+      "q": "Which three parameter types can a Power BI template expose, and what is each used for?",
+      "a": "Text for server and database names, Boolean for conditional logic in queries, and date for default date ranges."
+    },
+    {
+      "unit": "Unit 2: Create reusable Power BI assets",
+      "q": "What does a Power BI data source (.pbids) file preserve?",
+      "a": "Only the connection information; opening it launches Power BI Desktop with the connection preconfigured so the user just authenticates."
+    },
+    {
+      "unit": "Unit 3: Manage Power BI content in version control",
+      "q": "How does a Power BI Desktop project (.pbip) store a report and its semantic model?",
+      "a": "As plain text files in a folder structure instead of one binary .pbix file, so standard diff tools show exactly what changed."
+    },
+    {
+      "unit": "Unit 3: Manage Power BI content in version control",
+      "q": "Which two subfolders make up a .pbip project folder?",
+      "a": "<name>.SemanticModel/ holding the model definition in TMDL, and <name>.Report/ holding the report definition in .pbir format."
+    },
+    {
+      "unit": "Unit 3: Manage Power BI content in version control",
+      "q": "How does Tabular Model Definition Language store a semantic model in a project?",
+      "a": "Each table, measure, and relationship becomes a separate readable text file, so scripts or tools can make batch edits."
+    },
+    {
+      "unit": "Unit 3: Manage Power BI content in version control",
+      "q": "What is a .pbir file, and why does it enable version control?",
+      "a": "A JSON document storing the report's pages, visuals, and layout as structured text, unlike the binary .pbix format."
+    },
+    {
+      "unit": "Unit 3: Manage Power BI content in version control",
+      "q": "What extra file does Power BI Desktop generate when you save as a project, and what does it do?",
+      "a": "A .gitignore file that excludes cache and local settings files from version control.\n\nExam tip: The .pbip save option is still in preview and must be enabled under Preview features."
+    },
+    {
+      "unit": "Unit 3: Manage Power BI content in version control",
+      "q": "Which Git providers does Fabric Git integration support, and at what level is it configured?",
+      "a": "Azure DevOps or GitHub, connected at the workspace level under Workspace settings, with changes syncing bidirectionally between workspace and repository."
+    },
+    {
+      "unit": "Unit 3: Manage Power BI content in version control",
+      "q": "What causes a Git conflict in a connected Fabric workspace, and how do you resolve it?",
+      "a": "The same item changed in both the workspace and the repository since the last sync; you keep one version or merge manually."
+    },
+    {
+      "unit": "Unit 4: Manage semantic models with the XMLA endpoint",
+      "q": "What is the XMLA endpoint, and which workspaces expose it?",
+      "a": "The protocol between client applications and the engine managing semantic models; every Fabric or Premium workspace exposes one, and all traffic is encrypted."
+    },
+    {
+      "unit": "Unit 4: Manage semantic models with the XMLA endpoint",
+      "q": "What access level is the XMLA endpoint enabled for by default?",
+      "a": "Read-only access, which lets you query model data and metadata.\n\nExam tip: Only a capacity admin can enable read-write for deploying changes or triggering refresh."
+    },
+    {
+      "unit": "Unit 4: Manage semantic models with the XMLA endpoint",
+      "q": "What is the format of an XMLA endpoint connection string, and what does it target?",
+      "a": "powerbi://api.powerbi.com/v1.0/[tenant name]/[workspace name]; it targets the workspace, and you specify the semantic model after connecting."
+    },
+    {
+      "unit": "Unit 4: Manage semantic models with the XMLA endpoint",
+      "q": "What is SemPy, and does it need to be installed?",
+      "a": "The Python library that connects Fabric notebooks to semantic models over XMLA; it ships with Fabric Runtime 1.2 and later, so no install is needed."
+    },
+    {
+      "unit": "Unit 4: Manage semantic models with the XMLA endpoint",
+      "q": "Which SemPy functions inspect semantic model metadata?",
+      "a": "list_tables(), list_columns(), and list_measures(), each returning a DataFrame you can filter, sort, and analyze."
+    },
+    {
+      "unit": "Unit 4: Manage semantic models with the XMLA endpoint",
+      "q": "What does fabric.list_relationship_violations() check, and how do you read its result?",
+      "a": "It takes a dictionary of table DataFrames and returns rows whose foreign key has no matching primary key; an empty result means relationships are intact."
+    },
+    {
+      "unit": "Unit 4: Manage semantic models with the XMLA endpoint",
+      "q": "Which SemPy functions test DAX calculations in a published model?",
+      "a": "evaluate_measure() evaluates one measure grouped by chosen columns, and evaluate_dax() runs a custom DAX query."
+    },
+    {
+      "unit": "Unit 4: Manage semantic models with the XMLA endpoint",
+      "q": "What is a FabricDataFrame, and what is it used for?",
+      "a": "A pandas DataFrame returned by read_table() that preserves semantic metadata from the model, used for repeatable data quality checks such as nulls and duplicate keys."
+    },
+    {
+      "unit": "Unit 4: Manage semantic models with the XMLA endpoint",
+      "q": "How many rules does the built-in Best Practice Analyzer check, and across which categories?",
+      "a": "More than 60 rules across Performance, DAX Expressions, Error Prevention, Maintenance, and Formatting.\n\nExam tip: It runs from the semantic model's context menu and installs no external tool."
+    },
+    {
+      "unit": "Unit 5: Deploy content through stages",
+      "q": "What does each stage of a Fabric deployment pipeline map to?",
+      "a": "A separate workspace; deploying copies the selected items from one stage's workspace into the next stage's workspace."
+    },
+    {
+      "unit": "Unit 5: Deploy content through stages",
+      "q": "What are the default deployment pipeline stages, and how many stages are supported?",
+      "a": "Development, Test, and Production by default; you can configure between two and 10 stages and rename them to match your workflow."
+    },
+    {
+      "unit": "Unit 5: Deploy content through stages",
+      "q": "What capacity requirement applies to workspaces assigned to deployment pipeline stages?",
+      "a": "Every assigned workspace must be on Fabric or Premium capacity."
+    },
+    {
+      "unit": "Unit 5: Deploy content through stages",
+      "q": "What are the two types of deployment rules, and what does each change?",
+      "a": "Data source rules change the server, database, or connection path; parameter rules override Power BI parameter values for a stage."
+    },
+    {
+      "unit": "Unit 5: Deploy content through stages",
+      "q": "When must deployment rules be configured, and what happens if you edit one afterward?",
+      "a": "Before the first deployment; rules apply only during deployment and leave the source item unchanged, so you must redeploy to apply an edited rule."
+    },
+    {
+      "unit": "Unit 5: Deploy content through stages",
+      "q": "What do the comparison indicators in the deployment pipeline view mean?",
+      "a": "Orange marks items that differ between stages, green marks identical items, and a new indicator marks items existing only in the source stage."
+    },
+    {
+      "unit": "Unit 5: Deploy content through stages",
+      "q": "Which question does Git integration answer versus deployment pipelines?",
+      "a": "Git answers what changed and who approved it; pipelines answer whether the right content is in the right environment with the correct configuration."
+    },
+    {
+      "unit": "Unit 6: Maintain and monitor semantic models",
+      "q": "Which frequencies can a scheduled refresh use, and what alerting should you add?",
+      "a": "Daily or weekly at specific times, plus failure notifications so the model owner is alerted when a refresh fails."
+    },
+    {
+      "unit": "Unit 6: Maintain and monitor semantic models",
+      "q": "When does a semantic model refresh require a data gateway?",
+      "a": "When the model reads on-premises data sources; cloud data sources connect directly and need no gateway.\n\nExam tip: Schedule refreshes during off-peak hours to avoid competing with query workloads."
+    },
+    {
+      "unit": "Unit 6: Maintain and monitor semantic models",
+      "q": "Why refresh a semantic model from a Data Factory pipeline instead of relying on a schedule?",
+      "a": "A semantic model refresh activity in a pipeline enforces sequential order, starting the refresh only after upstream lakehouse and transformation steps succeed."
+    },
+    {
+      "unit": "Unit 6: Maintain and monitor semantic models",
+      "q": "What does the Monitoring Hub show about semantic model refreshes?",
+      "a": "The status of all running and recent workspace activities, with error details, duration, and timing so you can spot performance degradation."
+    },
+    {
+      "unit": "Unit 6: Maintain and monitor semantic models",
+      "q": "Which details appear in a semantic model's refresh history?",
+      "a": "The status, duration, and type of each refresh: scheduled, on-demand, or pipeline-triggered."
+    },
+    {
+      "unit": "Unit 6: Maintain and monitor semantic models",
+      "q": "When do you use impact analysis versus lineage view during operations?",
+      "a": "Run impact analysis before schema changes to find downstream consumers that might break; use lineage view afterward to troubleshoot data freshness issues."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Create reusable Power BI assets",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at a retail company. Every regional team must produce a monthly sales report with identical pages, visuals, and measures, but each team connects to its own regional database. You want to distribute one artifact that contains no data and prompts each team for its connection. What should you create?",
+      "options": [
+        "A Power BI template (.pbit) file",
+        "A Power BI data source (.pbids) file",
+        "A shared semantic model published to the workspace",
+        "A Power BI Desktop project (.pbip) folder"
+      ],
+      "answer": 0,
+      "explain": "Why: A .pbit template stores pages, visuals, model definitions, queries, and parameters without data, and prompts for parameter values and credentials when opened. Why not: A .pbids file carries only connection information; a shared semantic model centralizes metrics but not report layout; a .pbip project is a source-control save format."
+    },
+    {
+      "unit": "Unit 2: Create reusable Power BI assets",
+      "type": "multi_select",
+      "q": "Finance wants every department's report to use the same KPI card and trend chart layout. They also require that the revenue measure be defined once so a change to its logic reaches all reports immediately. Which two reusable assets should you combine? (Choose two.)",
+      "options": [
+        "A Power BI template that each department opens in Power BI Desktop",
+        "A shared semantic model that reports connect to with DirectQuery",
+        "A separate .pbix copy of the model for each department",
+        "A deployment pipeline parameter rule for each department",
+        "A Power BI data source file distributed to each department"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: The template standardizes report structure and visuals, and the shared semantic model holds the single revenue definition every connected report reflects. Why not: Per-department .pbix copies duplicate the logic; parameter rules only swap values during pipeline deployment; a data source file preconfigures a connection, not layout or measures."
+    },
+    {
+      "unit": "Unit 3: Manage Power BI content in version control",
+      "type": "single_mcq",
+      "q": "Your team requires code reviews on analytics changes. Reviewers must be able to see exactly which DAX measure or column was modified in a pull request, rather than being told that a file changed. In which format should authors save their work in Power BI Desktop?",
+      "options": [
+        "Power BI report (.pbix)",
+        "Power BI template (.pbit)",
+        "Power BI data source (.pbids)",
+        "Power BI Project (.pbip)"
+      ],
+      "answer": 3,
+      "explain": "Why: A .pbip saves the semantic model as TMDL text files and the report as JSON, so diff tools show the exact measure or column that changed. Why not: .pbix is binary and shows only a file-level difference; .pbit stores structure for new reports; .pbids holds only connection details."
+    },
+    {
+      "unit": "Unit 3: Manage Power BI content in version control",
+      "type": "single_mcq",
+      "q": "A workspace contains reports, semantic models, notebooks, and a lakehouse. You must place all of these items under source control in Azure DevOps with bidirectional sync, using a single connection and the least administrative effort. Where do you configure this?",
+      "options": [
+        "In the deployment pipeline settings for the Development stage",
+        "In the semantic model settings in the Power BI service",
+        "In Workspace settings, under Git integration",
+        "In the .gitignore file created by Power BI Desktop"
+      ],
+      "answer": 2,
+      "explain": "Why: Git integration is configured per workspace under Workspace settings, and it syncs supported items such as notebooks and lakehouses bidirectionally through one connection. Why not: Deployment pipelines promote content between stages; semantic model settings control refresh; .gitignore only excludes cache and local settings files."
+    },
+    {
+      "unit": "Unit 3: Manage Power BI content in version control",
+      "type": "multi_select",
+      "q": "Your Fabric workspace is connected to a GitHub repository. A teammate committed updated notebooks, and you separately changed a report directly in the workspace. You must bring the workspace fully in sync with the repository. Which two actions should you take? (Choose two.)",
+      "options": [
+        "Select Update all to pull the newer repository changes into the workspace",
+        "Commit your report change with a descriptive commit message",
+        "Create another deployment pipeline stage for the repository",
+        "Export the workspace items as a Power BI template",
+        "Configure a data source rule for the main branch"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: Update all pulls newer repository changes into the workspace, and committing saves your workspace change back to the repository with a message. Why not: Pipeline stages promote content between workspaces; a template export standardizes report structure; data source rules apply to pipeline deployment, not to branches."
+    },
+    {
+      "unit": "Unit 3: Manage Power BI content in version control",
+      "type": "build_list",
+      "q": "You must connect a Fabric workspace to an Azure DevOps repository. Order the required configuration steps.",
+      "options": [
+        "Select the repository, branch, and folder to map",
+        "Open the workspace and select Workspace settings, then Git integration",
+        "Complete the initial sync to align the workspace with the repository",
+        "Connect to Azure DevOps as the Git provider"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": "Why: You open Git integration in workspace settings, connect to the Git provider, then choose the repository, branch, and folder to map, and finish with the initial sync that aligns the workspace and repository."
+    },
+    {
+      "unit": "Unit 4: Manage semantic models with the XMLA endpoint",
+      "type": "single_mcq",
+      "q": "Before promoting a sales semantic model to production, you must prove in a Fabric notebook that no foreign key value is orphaned against its related dimension table. Which SemPy call returns the offending rows?",
+      "options": [
+        "fabric.list_relationships()",
+        "fabric.evaluate_measure()",
+        "fabric.list_relationship_violations()",
+        "fabric.list_tables()"
+      ],
+      "answer": 2,
+      "explain": "Why: list_relationship_violations() takes a dictionary of table DataFrames and returns rows whose foreign key has no matching primary key, so an empty result means relationships are intact. Why not: list_relationships() returns relationship metadata only; evaluate_measure() tests DAX results; list_tables() lists table names."
+    },
+    {
+      "unit": "Unit 4: Manage semantic models with the XMLA endpoint",
+      "type": "single_mcq",
+      "q": "A capacity has never had its XMLA settings changed. A developer wants to use an external tool to deploy model changes and trigger a refresh for a semantic model in a Fabric workspace. What must happen first?",
+      "options": [
+        "Nothing, because the endpoint permits deployment by default",
+        "A capacity administrator must enable read-write access for the workspace",
+        "The developer must be added to the workspace with the Viewer role",
+        "The semantic model must first be saved as a project file"
+      ],
+      "answer": 1,
+      "explain": "Why: The XMLA endpoint is enabled for read-only access by default, so a capacity administrator must enable read-write before deployments, scripted operations, or refresh from external tools work. Why not: Deployment is not permitted by default; the Viewer role grants no write access; the project format is unrelated to XMLA permissions."
+    },
+    {
+      "unit": "Unit 4: Manage semantic models with the XMLA endpoint",
+      "type": "multi_select",
+      "q": "Before a release, you must compare the schemas of the development and production copies of a semantic model, and separately run configurable structural rules that flag unused tables and missing descriptions. Which two external tools should you use? (Choose two.)",
+      "options": [
+        "ALM Toolkit",
+        "DAX Studio",
+        "The Fabric Monitoring Hub",
+        "Tabular Editor",
+        "Power BI Desktop template export"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explain": "Why: ALM Toolkit compares schemas between two semantic models, and Tabular Editor's Best Practice Analyzer runs configurable rules against model structure. Why not: DAX Studio tests DAX queries interactively; the Monitoring Hub tracks refresh activity; template export standardizes report layout."
+    },
+    {
+      "unit": "Unit 4: Manage semantic models with the XMLA endpoint",
+      "type": "matching",
+      "q": "Match each semantic model validation task to the tool or function that performs it.",
+      "options": [
+        "List the measures defined in a published model -> fabric.list_measures() in a SemPy notebook",
+        "Compare schemas between development and production models -> ALM Toolkit",
+        "Interactively test DAX queries against a published model -> DAX Studio",
+        "Audit a model against more than 60 rules with no tool installation -> Built-in Best Practice Analyzer"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: SemPy lists model metadata from notebooks; ALM Toolkit performs schema comparison; DAX Studio tests DAX interactively; the built-in Best Practice Analyzer audits over 60 rules from the semantic model menu."
+    },
+    {
+      "unit": "Unit 5: Deploy content through stages",
+      "type": "single_mcq",
+      "q": "You promote a semantic model from Development to Test in a Fabric deployment pipeline. After promotion, the model must read from the test SQL Server instead of the development server, with no manual edits in the target workspace. What should you configure?",
+      "options": [
+        "A parameter deployment rule",
+        "A data source deployment rule",
+        "A scheduled refresh failure notification",
+        "Selective deployment of only the semantic model"
+      ],
+      "answer": 1,
+      "explain": "Why: Data source rules change the server, database, or connection path as content moves between stages, so the promoted model points at the test server automatically. Why not: Parameter rules override Power BI parameter values; refresh notifications alert on failures; selective deployment only chooses which items move."
+    },
+    {
+      "unit": "Unit 5: Deploy content through stages",
+      "type": "single_mcq",
+      "q": "Your team wants a deployment pipeline with four stages named Development, QA, Staging, and Production instead of the default layout. You must achieve this with the least configuration effort. What should you tell the team?",
+      "options": [
+        "A pipeline supports between two and 10 stages, which can be renamed",
+        "A pipeline is fixed at three stages and cannot be renamed",
+        "Extra stages are available only through the Fabric REST API",
+        "Each additional environment requires its own separate pipeline"
+      ],
+      "answer": 0,
+      "explain": "Why: Development, Test, and Production are only the default stages; a pipeline supports between two and 10 stages and lets you rename them to match the workflow. Why not: The three-stage layout is not fixed; the REST API automates deployments rather than adding stages; separate pipelines are unnecessary."
+    },
+    {
+      "unit": "Unit 5: Deploy content through stages",
+      "type": "build_list",
+      "q": "You must create a Fabric deployment pipeline and promote a validated semantic model to the next stage. Order the required steps.",
+      "options": [
+        "Assign a workspace on Fabric or Premium capacity to each stage",
+        "Select Deploy to promote the selected items to the next stage",
+        "Create the pipeline and configure the number of stages",
+        "Review the comparison indicators and select the items to deploy"
+      ],
+      "answer": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "explain": "Why: The pipeline and its stages must exist before workspaces can be assigned, content can be compared only once each stage has a workspace, and deployment of the selected items happens last."
+    },
+    {
+      "unit": "Unit 5: Deploy content through stages",
+      "type": "matching",
+      "q": "Match each deployment pipeline capability to its purpose.",
+      "options": [
+        "Data source rule -> Changes the server or database as content moves between stages",
+        "Parameter rule -> Overrides a Power BI parameter value for a specific stage",
+        "Selective deployment -> Promotes chosen items while others stay in the source stage",
+        "Fabric REST API -> Triggers pipeline deployments programmatically for CI/CD workflows"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Data source rules swap connection details per stage; parameter rules override parameter values per stage; selective deployment moves only chosen items; the REST API automates deployment triggers."
+    },
+    {
+      "unit": "Unit 6: Maintain and monitor semantic models",
+      "type": "single_mcq",
+      "q": "A production semantic model imports data from an on-premises SQL Server. You enable a daily scheduled refresh in the Power BI service, but every run fails to reach the source. What should you do to make the refresh succeed?",
+      "options": [
+        "Configure a data source deployment rule for the production stage",
+        "Run impact analysis on the semantic model",
+        "Change the refresh frequency from daily to weekly",
+        "Install and configure a data gateway"
+      ],
+      "answer": 3,
+      "explain": "Why: On-premises data sources need a data gateway to bridge the cloud service and the on-premises server, handling authentication and secure data transfer. Why not: Deployment rules apply during pipeline promotion; impact analysis finds downstream consumers; changing the frequency does not restore source connectivity."
+    },
+    {
+      "unit": "Unit 6: Maintain and monitor semantic models",
+      "type": "multi_select",
+      "q": "You own a production semantic model that refreshes nightly. The model owner must be alerted when a run fails, and you must detect refreshes that gradually take longer over time. Which two actions should you take? (Choose two.)",
+      "options": [
+        "Configure failure notifications in the scheduled refresh settings",
+        "Enable read-write access on the XMLA endpoint",
+        "Review refresh status and duration in the Monitoring Hub",
+        "Create a parameter rule on the Production pipeline stage",
+        "Save the semantic model as a project file in Git"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: Failure notifications alert the owner when a refresh fails, and the Monitoring Hub shows status, duration, and timing so you can identify performance degradation. Why not: XMLA read-write enables external write operations; parameter rules change values during deployment; saving as a project adds version control, not monitoring."
+    }
+  ]
+}

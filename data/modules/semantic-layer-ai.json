@@ -1,0 +1,309 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Explain how semantic model context guides Copilot answers",
+      "q": "Which semantic model details does Copilot read when someone asks it a question directly?",
+      "a": "Names, descriptions, measures, data types, synonyms, and relationships."
+    },
+    {
+      "unit": "Unit 2: Explain how semantic model context guides Copilot answers",
+      "q": "What is schema reduction in Copilot?",
+      "a": "Copilot narrowing the semantic model details it reads down to only the fields related to the current question."
+    },
+    {
+      "unit": "Unit 2: Explain how semantic model context guides Copilot answers",
+      "q": "Why fix an ambiguous measure in the semantic model rather than adding an AI instruction?",
+      "a": "The semantic model is the shared foundation, so one definition serves reports, Copilot, and every other AI experience.\n\nExam tip: AI instructions guide only Copilot; reports keep the unclear meaning."
+    },
+    {
+      "unit": "Unit 2: Explain how semantic model context guides Copilot answers",
+      "q": "Do clear names and descriptions guarantee that Copilot returns the same answer every time?",
+      "a": "No. Clear details reduce ambiguity, but Copilot can still return different answers to the same question."
+    },
+    {
+      "unit": "Unit 2: Explain how semantic model context guides Copilot answers",
+      "q": "What should you gather before you start testing Copilot against a semantic model?",
+      "a": "Business requirements: which questions leaders ask, which measures each question should use, and which fields matter for the answer."
+    },
+    {
+      "unit": "Unit 2: Explain how semantic model context guides Copilot answers",
+      "q": "Why does semantic model design come before Prep for AI controls?",
+      "a": "The controls add guidance only for problems the semantic model cannot solve alone; fixing the source once beats patching each consumer separately."
+    },
+    {
+      "unit": "Unit 3: Design a focused gold layer for AI consumption",
+      "q": "Why rename a gold layer table from dim_customer_v2 to Customer?",
+      "a": "Technical names describe how the table was built; business terms describe what it means, helping Copilot follow the business path."
+    },
+    {
+      "unit": "Unit 3: Design a focused gold layer for AI consumption",
+      "q": "How do field names and field descriptions divide the work for Copilot?",
+      "a": "Names help Copilot find possible fields; descriptions help Copilot choose the right field."
+    },
+    {
+      "unit": "Unit 3: Design a focused gold layer for AI consumption",
+      "q": "What question should a table description answer?",
+      "a": "What business entity or event each row represents."
+    },
+    {
+      "unit": "Unit 3: Design a focused gold layer for AI consumption",
+      "q": "What question should a column description answer?",
+      "a": "What the value means and which unit or scope applies."
+    },
+    {
+      "unit": "Unit 3: Design a focused gold layer for AI consumption",
+      "q": "What question should a measure description answer?",
+      "a": "Which calculation and business rules produce the result."
+    },
+    {
+      "unit": "Unit 3: Design a focused gold layer for AI consumption",
+      "q": "How much of a semantic model description does Copilot in DAX query view read?",
+      "a": "Only the first 200 characters, so put the key distinguishing detail at the start."
+    },
+    {
+      "unit": "Unit 3: Design a focused gold layer for AI consumption",
+      "q": "What determines which fields Copilot can consider when it builds an answer?",
+      "a": "Field visibility. Visible fields are the candidates, so hide keys such as CustomerKey, load metadata, and obsolete fields."
+    },
+    {
+      "unit": "Unit 3: Design a focused gold layer for AI consumption",
+      "q": "When should you add a synonym such as revenue to the Total Sales measure?",
+      "a": "When users say a different word for a field that is already clearly designed.\n\nExam tip: Synonyms fix vocabulary gaps, never unclear model design."
+    },
+    {
+      "unit": "Unit 3: Design a focused gold layer for AI consumption",
+      "q": "How do you tell Copilot apart two similar fields such as Customer City and Store City?",
+      "a": "Write descriptions that state whose location each field represents, so Copilot picks Customer City for customer questions."
+    },
+    {
+      "unit": "Unit 4: Select the appropriate prep for AI control",
+      "q": "Which Power BI Desktop feature optimizes a semantic model for Copilot, and which controls does it provide?",
+      "a": "Prep data for AI, providing an AI data schema, AI instructions, and verified answers."
+    },
+    {
+      "unit": "Unit 4: Select the appropriate prep for AI control",
+      "q": "What does an AI data schema do?",
+      "a": "Defines the focused set of fields Copilot uses for data questions, without removing any fields from the semantic model."
+    },
+    {
+      "unit": "Unit 4: Select the appropriate prep for AI control",
+      "q": "When should you add an AI instruction?",
+      "a": "When Copilot needs a business rule the semantic model cannot express, such as city meaning customer city unless store city is asked."
+    },
+    {
+      "unit": "Unit 4: Select the appropriate prep for AI control",
+      "q": "What does a verified answer return, and when is it the right control?",
+      "a": "A human-approved visual with set filters when a prompt matches a trigger phrase; use it when a common question needs the same answer every time."
+    },
+    {
+      "unit": "Unit 4: Select the appropriate prep for AI control",
+      "q": "Where does Power BI store Prep for AI settings, and why does that matter?",
+      "a": "On the semantic model, so every Copilot experience that uses that model inherits the settings."
+    },
+    {
+      "unit": "Unit 4: Select the appropriate prep for AI control",
+      "q": "Besides your priority questions, which prompts should you test against a verified answer?",
+      "a": "Prompts close to the trigger phrase that should not return it, which confirms the control is scoped correctly."
+    },
+    {
+      "unit": "Unit 4: Select the appropriate prep for AI control",
+      "q": "What loop should you follow when a Prep for AI control does not behave as expected?",
+      "a": "Fix one thing at a time, close and reopen the Copilot pane, then retest the same question."
+    },
+    {
+      "unit": "Unit 4: Select the appropriate prep for AI control",
+      "q": "What does marking a semantic model Approved for Copilot actually claim?",
+      "a": "That you trust the reasoning path for the questions you tested, not that Copilot handles every possible question perfectly."
+    },
+    {
+      "unit": "Unit 5: Decide when to extend a semantic model with Fabric IQ",
+      "q": "What is an ontology in Fabric IQ?",
+      "a": "A shared set of business term definitions: what each entity means, how entities relate, and which properties describe them."
+    },
+    {
+      "unit": "Unit 5: Decide when to extend a semantic model with Fabric IQ",
+      "q": "Which two conditions make an entity ready to publish to an ontology?",
+      "a": "Its definition is stable with a clear owner, and other teams need to reference it."
+    },
+    {
+      "unit": "Unit 5: Decide when to extend a semantic model with Fabric IQ",
+      "q": "Which details stay in the semantic model rather than moving to an ontology?",
+      "a": "Reporting details that only make sense inside your reports, such as a date filter or a calculated column."
+    },
+    {
+      "unit": "Unit 5: Decide when to extend a semantic model with Fabric IQ",
+      "q": "How does Fabric IQ generate an ontology from a semantic model?",
+      "a": "It creates entity types from tables, properties from columns, and relationship types from relationships.\n\nExam tip: Review names, keys, and relationship direction before other teams rely on it."
+    },
+    {
+      "unit": "Unit 5: Decide when to extend a semantic model with Fabric IQ",
+      "q": "What does an ontology need in order to answer questions directly from bound data?",
+      "a": "A semantic model in Direct Lake mode with inbound public access enabled on the backing lakehouse workspace.\n\nExam tip: Import and DirectQuery support definitions but not data bindings."
+    },
+    {
+      "unit": "Unit 5: Decide when to extend a semantic model with Fabric IQ",
+      "q": "Does publishing an ontology replace the calculations in your semantic model?",
+      "a": "No. The semantic model keeps its own measures, filters, and calculated columns; the ontology only aligns the shared term meanings."
+    },
+    {
+      "unit": "Unit 6: Validate AI readiness",
+      "q": "Why is a correct number from Copilot not enough to approve a semantic model?",
+      "a": "The number can come from the wrong measure and fail later when data changes; approval means trusting the reasoning path."
+    },
+    {
+      "unit": "Unit 6: Validate AI readiness",
+      "q": "What should you write down before asking Copilot each test question?",
+      "a": "The expected measure, dimensions, and filters that a correct answer should use."
+    },
+    {
+      "unit": "Unit 6: Validate AI readiness",
+      "q": "Why should you ask each test question several different ways?",
+      "a": "Copilot can return different answers to the same question, so one correct response does not prove the model works."
+    },
+    {
+      "unit": "Unit 6: Validate AI readiness",
+      "q": "How do you inspect which fields and filters Copilot used to build an answer?",
+      "a": "Expand How Copilot arrived at this in the Copilot pane, or use Add to page and inspect the visual's fields."
+    },
+    {
+      "unit": "Unit 6: Validate AI readiness",
+      "q": "What should you record when you approve a semantic model for Copilot?",
+      "a": "What the semantic model does not cover, so users do not treat it as an unlimited source of truth."
+    },
+    {
+      "unit": "Unit 6: Validate AI readiness",
+      "q": "What should you keep as a regression set for future semantic model updates?",
+      "a": "The failed prompts and the fixes that resolved them.\n\nExam tip: AI readiness is a release practice, not a one-time checklist."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Explain how semantic model context guides Copilot answers",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at Contoso Retail. When leaders ask Copilot which products are most profitable, it answers with Profit Margin, but the business requirement is total Profit. Report users are also confused by the two measures. You need one change that corrects reports and every AI experience. What should you do first?",
+      "options": ["Add an AI instruction that tells Copilot to use the Profit measure", "Clarify the measure names and descriptions in the semantic model", "Create a verified answer that returns a profit visual for that prompt", "Build a separate report page that shows only the total Profit measure"],
+      "answer": 1,
+      "explain": "Why: The semantic model is the shared foundation, so one clear definition serves reports, Copilot, and any other AI experience. Why not: The AI instruction and the verified answer guide only Copilot and leave reports unclear; the separate report page fixes neither Copilot nor the underlying ambiguity."
+    },
+    {
+      "unit": "Unit 2: Explain how semantic model context guides Copilot answers",
+      "type": "single_mcq",
+      "q": "A colleague asks how Copilot works with a large semantic model. You explain that Copilot reads names, descriptions, measures, data types, synonyms, and relationships, then works with only the fields related to the question that was asked. What is this narrowing process called?",
+      "options": ["Query folding", "Schema enforcement", "Schema reduction", "Incremental refresh"],
+      "answer": 2,
+      "explain": "Why: Schema reduction is Copilot narrowing the semantic model details it reads down to the fields related to the question. Why not: Query folding pushes transformations to the source; schema enforcement validates writes against a table schema; incremental refresh controls how partitions are reloaded."
+    },
+    {
+      "unit": "Unit 2: Explain how semantic model context guides Copilot answers",
+      "type": "multi_select",
+      "q": "You are preparing a semantic model for Copilot at Fabrikam. Before you test any prompt, you want a baseline that turns a wrong Copilot answer into a clear signal about what to fix. Which two things should you gather first? (Choose two.)",
+      "options": ["The priority questions business leaders ask for decisions", "The refresh schedule of the semantic model", "The workspace roles assigned to report consumers", "The measure and fields each of those questions should use", "The capacity SKU that hosts the workspace", "The sensitivity label applied to the semantic model"],
+      "answer": [0, 3],
+      "explain": "Why: The questions leaders ask, plus the measure and fields each answer should use, form the requirements baseline that makes a wrong answer diagnostic. Why not: Refresh schedule, workspace roles, capacity SKU, and sensitivity label cover operations, access, and classification, none of which say which measure a question needs."
+    },
+    {
+      "unit": "Unit 3: Design a focused gold layer for AI consumption",
+      "type": "single_mcq",
+      "q": "Your gold layer semantic model exposes tables named dim_customer_v2 and fact_sales_v3. Copilot often follows the wrong path when leaders ask business questions about buyers. You need Copilot to recognize the business entities with the least modeling effort. What should you do?",
+      "options": ["Hide both tables from the semantic model field list", "Add the technical names as synonyms on each table", "Create a verified answer for each priority business question", "Rename the tables to Customer and Sales"],
+      "answer": 3,
+      "explain": "Why: Table names should use business terms, because the name tells Copilot what the table means rather than how it was built. Why not: Hiding the tables removes them from what Copilot can consider; synonyms map alternative user words instead of fixing unclear design; verified answers cover single prompts, not the model."
+    },
+    {
+      "unit": "Unit 3: Design a focused gold layer for AI consumption",
+      "type": "single_mcq",
+      "q": "A semantic model contains both Customer City and Store City. You wrote a long description for each field, but Copilot in DAX query view still confuses them. You need Copilot to read the distinguishing context. What should you do?",
+      "options": ["Put the difference between the two locations at the start of each description", "Remove the descriptions and let the table relationships convey the meaning", "Add Store City as a synonym of the Customer City column in the model", "Hide Store City so that only one city column stays visible to Copilot"],
+      "answer": 0,
+      "explain": "Why: Copilot in DAX query view reads only the first 200 characters of a description, so the key difference must come first. Why not: Removing descriptions leaves Copilot with names alone; making the two city fields synonyms merges concepts that must stay distinct; hiding Store City breaks legitimate store questions."
+    },
+    {
+      "unit": "Unit 3: Design a focused gold layer for AI consumption",
+      "type": "multi_select",
+      "q": "At Northwind Traders, leaders ask Copilot for sales by city. The semantic model exposes Customer City, Store City, CustomerKey, and several load metadata columns. You need Copilot to group the trusted sales measure by customer location. Which two actions should you take? (Choose two.)",
+      "options": ["Add city as a synonym for both Customer City and Store City", "Describe whose location Customer City and Store City each represent", "Delete the Store City column from the semantic model", "Create a Fabric IQ ontology for the Customer entity", "Hide CustomerKey and the load metadata columns", "Change the semantic model storage mode to DirectQuery"],
+      "answer": [1, 4],
+      "explain": "Why: Descriptions let Copilot tell the two city fields apart, and hiding technical fields keeps them out of what Copilot can consider. Why not: One synonym for both city fields adds ambiguity; deleting Store City loses a valid business field; an ontology standardizes terms across teams; storage mode does not affect field clarity."
+    },
+    {
+      "unit": "Unit 4: Select the appropriate prep for AI control",
+      "type": "single_mcq",
+      "q": "Your semantic model serves sales, finance, and service reporting. Copilot must answer only sales questions and stop pulling finance fields into its answers, but the finance team still needs those fields in their own reports. Which Prep data for AI control should you use?",
+      "options": ["An AI instruction that tells Copilot to ignore the finance fields", "A verified answer created for each priority sales question", "An AI data schema that includes only the sales fields", "A sensitivity label applied to the finance tables and columns"],
+      "answer": 2,
+      "explain": "Why: An AI data schema defines the focused subset of fields Copilot uses, without removing fields from the semantic model. Why not: An AI instruction adds business rules rather than scoping fields; verified answers cover individual trigger phrases; a sensitivity label classifies data and does not steer field selection."
+    },
+    {
+      "unit": "Unit 4: Select the appropriate prep for AI control",
+      "type": "single_mcq",
+      "q": "Executives at Contoso ask the same regional sales question every week, and the business requires the same approved map with the same filters each time it is asked. You need Copilot to return that exact visual when the phrase matches. What should you create?",
+      "options": ["An AI data schema limited to the regional sales fields", "A verified answer bound to that trigger phrase", "An AI instruction that describes the regional business rule", "An ontology entity for Region in Fabric IQ"],
+      "answer": 1,
+      "explain": "Why: A verified answer returns a human-approved visual with set filters when a prompt matches its trigger phrase. Why not: An AI data schema only narrows the fields Copilot may use; an AI instruction states a rule without guaranteeing one visual; an ontology standardizes definitions across teams."
+    },
+    {
+      "unit": "Unit 4: Select the appropriate prep for AI control",
+      "type": "multi_select",
+      "q": "You configured AI instructions and a verified answer on a semantic model that several Copilot experiences share. You must confirm the controls behave correctly before you mark the model Approved for Copilot. Which two tests should you run? (Choose two.)",
+      "options": ["Ask the priority questions and check which fields and filters Copilot used", "Refresh the semantic model and confirm row counts match the lakehouse tables", "Grant Build permission to the business leaders who will ask the questions", "Publish the model to a second workspace and compare the answers returned", "Ask questions close to a trigger phrase that should not return the verified answer"],
+      "answer": [0, 4],
+      "explain": "Why: Testing priority questions shows whether Copilot used the intended fields, and near-miss prompts prove the verified answer is scoped correctly. Why not: Refresh checks, Build permission, and a second workspace verify data, access, or deployment rather than the reasoning path behind a Copilot answer."
+    },
+    {
+      "unit": "Unit 5: Decide when to extend a semantic model with Fabric IQ",
+      "type": "multi_select",
+      "q": "Several teams at Tailwind Traders define Customer differently, so data agents return inconsistent answers across their semantic models. You are deciding which entities to publish to a Fabric IQ ontology. Which two conditions should an entity meet? (Choose two.)",
+      "options": ["It is already used in at least one verified answer", "Its definition is stable and has a clear owner", "Other teams across the organization reference it", "It is stored in a Direct Lake semantic model", "It is a calculated column used in your own reports", "It is hidden from the semantic model field list"],
+      "answer": [1, 2],
+      "explain": "Why: Publish an entity only when its definition is stable with a clear owner and other teams need to reference it. Why not: Verified answers, Direct Lake storage, and field visibility are unrelated to ontology readiness; a calculated column is a reporting detail that stays inside the semantic model."
+    },
+    {
+      "unit": "Unit 5: Decide when to extend a semantic model with Fabric IQ",
+      "type": "single_mcq",
+      "q": "You want a Fabric IQ ontology to answer questions directly from data bound to your semantic model, not only to hold agreed definitions. The model currently uses Import mode over a lakehouse. What must you change?",
+      "options": ["Switch the semantic model to DirectQuery mode and rebuild the bindings", "Endorse the semantic model as certified and republish it to the workspace", "Regenerate the ontology from the model and review its keys and relationships", "Switch to Direct Lake mode and enable inbound public access on the lakehouse workspace"],
+      "answer": 3,
+      "explain": "Why: Data bindings require Direct Lake mode with inbound public access enabled on the backing lakehouse workspace. Why not: Import and DirectQuery support definitions but not data bindings; endorsement only signals trust; regenerating and reviewing the ontology improves its quality but does not enable bindings."
+    },
+    {
+      "unit": "Unit 5: Decide when to extend a semantic model with Fabric IQ",
+      "type": "single_mcq",
+      "q": "Fabric IQ generates an ontology from your semantic model, creating entity types from tables, properties from columns, and relationship types from relationships. Other teams are about to align their own models to it. What should you do before they rely on it?",
+      "options": ["Review the generated names, keys, and relationship direction", "Move your measures and calculated columns into the ontology", "Hide the source tables in the semantic model field list", "Replace the semantic model relationships with ontology bindings"],
+      "answer": 0,
+      "explain": "Why: Generation produces only a starting point, so names, keys, and relationship direction need review before other teams depend on the ontology. Why not: The semantic model keeps its own measures and calculated columns; hiding source tables affects Copilot field selection; relationships are not replaced by bindings."
+    },
+    {
+      "unit": "Unit 6: Validate AI readiness",
+      "type": "single_mcq",
+      "q": "A business leader reports a Copilot answer that shows a plausible number for a sales question, but you suspect the wrong measure was used. You need to see exactly which fields and filters Copilot selected before you choose a fix. What should you do?",
+      "options": ["Open the semantic model in DAX query view and rerun the measure", "Check the refresh history of the semantic model for failures", "Expand How Copilot arrived at this in the Copilot pane", "Create a verified answer so the result stops changing between prompts"],
+      "answer": 2,
+      "explain": "Why: Expanding How Copilot arrived at this shows the fields and filters Copilot chose, so you can find the earliest point the answer went wrong. Why not: Rerunning the measure and checking refresh history test the data, not Copilot's choices; a verified answer hides the problem instead of diagnosing it."
+    },
+    {
+      "unit": "Unit 6: Validate AI readiness",
+      "type": "matching",
+      "q": "Match each Copilot test failure to the fix you should apply.",
+      "options": ["Wrong measure or entity used -> Improve the name, description, or relationship", "Technical field appears in the answer -> Remove it from the AI data schema", "Unknown business phrase in the prompt -> Add a synonym", "Stable question needs a set answer -> Create a verified answer"],
+      "answer": [0, 1, 2, 3],
+      "explain": "Why: Wrong measures and entities are semantic model design problems; stray technical fields are scoped out through the AI data schema; unfamiliar wording needs a synonym; a repeated question with one approved result needs a verified answer."
+    },
+    {
+      "unit": "Unit 3: Design a focused gold layer for AI consumption",
+      "type": "matching",
+      "q": "Match each semantic model detail to the information it gives Copilot.",
+      "options": ["Table description -> The business entity or event each row represents", "Column description -> What the value means and which unit or scope applies", "Measure description -> The calculation and business rules behind the result", "Synonym -> An alternative business word users say for the same field"],
+      "answer": [0, 1, 2, 3],
+      "explain": "Why: Table descriptions define the entity behind each row; column descriptions define the value, unit, and scope; measure descriptions define the calculation and business rules; synonyms map alternative user wording to an existing field."
+    },
+    {
+      "unit": "Unit 6: Validate AI readiness",
+      "type": "build_list",
+      "q": "You are preparing a semantic model so Copilot answers leadership questions reliably. Order the steps.",
+      "options": ["Configure Prep for AI controls for the gaps that remain", "Gather the priority business questions and the measures they require", "Mark the semantic model Approved for Copilot", "Design the gold layer with clear names, descriptions, and visibility", "Test the priority questions and inspect the fields Copilot used"],
+      "answer": [1, 3, 0, 4, 2],
+      "explain": "Why: Business requirements give you the baseline, semantic model design comes before Prep for AI controls because the model is the shared foundation, and approval follows only after testing confirms the reasoning path."
+    }
+  ]
+}

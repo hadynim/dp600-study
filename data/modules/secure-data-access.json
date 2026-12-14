@@ -1,0 +1,381 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Understand the Fabric security model",
+      "q": "In what order does Fabric evaluate a user's access to data?",
+      "a": "Microsoft Entra ID authentication first, then access to Fabric, then data security on the requested table or file."
+    },
+    {
+      "unit": "Unit 2: Understand the Fabric security model",
+      "q": "Which four primary access controls make up the data security level of Fabric's model?",
+      "a": "Workspace roles, item permissions, compute (granular) permissions, and OneLake security.\n\nExam tip: They can be configured individually or combined."
+    },
+    {
+      "unit": "Unit 2: Understand the Fabric security model",
+      "q": "What scope does a workspace role grant, and when should you choose one?",
+      "a": "Access to every item in the workspace at the level the role allows. Choose it when a user must collaborate across multiple items."
+    },
+    {
+      "unit": "Unit 2: Understand the Fabric security model",
+      "q": "When should you use item permissions instead of a workspace role?",
+      "a": "When a user needs only one or two items. You share the individual item and choose what the recipient can do with it."
+    },
+    {
+      "unit": "Unit 2: Understand the Fabric security model",
+      "q": "What are compute permissions in Fabric, and where do they apply?",
+      "a": "Permissions such as Read, ReadAll, or Write that apply within a specific engine, like the SQL analytics endpoint or a semantic model."
+    },
+    {
+      "unit": "Unit 2: Understand the Fabric security model",
+      "q": "How much data can a user see when access comes from workspace roles, item permissions, or compute permissions?",
+      "a": "All of the data in the item. None of those three layers narrows access to individual tables or folders.\n\nExam tip: Only OneLake security restricts data inside an item."
+    },
+    {
+      "unit": "Unit 2: Understand the Fabric security model",
+      "q": "Across which compute engines are OneLake security restrictions enforced?",
+      "a": "Consistently across all of them: Spark, SQL, and the OneLake APIs."
+    },
+    {
+      "unit": "Unit 2: Understand the Fabric security model",
+      "q": "Which security layer fits a user who needs a Fabric item but should see only specific data inside it?",
+      "a": "OneLake security, where you create roles that grant access to specific tables or folders within the item."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "q": "What are the four Fabric workspace roles?",
+      "a": "Admin, Member, Contributor, and Viewer."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "q": "Which workspace role can manage permissions, and what else does it allow?",
+      "a": "Admin. It can create, view, modify, share, and manage all content and data in the workspace, plus manage permissions."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "q": "What distinguishes the Member workspace role from the Contributor role?",
+      "a": "Member can share workspace content and data; Contributor can create, view, and modify it but cannot share."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "q": "What can a user in the Viewer workspace role do?",
+      "a": "View all content in the workspace, but not modify it.\n\nExam tip: Viewers get no underlying OneLake data access by default."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "q": "A Viewer can see a lakehouse listed in the workspace but gets no rows. Why, and how do you fix it?",
+      "a": "Viewers have no access to the underlying OneLake data by default. Grant specific tables or folders with OneLake security roles."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "q": "Which kinds of principals can be assigned a Fabric workspace role?",
+      "a": "Individual users, security groups, Microsoft 365 groups, and distribution lists."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "q": "Where in the workspace do you add a user to a workspace role?",
+      "a": "Select Manage access, enter the user's name or email address, choose the workspace role, and select Add."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "q": "How do you open the sharing permissions for a single Fabric item?",
+      "a": "Select the ellipsis next to the item in the workspace, then select Manage permissions."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "q": "What does the Read permission that is always granted when sharing a lakehouse allow?",
+      "a": "Seeing the item's metadata and viewing any associated reports. It grants no access to underlying data in SQL or OneLake."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "q": "Which lakehouse sharing permission allows reading data from the SQL analytics endpoint with T-SQL?",
+      "a": "Read all SQL endpoint data."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "q": "Which lakehouse sharing permission allows reading data through Apache Spark and the OneLake APIs?",
+      "a": "Read all Apache Spark and subscribe to events.\n\nExam tip: It also adds the recipient to the lakehouse's DefaultReader OneLake security role."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "q": "Which lakehouse sharing permission lets a recipient create Power BI reports on the default semantic model?",
+      "a": "Build reports on the default semantic model."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "q": "How much lakehouse data do the two additional data access sharing permissions grant by default?",
+      "a": "All data in the lakehouse. Restrict further with T-SQL permissions for the SQL endpoint and OneLake security roles for Spark and OneLake APIs."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "q": "Why is keeping a Contributor role worse than item sharing for a user who only reads one lakehouse?",
+      "a": "The Contributor role applies to every item in the workspace, not just that lakehouse, so it breaks the principle of least privilege."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "q": "Which Data Control Language commands apply granular T-SQL permissions on the SQL analytics endpoint?",
+      "a": "GRANT, DENY, and REVOKE."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "q": "Besides DCL commands, which three protections can you apply to lakehouse data queried with T-SQL?",
+      "a": "Row-level security, column-level security, and dynamic data masking."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "q": "Which access control model does OneLake security use?",
+      "a": "Role-based access control (RBAC): roles define who can access which tables or folders, at what level, with optional constraints."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "q": "What are the four components of a OneLake security role?",
+      "a": "Data, Permission, Members, and Constraints."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "q": "Which two permission levels can a OneLake security role grant?",
+      "a": "Read, to view data, and ReadWrite, to view and edit data in specific tables or folders.\n\nExam tip: ReadWrite avoids granting a workspace write role."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "q": "What is the Constraints component of a OneLake security role?",
+      "a": "Optional row or column filters applied to the data included in the role."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "q": "Do OneLake security roles restrict users holding the Admin, Member, or Contributor workspace role?",
+      "a": "No. Those roles already have full read and write access to all OneLake data, and OneLake security roles do not restrict it."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "q": "Which workspace roles can create or modify OneLake security roles?",
+      "a": "Only the Admin and Member workspace roles."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "q": "Which users are OneLake security roles intended to grant data access to?",
+      "a": "Users in the Viewer workspace role or with only Read item permission, who have no OneLake data access by default."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "q": "Which OneLake security role exists automatically in every new lakehouse?",
+      "a": "DefaultReader, which grants read access to all data in the lakehouse.\n\nExam tip: Remove restricted users from DefaultReader or they keep full read access."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "q": "Where do you start creating a OneLake security role for a lakehouse?",
+      "a": "In the lake view of the lakehouse, select Manage OneLake security from the ribbon."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Understand the Fabric security model",
+      "type": "single_mcq",
+      "q": "You are the Fabric administrator at a healthcare company. A clinical analyst signs in with Microsoft Entra ID, opens the Fabric portal, and can see a lakehouse listed in a workspace, but every query against its tables fails with an access error. At which level of Fabric's sequential access evaluation is the request being blocked?",
+      "options": [
+        "Microsoft Entra ID authentication",
+        "Fabric access",
+        "Data security",
+        "Capacity assignment"
+      ],
+      "answer": 2,
+      "explain": "Why: Fabric evaluates authentication, then Fabric access, then data security, which decides whether a user can act on a table or file. Why not: Entra ID authentication and Fabric access both already succeeded, because the analyst signed in and opened the portal; capacity assignment is not one of the three evaluation levels."
+    },
+    {
+      "unit": "Unit 2: Understand the Fabric security model",
+      "type": "matching",
+      "q": "Match each Fabric access control layer to the scope it applies to.",
+      "options": [
+        "Workspace role -> Every item in a workspace",
+        "Item permission -> A single item such as one lakehouse",
+        "Compute permission -> A specific query engine such as the SQL analytics endpoint",
+        "OneLake security role -> Specific tables or folders inside an item"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Workspace roles cover all items in the workspace; item permissions cover one shared item; compute permissions apply within a particular engine; OneLake security roles scope access to chosen tables or folders."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "type": "single_mcq",
+      "q": "A new data engineer joins your healthcare analytics team. They must be able to create Fabric items in an existing workspace and read all data in a lakehouse there, but they must not be able to share content or manage permissions. Which workspace role should you assign?",
+      "options": [
+        "Admin",
+        "Member",
+        "Contributor",
+        "Viewer"
+      ],
+      "answer": 2,
+      "explain": "Why: Contributor can create, view, and modify all content and data in the workspace without share or permission management rights. Why not: Admin also manages permissions; Member can also share content; Viewer can only view content and has no underlying OneLake data access by default."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "type": "single_mcq",
+      "q": "A data engineer holds the Contributor role in a workspace that contains several lakehouses and warehouses. Their responsibilities have changed, and they now only need to read data from one lakehouse. You must follow the principle of least privilege. What should you do?",
+      "options": [
+        "Keep the Contributor role and add a OneLake security role",
+        "Change the role from Contributor to Member",
+        "Leave the Contributor role in place and audit usage",
+        "Remove the workspace role and share the lakehouse with item permissions"
+      ],
+      "answer": 3,
+      "explain": "Why: Removing the workspace role and sharing the single lakehouse limits the engineer to that item and nothing else in the workspace. Why not: Contributors keep full access to all OneLake data and are not restricted by OneLake security roles, so keeping the role, with or without auditing, over-grants; Member grants more access, not less."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "type": "single_mcq",
+      "q": "You share a lakehouse containing insurance claims with a report consumer and grant nothing beyond the Read permission that sharing always includes. The consumer reports that they cannot see any claim records. What does their Read permission actually allow?",
+      "options": [
+        "Seeing the item's metadata and viewing associated reports",
+        "Querying every table through the SQL analytics endpoint",
+        "Reading all lakehouse data through Apache Spark",
+        "Creating and modifying tables in the lakehouse"
+      ],
+      "answer": 0,
+      "explain": "Why: Read is always granted when you share a lakehouse and exposes only the item's metadata and any associated reports, never the underlying data. Why not: T-SQL querying requires Read all SQL endpoint data; Spark access requires Read all Apache Spark and subscribe to events; creating or modifying tables requires write access."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "type": "single_mcq",
+      "q": "Data scientists at your company need to read tables in a lakehouse from Spark notebooks and through the OneLake APIs. You are sharing the lakehouse with them directly rather than adding them to the workspace. Which additional permission should you grant?",
+      "options": [
+        "Read all SQL endpoint data",
+        "Read all Apache Spark and subscribe to events",
+        "Build reports on the default semantic model",
+        "Read"
+      ],
+      "answer": 1,
+      "explain": "Why: Read all Apache Spark and subscribe to events grants lakehouse data access through Apache Spark and the OneLake APIs. Why not: Read all SQL endpoint data covers only T-SQL on the SQL analytics endpoint; Build reports covers the default semantic model; Read alone exposes metadata and associated reports."
+    },
+    {
+      "unit": "Unit 3: Configure workspace and item permissions",
+      "type": "matching",
+      "q": "Match each Fabric workspace role to the capability that distinguishes it.",
+      "options": [
+        "Admin -> Manages permissions for the workspace",
+        "Member -> Shares content but cannot manage permissions",
+        "Contributor -> Modifies content but cannot share it",
+        "Viewer -> Views content but cannot modify it"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Admin adds permission management on top of everything else; Member can share workspace content; Contributor can create and modify content but not share it; Viewer can only view content."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "type": "single_mcq",
+      "q": "You are reviewing OneLake security on a lakehouse at a healthcare company. An analyst was given the Read all Apache Spark and subscribe to events permission when the lakehouse was shared, and you notice they can read every table. Which OneLake security role did that share add them to?",
+      "options": [
+        "ReadAll",
+        "Contributor",
+        "LakehouseReader",
+        "DefaultReader"
+      ],
+      "answer": 3,
+      "explain": "Why: Every new lakehouse automatically includes a DefaultReader role, and granting Read all Apache Spark and subscribe to events adds the recipient to it with read access to all data. Why not: ReadAll is a compute permission level, Contributor is a workspace role, and LakehouseReader is not a Fabric role."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "type": "single_mcq",
+      "q": "A data steward must be able to view and edit the data in two specific folders of a lakehouse that holds clinical trial results. They must not receive write access to the rest of the workspace. Which permission level should the OneLake security role use?",
+      "options": [
+        "Read",
+        "ReadWrite",
+        "ReadAll",
+        "Build"
+      ],
+      "answer": 1,
+      "explain": "Why: ReadWrite lets role members view and edit data in the role's specific tables or folders without granting a workspace write role. Why not: Read allows viewing only; ReadAll is a compute permission rather than a OneLake role level; Build applies to semantic models, not OneLake folders."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "type": "single_mcq",
+      "q": "Report consumers are assigned the Viewer workspace role. They can see a lakehouse listed in the workspace, but their Spark queries return no data. They must be able to read one specific table and nothing else. What should you do?",
+      "options": [
+        "Create a OneLake security role with Read on that table and add the users",
+        "Change the users' workspace role from Viewer to Contributor",
+        "Add the users to the lakehouse's DefaultReader role",
+        "Grant the users Build reports on the default semantic model"
+      ],
+      "answer": 0,
+      "explain": "Why: Viewers have no OneLake data access by default, so a OneLake security role scoped to that single table grants exactly what they need. Why not: Contributor grants full read and write access to all OneLake data; DefaultReader grants read access to every table; Build reports only enables Power BI reporting on the semantic model."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "type": "multi_select",
+      "q": "An analyst was shared a lakehouse with the Read all Apache Spark and subscribe to events permission and can currently read every table. You must restrict them to a single folder of claims data while keeping their access to the lakehouse. Which two actions should you perform? (Choose two.)",
+      "options": [
+        "Create a OneLake security role with Read on that folder and add the analyst",
+        "Remove the analyst from the DefaultReader role",
+        "Assign the analyst the Contributor workspace role",
+        "Revoke the analyst's Read item permission on the lakehouse",
+        "Apply a dynamic data masking rule to the folder"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: A custom OneLake security role scoped to the folder grants only that data, and the analyst must also leave DefaultReader, which otherwise still grants read access to everything. Why not: Contributor grants full OneLake access; revoking Read removes the lakehouse entirely; dynamic data masking is a T-SQL feature, not a folder control."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "type": "multi_select",
+      "q": "Analysts query a lakehouse through its SQL analytics endpoint. Each regional analyst must see only their own region's claim rows, and the member identifier column must still appear in query results but with its values obscured. Which two T-SQL capabilities should you use? (Choose two.)",
+      "options": [
+        "Row-level security",
+        "Column-level security",
+        "Dynamic data masking",
+        "A OneLake security role with ReadWrite permission",
+        "A DENY statement on the table"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: Row-level security filters rows for each analyst, and dynamic data masking obscures the values while the column still appears. Why not: Column-level security hides the column entirely; a ReadWrite OneLake role grants edit access rather than filtering; DENY blocks access to the whole object."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "type": "multi_select",
+      "q": "You are planning who will manage OneLake security on a lakehouse in your healthcare workspace. Only people who can create and modify OneLake security roles should be considered. Which two workspace roles qualify? (Choose two.)",
+      "options": [
+        "Admin",
+        "Member",
+        "Contributor",
+        "Viewer",
+        "Any user with Read item permission",
+        "Any member of the DefaultReader role"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: Only the workspace Admin and Member roles can create or modify OneLake security roles. Why not: Contributor and Viewer, users with only Read item permission, and DefaultReader members can be granted data access but cannot manage the roles themselves."
+    },
+    {
+      "unit": "Unit 4: Apply granular permissions",
+      "type": "build_list",
+      "q": "You must create a OneLake security role that gives a Viewer read access to one lakehouse table. Order the steps.",
+      "options": [
+        "Edit the saved role to add members and optional constraints",
+        "Select New role, enter a name, and choose the Read permission type",
+        "Open the lake view of the lakehouse and select Manage OneLake security",
+        "Select the tables or folders to grant access to and save the role"
+      ],
+      "answer": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "explain": "Why: You open OneLake security from the lake view before any role exists, then name the role and set its permission type, then scope it to tables or folders and save it; members and constraints are added by editing the saved role."
+    }
+  ]
+}

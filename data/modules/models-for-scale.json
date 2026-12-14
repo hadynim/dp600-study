@@ -1,0 +1,420 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Choose a storage mode",
+      "q": "Which storage mode is the default for semantic models created in Microsoft Fabric?",
+      "a": "Direct Lake.\n\nExam tip: Start with Direct Lake and move to Import, DirectQuery, or composite only when the scenario requires it."
+    },
+    {
+      "unit": "Unit 2: Choose a storage mode",
+      "q": "How does a Direct Lake model get its data, and does it need a scheduled refresh?",
+      "a": "It loads column data from Delta Parquet files in OneLake into memory on demand; no refresh is scheduled, because Delta table updates are reflected automatically."
+    },
+    {
+      "unit": "Unit 2: Choose a storage mode",
+      "q": "Which model setting do Direct Lake semantic models enable automatically?",
+      "a": "Large semantic model storage format, which removes the 10-GB model size limit and is required for query scaleout and XMLA endpoint read/write access."
+    },
+    {
+      "unit": "Unit 2: Choose a storage mode",
+      "q": "What are the two paths a Direct Lake model can use to connect to data?",
+      "a": "Directly to OneLake Delta tables in a lakehouse or warehouse, or through the SQL analytics endpoint of that store."
+    },
+    {
+      "unit": "Unit 2: Choose a storage mode",
+      "q": "When should a Direct Lake model connect through the SQL analytics endpoint rather than OneLake tables?",
+      "a": "When you need views, cross-database or cross-source joins, or row-level security defined at the SQL layer."
+    },
+    {
+      "unit": "Unit 2: Choose a storage mode",
+      "q": "What causes a Direct Lake model to fall back to DirectQuery?",
+      "a": "Complex DAX calculations, queries that exceed available memory, or unsupported operations; the query then runs against the SQL analytics endpoint.\n\nExam tip: Fallback is allowed by default; disallowing it returns an error instead."
+    },
+    {
+      "unit": "Unit 2: Choose a storage mode",
+      "q": "Which storage mode delivers the fastest queries, and what is the tradeoff?",
+      "a": "Import, because queries run against a compressed in-memory copy; the data is only as current as the last refresh."
+    },
+    {
+      "unit": "Unit 2: Choose a storage mode",
+      "q": "Which conditions make DirectQuery the right storage mode?",
+      "a": "Real-time data with no tolerance for refresh delay, external source volumes too large to import, or governance requiring data to stay at the source."
+    },
+    {
+      "unit": "Unit 2: Choose a storage mode",
+      "q": "What does composite mode make possible in a single semantic model?",
+      "a": "Different tables use different storage modes, which supports cross-source models and many-to-many relationships between tables from different data sources."
+    },
+    {
+      "unit": "Unit 3: Design star schema for semantic models",
+      "q": "Where does the Direct Lake engine read relationship information from, and what makes those relationships fast?",
+      "a": "From Delta table metadata; low-cardinality dimension keys, maintained referential integrity, and indexed relationship columns in the Delta tables all improve performance."
+    },
+    {
+      "unit": "Unit 3: Design star schema for semantic models",
+      "q": "What does the Assume referential integrity setting change at query time?",
+      "a": "The engine uses INNER joins instead of LEFT OUTER joins, processing fewer rows, which notably improves Direct Lake and DirectQuery performance.\n\nExam tip: If integrity is violated, unmatched fact rows silently vanish from results."
+    },
+    {
+      "unit": "Unit 3: Design star schema for semantic models",
+      "q": "Which filter direction should a standard star schema relationship use?",
+      "a": "Single direction, from the dimension on the one side to the fact table on the many side, for predictable filter propagation."
+    },
+    {
+      "unit": "Unit 3: Design star schema for semantic models",
+      "q": "When is bi-directional filtering justified, and what does it cost?",
+      "a": "Use it sparingly for many-to-many relationships or when dimensions must be filtered by fact values; it can degrade performance and cause unexpected filter behavior."
+    },
+    {
+      "unit": "Unit 3: Design star schema for semantic models",
+      "q": "How do you resolve a many-to-many relationship where neither table has unique key values?",
+      "a": "Add a bridge table holding the unique key combinations, with one-to-many relationships from the bridge to each of the two tables."
+    },
+    {
+      "unit": "Unit 3: Design star schema for semantic models",
+      "q": "How many active relationships can exist between two tables, and how do you use the others?",
+      "a": "Only one is active; keep alternates such as ship date inactive and activate them inside a measure with the USERELATIONSHIP function."
+    },
+    {
+      "unit": "Unit 3: Design star schema for semantic models",
+      "q": "Where and how should snowflake dimensions be flattened for a semantic model?",
+      "a": "During data preparation in lakehouses or dataflows, using Power Query merges, SQL joins, or notebook transformations before the data reaches the model."
+    },
+    {
+      "unit": "Unit 3: Design star schema for semantic models",
+      "q": "When should you preserve a snowflake structure instead of flattening it?",
+      "a": "When flattening a deep hierarchy would add dozens of redundant columns, multiple fact tables share subdimensions, or row-level security applies at a hierarchy level."
+    },
+    {
+      "unit": "Unit 3: Design star schema for semantic models",
+      "q": "How do cross-source relationships work in a Fabric semantic model?",
+      "a": "They use composite model capabilities: the engine resolves each side by that table's storage mode and joins the results."
+    },
+    {
+      "unit": "Unit 4: Design scalable calculations",
+      "q": "What problem do calculation groups solve as a model grows?",
+      "a": "They stop measure proliferation by defining a calculation pattern once and applying it to any measure, instead of creating a variant measure per combination.\n\nExam tip: Calculation items use SELECTEDMEASURE() to modify the measure in use."
+    },
+    {
+      "unit": "Unit 4: Design scalable calculations",
+      "q": "At what point is a calculation group worth creating?",
+      "a": "When three or more measures need the same pattern, such as time intelligence, currency conversion, or actual-versus-budget variance."
+    },
+    {
+      "unit": "Unit 4: Design scalable calculations",
+      "q": "What do dynamic format strings do in a calculation group?",
+      "a": "They change the display format based on the calculation item context, so a percentage item shows as a percentage while currency items stay currency."
+    },
+    {
+      "unit": "Unit 4: Design scalable calculations",
+      "q": "What two benefits do DAX variables bring to a complex measure?",
+      "a": "They name intermediate results for readability and make the engine evaluate an expression once instead of repeating it throughout the measure."
+    },
+    {
+      "unit": "Unit 4: Design scalable calculations",
+      "q": "When should you choose an aggregation function such as SUM over an iterator such as SUMX?",
+      "a": "When summarizing a single column; aggregation functions use prebuilt data structures, while iterators process every row of a large fact table."
+    },
+    {
+      "unit": "Unit 4: Design scalable calculations",
+      "q": "Which DAX information functions support defensive measure patterns?",
+      "a": "ISBLANK, HASONEVALUE, and ISINSCOPE, which keep measures predictable in filter contexts the original author did not anticipate."
+    },
+    {
+      "unit": "Unit 4: Design scalable calculations",
+      "q": "What are aggregations in a semantic model?",
+      "a": "Summary tables holding precalculated totals at a higher grain; matching queries hit them instead of scanning millions of detail rows."
+    },
+    {
+      "unit": "Unit 4: Design scalable calculations",
+      "q": "How does aggregation behavior differ between Import and Direct Lake?",
+      "a": "Import stores aggregations as hidden tables and routes queries to them automatically; in Direct Lake, the Delta tables themselves can serve as aggregation sources.\n\nExam tip: With Direct Lake, add aggregations only when query patterns confirm the need."
+    },
+    {
+      "unit": "Unit 4: Design scalable calculations",
+      "q": "Why do descriptive measure names matter beyond human readability?",
+      "a": "Copilot and data agents use measure names and descriptions to decide which calculations to include, so YoY Revenue Growth beats a name like Calc7_v2."
+    },
+    {
+      "unit": "Unit 5: Configure settings for scale",
+      "q": "What is the default semantic model upload limit, and what changes when large semantic model storage format is enabled?",
+      "a": "10 GB by default; with the format enabled, models grow beyond that on refresh, up to the Fabric capacity size or the administrator's limit."
+    },
+    {
+      "unit": "Unit 5: Configure settings for scale",
+      "q": "Which storage modes require you to enable large semantic model storage format manually?",
+      "a": "Import and DirectQuery models; Direct Lake models enable the setting automatically."
+    },
+    {
+      "unit": "Unit 5: Configure settings for scale",
+      "q": "What do external tools do through the XMLA endpoint?",
+      "a": "Tabular Editor handles development and source control, DAX Studio analyzes and tunes queries, and CI/CD pipelines deploy models via Analysis Services client libraries.\n\nExam tip: The endpoint defaults to read-only."
+    },
+    {
+      "unit": "Unit 5: Configure settings for scale",
+      "q": "What does query scaleout do for a semantic model?",
+      "a": "It distributes read queries across read-only replicas of the model, so hundreds of concurrent users do not bottleneck a single instance."
+    },
+    {
+      "unit": "Unit 5: Configure settings for scale",
+      "q": "How do query scaleout replicas receive updated data?",
+      "a": "They use a separate copy of the model that synchronizes after each refresh, so replicas can briefly lag the primary model."
+    },
+    {
+      "unit": "Unit 5: Configure settings for scale",
+      "q": "What does OneLake integration add to a semantic model?",
+      "a": "It exposes the model's data as Delta tables in OneLake, so notebooks, pipelines, and other Fabric items can consume it without rebuilding from source."
+    },
+    {
+      "unit": "Unit 5: Configure settings for scale",
+      "q": "Which tables can OneLake integration export?",
+      "a": "Import mode tables only.\n\nExam tip: Direct Lake and DirectQuery tables, measures, and calculation group tables cannot be exported."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Choose a storage mode",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at a retailer whose curated sales data already sits in Delta tables in a lakehouse. Reports must reflect new data minutes after it lands, and the team does not want to maintain a refresh schedule. Which storage mode should the semantic model use?",
+      "options": [
+        "Import",
+        "DirectQuery against the SQL analytics endpoint",
+        "Direct Lake",
+        "Composite with Import dimension tables"
+      ],
+      "answer": 2,
+      "explain": "Why: Direct Lake reads Delta tables from OneLake into memory, combining Import-like speed with near-real-time freshness and no scheduled refresh. Why not: Import copies data and depends on refreshes; DirectQuery sends every interaction to the source and is slower; a composite model adds complexity while keeping Import refresh work."
+    },
+    {
+      "unit": "Unit 2: Choose a storage mode",
+      "type": "single_mcq",
+      "q": "Your Direct Lake semantic model must expose curated views that join tables from two different Fabric data stores, and security teams insist that row-level security be defined once in SQL. Which connection path should the model use?",
+      "options": [
+        "Connect directly to the OneLake Delta tables of each store",
+        "Connect through the SQL analytics endpoint of the store",
+        "Connect with DirectQuery against the lakehouse Files folder",
+        "Connect with an Import query over the Delta Parquet files"
+      ],
+      "answer": 1,
+      "explain": "Why: The SQL analytics endpoint path gives a Direct Lake model access to views, cross-database queries, and security defined at the SQL layer. Why not: The OneLake tables path reads Delta tables only and bypasses SQL-layer views and security; querying the Files folder and importing Parquet are not Direct Lake connection options."
+    },
+    {
+      "unit": "Unit 2: Choose a storage mode",
+      "type": "multi_select",
+      "q": "You are designing a semantic model for a logistics company and are considering composite mode. Which two situations justify that choice? (Choose two.)",
+      "options": [
+        "Reference data from a third-party API must join Fabric-native fact tables held in Direct Lake",
+        "Every table comes from one Fabric lakehouse and needs the same freshness",
+        "A small table requires real-time source data while a large fact table benefits from cached performance",
+        "The model must be kept under the 10-GB upload limit",
+        "Queries must be prevented from falling back to DirectQuery"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: Composite mode mixes storage modes, so non-Fabric reference data can join Direct Lake facts and a real-time table can sit beside cached ones. Why not: A single lakehouse with uniform freshness needs only Direct Lake; the 10-GB limit is handled by large semantic model storage format; fallback is controlled by the Direct Lake fallback setting."
+    },
+    {
+      "unit": "Unit 2: Choose a storage mode",
+      "type": "matching",
+      "q": "Match each semantic model storage mode to where its query data comes from.",
+      "options": [
+        "Direct Lake -> Delta tables read from OneLake into memory",
+        "Import -> A compressed in-model cache populated by refresh",
+        "DirectQuery -> The source system queried at report interaction time",
+        "Composite -> A mix of storage modes within one model"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Direct Lake reads OneLake Delta tables on demand; Import queries a cached copy; DirectQuery queries the source each time; composite mixes modes table by table."
+    },
+    {
+      "unit": "Unit 3: Design star schema for semantic models",
+      "type": "single_mcq",
+      "q": "A Sales fact table has both an order date and a ship date, and both should relate to the single Date dimension. You need a Shipped Amount measure analyzed by ship date while keeping the model clean with the fewest extra objects. What should you do?",
+      "options": [
+        "Keep the ship date relationship inactive and apply USERELATIONSHIP in the measure",
+        "Duplicate the Date table as a Ship Date dimension and relate it to the fact table",
+        "Set both the order date and ship date relationships to active",
+        "Enable bi-directional filtering on the ship date relationship"
+      ],
+      "answer": 0,
+      "explain": "Why: Only one relationship between two tables can be active, so the ship date path stays inactive and is activated inside the measure with USERELATIONSHIP. Why not: Duplicating the Date table adds a redundant dimension; two active relationships between the same tables are not allowed; bi-directional filtering changes propagation, not which path is used."
+    },
+    {
+      "unit": "Unit 3: Design star schema for semantic models",
+      "type": "single_mcq",
+      "q": "In a Direct Lake model, a large Sales fact table joins a Product dimension, and the upstream pipeline guarantees that every ProductKey in Sales exists in Product. You want to reduce the rows the engine processes with the least effort. What should you configure?",
+      "options": [
+        "Bi-directional filtering on the relationship",
+        "A bridge table between Sales and Product",
+        "Import storage mode for the Sales table",
+        "Assume referential integrity on the relationship"
+      ],
+      "answer": 3,
+      "explain": "Why: Assume referential integrity makes the engine use INNER joins instead of LEFT OUTER joins, which cuts rows processed in Direct Lake and DirectQuery. Why not: Bi-directional filtering can degrade performance; a bridge table resolves many-to-many keys; switching Sales to Import copies data and adds refresh work."
+    },
+    {
+      "unit": "Unit 3: Design star schema for semantic models",
+      "type": "multi_select",
+      "q": "Your product data arrives as normalized Product, Subcategory, and Category tables. Which two reasons support preserving the snowflake structure instead of flattening it? (Choose two.)",
+      "options": [
+        "Report authors prefer to see fewer tables in the field list",
+        "Sales and Inventory fact tables share the Category table and denormalized copies would diverge",
+        "Copilot and data agents need the simplest possible filter paths",
+        "The combined dimension would still be small relative to the fact table",
+        "Row-level security must be applied at a specific level of the hierarchy"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "explain": "Why: A subdimension shared by several fact tables and row-level security applied at one hierarchy level are reasons to keep the normalized chain. Why not: Fewer tables, clearer AI filter paths, and a small combined dimension are all arguments for flattening into a star schema."
+    },
+    {
+      "unit": "Unit 3: Design star schema for semantic models",
+      "type": "build_list",
+      "q": "Product data lands in your lakehouse as normalized Product, Subcategory, and Category tables. Order the steps to deliver a flattened dimension to a Direct Lake model.",
+      "options": [
+        "Add the flattened dimension to the Direct Lake semantic model",
+        "Merge the normalized tables into one dimension during data preparation",
+        "Create a single-direction one-to-many relationship from the dimension to the fact table",
+        "Write the combined result to a Delta table in the lakehouse"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": "Why: Flattening happens during data preparation, the combined dimension must exist as a Delta table before Direct Lake can read it, and the relationship can only be defined once the table is in the model."
+    },
+    {
+      "unit": "Unit 4: Design scalable calculations",
+      "type": "single_mcq",
+      "q": "A finance model has 60 base measures, and each needs year-to-date, quarter-to-date, month-to-date, and prior-year versions. Several authors maintain the model, so you want the lowest long-term maintenance. What should you implement?",
+      "options": [
+        "Separate measures for each variation using a strict naming convention",
+        "One calculation group with a calculation item per time intelligence pattern",
+        "An aggregation table summarized at month grain",
+        "A bi-directional relationship to the Date dimension"
+      ],
+      "answer": 1,
+      "explain": "Why: A calculation group defines each time intelligence pattern once with SELECTEDMEASURE() and applies it to any measure in the model. Why not: Separate measures multiply into hundreds to maintain; an aggregation table targets query speed, not measure proliferation; a bi-directional relationship changes filter flow, not calculation reuse."
+    },
+    {
+      "unit": "Unit 4: Design scalable calculations",
+      "type": "single_mcq",
+      "q": "On a fact table with hundreds of millions of rows, one measure must total Quantity multiplied by UnitPrice for each row, and another must total an existing Amount column. You want the lowest query cost for both. How should you write them?",
+      "options": [
+        "Use SUMX for both measures so the pattern stays consistent",
+        "Use SUM for both measures",
+        "Use SUMX for the per-row calculation and SUM for the single column",
+        "Use one calculation group item to produce both totals"
+      ],
+      "answer": 2,
+      "explain": "Why: Iterators are needed when the expression is evaluated row by row, while aggregation functions over a single column are faster because the engine uses prebuilt data structures. Why not: SUMX everywhere iterates rows needlessly; SUM cannot multiply two columns per row; calculation groups reuse patterns rather than pick the aggregation method."
+    },
+    {
+      "unit": "Unit 4: Design scalable calculations",
+      "type": "multi_select",
+      "q": "You are deciding whether to add aggregations to a semantic model. Which two conditions indicate that aggregations are worth designing in? (Choose two.)",
+      "options": [
+        "A fact table of hundreds of millions of rows is usually queried as monthly totals by region",
+        "A dimension table has grown to several thousand rows",
+        "Most report interactions drill to individual transaction rows",
+        "Users report slow response times on summary-level visuals",
+        "The same measure logic is duplicated across several report pages"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explain": "Why: Aggregations help when very large fact tables are commonly summarized at a higher grain and summary visuals respond slowly. Why not: A few thousand dimension rows are trivial; row-level drill-through needs detail data rather than summaries; duplicated measure logic calls for calculation groups."
+    },
+    {
+      "unit": "Unit 4: Design scalable calculations",
+      "type": "matching",
+      "q": "Match each DAX element to its role in a model designed for scale.",
+      "options": [
+        "SELECTEDMEASURE() -> Lets a calculation item modify whichever measure is in use",
+        "VAR -> Stores an intermediate result so the expression is evaluated once",
+        "SUMX -> Evaluates a row-by-row expression over a table",
+        "HASONEVALUE -> Tests whether a column has a single value in the current filter context"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: SELECTEDMEASURE() targets the active measure; VAR evaluates once and reuses the result; SUMX iterates rows; HASONEVALUE is an information function that checks the filter context."
+    },
+    {
+      "unit": "Unit 5: Configure settings for scale",
+      "type": "single_mcq",
+      "q": "An Import mode semantic model now holds more data than the default upload limit allows, and the team also wants Tabular Editor to deploy model changes through a pipeline. Which setting must you enable first?",
+      "options": [
+        "Large semantic model storage format",
+        "Query scaleout",
+        "OneLake integration",
+        "Disallow Direct Lake fallback"
+      ],
+      "answer": 0,
+      "explain": "Why: Large semantic model storage format removes the 10-GB upload limit and is the prerequisite for XMLA endpoint read/write, and Import models must enable it explicitly. Why not: Query scaleout targets concurrency and needs the format itself; OneLake integration exports model tables; fallback settings apply only to Direct Lake models."
+    },
+    {
+      "unit": "Unit 5: Configure settings for scale",
+      "type": "single_mcq",
+      "q": "A semantic model that already uses large semantic model storage format serves roughly 800 users, and query performance degrades sharply at peak hours. The Fabric capacity supports replicas. What should you enable?",
+      "options": [
+        "XMLA endpoint read/write access",
+        "OneLake integration",
+        "Composite mode for the fact tables",
+        "Query scaleout"
+      ],
+      "answer": 3,
+      "explain": "Why: Query scaleout spreads read queries across read-only replicas so a single model instance is not the bottleneck under high concurrency. Why not: XMLA read/write serves external development tools; OneLake integration exposes data to other Fabric items; composite mode mixes storage modes and adds no replicas."
+    },
+    {
+      "unit": "Unit 5: Configure settings for scale",
+      "type": "multi_select",
+      "q": "Data scientists want to read your curated semantic model data from Fabric notebooks, and you are evaluating OneLake integration. Which two statements about the setting are correct? (Choose two.)",
+      "options": [
+        "It exports measures and calculation group tables along with the data",
+        "It makes semantic model data available as Delta tables to other Fabric items",
+        "It exports Import mode tables only",
+        "It is enabled by default on every semantic model",
+        "It requires query scaleout as a prerequisite"
+      ],
+      "answer": [
+        1,
+        2
+      ],
+      "explain": "Why: OneLake integration publishes model data as Delta tables that notebooks and pipelines can read, and only Import mode tables are exported. Why not: Measures, calculation group tables, Direct Lake and DirectQuery tables cannot be exported; the setting is off by default; query scaleout is not a prerequisite for it."
+    },
+    {
+      "unit": "Unit 5: Configure settings for scale",
+      "type": "build_list",
+      "q": "An Import mode semantic model must be deployed by Tabular Editor and then serve hundreds of concurrent users. Order the configuration steps.",
+      "options": [
+        "Refresh the model so the read-only replicas synchronize",
+        "Enable large semantic model storage format on the model",
+        "Enable query scaleout to add read-only replicas",
+        "Enable XMLA endpoint read/write access for Tabular Editor"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "explain": "Why: Large semantic model storage format is the prerequisite for both XMLA read/write and query scaleout, the model is deployed through the endpoint before replicas are added, and replicas reflect data only after a refresh synchronizes them."
+    }
+  ]
+}

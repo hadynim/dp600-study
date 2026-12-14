@@ -1,0 +1,511 @@
+MODULE: Prepare semantic models for AI in Power BI and Microsoft Fabric
+https://learn.microsoft.com/en-us/training/modules/fabric-prepare-semantic-layer/
+
+
+===== Unit 1: Introduction =====
+https://learn.microsoft.com/en-us/training/modules/fabric-prepare-semantic-layer/1-introduction
+Read in English
+
+Add
+
+Add to Plans
+
+Introduction
+
+Completed
+
+- 2 minutes
+
+When someone asks which product is "most profitable," you first need to know how "profit" is defined. Some organizations mean total profit (revenue minus cost), while others mean profit margin (profit as a percentage of revenue). Humans resolve that ambiguity through shared business context, and AI needs the same context represented in data to provide valuable results.
+
+BI analysts build reports on semantic models that produce accurate results because they select the intended measures, filters, and visuals. When a business leader asks Copilot the same question directly, the semantic model has to provide that context instead. If the semantic model doesn't make business meaning explicit, Copilot can choose the wrong measure and misdirect decisions.
+
+By preparing your semantic model, you make business concepts, relationships, and calculations clear for AI. This preparation reduces the need for Copilot to choose between ambiguous measures, technical fields, or competing definitions, making answers more reliable regardless of which AI experience uses the semantic model.
+
+The goal of this module is to show how preparing data for AI gives Copilot and data agents the business context they need to resolve ambiguity. After completing the module, you can prepare and test a semantic model for reliable AI use and recognize when Fabric IQ adds value beyond that semantic model.
+
+Feedback
+
+Was this page helpful?
+
+Yes
+
+No
+
+No
+
+Need help with this topic?
+
+Want to try using Ask Learn to clarify or guide you through this topic?
+
+Ask Learn
+
+Ask Learn
+
+Suggest a fix?
+
+===== Unit 2: Explain how semantic model context guides Copilot answers =====
+https://learn.microsoft.com/en-us/training/modules/fabric-prepare-semantic-layer/2-understand-ai-needs
+Read in English
+
+Add
+
+Add to Plans
+
+Explain how semantic model context guides Copilot answers
+
+Completed
+
+- 3 minutes
+
+Imagine you ask Copilot, "Which products are most profitable?" The semantic model contains both Profit and Profit Margin. Copilot must choose one measure, and the wrong choice can misdirect decisions. You need to understand what Copilot reads and why the semantic model is the right place to fix this.
+
+What Copilot reads from your semantic model
+
+When someone asks Copilot a question directly, Copilot reads names, descriptions, measures, data types, synonyms, and relationships from the semantic model. It then narrows that information to the fields related to the question. This process is called schema reduction.
+
+If Profit and Profit Margin don't have clear definitions, Copilot has no way to tell them apart during schema reduction. The semantic model is where Copilot gets its business context — if the meaning isn't there, Copilot guesses.
+
+Note
+
+Clear semantic model details reduce ambiguity, but Copilot can still return different answers to the same question.
+
+Why you fix the semantic model first
+
+You can add an AI instruction that tells Copilot which profit measure to use. But that only works for Copilot — reports still show the same unclear meaning. When you fix the semantic model instead, you create one definition that works for reports, Copilot, and any other AI experience that uses it.
+
+This is why semantic model design comes before Prep for AI controls. The semantic model is the shared foundation. AI-specific controls add guidance only for problems the semantic model can't solve on its own. Fix the source once, rather than patching each consumer separately.
+
+Where to start
+
+To know what "wrong" looks like, you need to know what "right" looks like first. Before you test Copilot, gather the business requirements: which questions do leaders ask, which measures should each question use, and which fields matter for the answer. When you have that baseline, a wrong answer becomes a clear signal.
+
+Since Copilot reads names, descriptions, measures, and relationships, those are the details you need to get right. If Copilot uses Profit Margin instead of Profit, you know it's a measure problem because your requirements say that question should use Profit. The wrong answer combined with clear requirements tells you exactly where to look.
+
+Once you know what Copilot reads and what your business requires, the next step is designing the semantic model so those details are clear.
+
+Tip
+
+Think of one business question Copilot needs to answer in your organization. Do you know which measure and fields the answer should use? If not, that's where to start.
+
+Feedback
+
+Was this page helpful?
+
+Yes
+
+No
+
+No
+
+Need help with this topic?
+
+Want to try using Ask Learn to clarify or guide you through this topic?
+
+Ask Learn
+
+Ask Learn
+
+Suggest a fix?
+
+===== Unit 3: Design a focused gold layer for AI consumption =====
+https://learn.microsoft.com/en-us/training/modules/fabric-prepare-semantic-layer/3-design-gold-layers
+Read in English
+
+Add
+
+Add to Plans
+
+Design a focused gold layer for AI consumption
+
+Completed
+
+- 3 minutes
+
+You know what Copilot reads and why the semantic model is the right place to fix ambiguity. Now you need to apply that to the design. Consider a question like "sales by city" — Copilot needs to find the right sales measure, follow the relationship to the right customer table, and pick the right city field. If any of those steps are unclear, Copilot can follow the wrong path. You need to design a gold layer that gives Copilot one clear path from the question to the right data.
+
+Clearly define business entities
+
+Start with clear business entities across your fact and dimension tables. Tables like Customer, Product, and Date describe who buys an item, what they buy, and when they buy it. A Sales table records each sale. The relationship between Sales and Customer lets Copilot group the trusted sales measure by Customer City.
+
+Table names also need to use business terms. dim_customer_v2 describes how you build the table. Customer describes what the table means. Clear names help Copilot follow the business path for the question.
+
+Tell similar concepts apart
+
+Names help Copilot find possible fields. Descriptions help Copilot choose the right field. If the semantic model contains Customer City and Store City, describe whose location each field represents. This difference tells Copilot to use Customer City when someone asks about customer locations.
+
+- A table description answers what business entity or event each row represents.
+
+- A column description answers what the value means and which unit or scope applies.
+
+- A measure description answers which calculation and business rules produce the result.
+
+Copilot in DAX query view reads only the first 200 characters of a semantic model description. Put the key difference first so Copilot reads the context it needs to choose correctly.
+
+Show business terms and hide technical fields
+
+Visible fields define what Copilot can consider. For "sales by city," keep the trusted sales measure and Customer City visible. Hide CustomerKey, load metadata, and old fields because they don't help Copilot answer the question.
+
+Users might say "revenue" when the semantic model uses Total Sales. Add "revenue" as a synonym for that clear measure. Use synonyms for different words, not unclear design.
+
+Repeat "sales by city" to test the design. A correct answer shows that Copilot selects the trusted sales measure, follows the Customer relationship, and groups by Customer City. The gold layer now provides a clear business path. Next, you need to check whether Copilot needs guidance that the semantic model can't provide.
+
+Tip
+
+Trace one question through your semantic model. Which measure, entity, relationship, and attribute should Copilot use, and which visible object could divert it?
+
+Feedback
+
+Was this page helpful?
+
+Yes
+
+No
+
+No
+
+Need help with this topic?
+
+Want to try using Ask Learn to clarify or guide you through this topic?
+
+Ask Learn
+
+Ask Learn
+
+Suggest a fix?
+
+===== Unit 4: Select the appropriate prep for AI control =====
+https://learn.microsoft.com/en-us/training/modules/fabric-prepare-semantic-layer/4-prepare-semantic-model
+Read in English
+
+Add
+
+Add to Plans
+
+Select the appropriate prep for AI control
+
+Completed
+
+- 3 minutes
+
+Your curated gold layer now gives Copilot a clear path for "sales by city." However, the semantic model might include more data than Copilot needs. Copilot might also need a business rule or a set answer for a common question. Before you mark the semantic model Approved for Copilot, you need to identify and fix these AI-specific gaps.
+
+Match each control to a problem
+
+Power BI Desktop has a Prep data for AI feature to help optimize your semantic model for Copilot usage. It provides three controls, and each one solves a different type of problem.
+
+- An AI data schema defines the focused fields Copilot uses for data questions. Use it when the semantic model supports multiple report areas but Copilot should only use a subset of fields.
+
+- An AI instruction adds business rules that the semantic model can't express, like telling Copilot that city means customer city unless someone asks for store city.
+
+- A verified answer returns a human-approved visual and filters when a prompt matches a trigger phrase. Use it when a common question needs the same answer every time.
+
+The semantic model might also support other report areas like finance or service. Copilot doesn't need all those fields to answer sales questions. You can use an AI data schema to limit Copilot to the sales fields it needs without removing fields from the semantic model. If a common question needs an approved map with set filters, a verified answer returns that map. The result you need determines which control fits.
+
+Test before approval
+
+Power BI stores Prep for AI settings on the semantic model, so each setting affects every Copilot experience that uses it. You need to test each control against your business requirements before approving.
+
+Start by asking the same priority questions you gathered earlier. For each answer, check whether Copilot used the fields from your AI data schema, followed the business rules in your AI instructions, and returned the correct verified answer when a trigger phrase matched. Also test questions that are close to a trigger phrase but shouldn't return the verified answer — this confirms the control is scoped correctly.
+
+When something doesn't work as expected, identify which control or semantic model detail caused the issue. Fix one thing at a time, close and reopen the Copilot pane, then retest. Repeat until your priority questions consistently use the right measures, fields, and filters. Only then does the semantic model earn approval — and that approval means you trust the reasoning path for the questions you tested, not that Copilot handles every possible question perfectly.
+
+Tip
+
+Think of one problem Copilot has with a semantic model in your organization. Do you need to change the semantic model, limit the data Copilot uses, add a business rule, or return an approved visual? What result tells you that your choice works?
+
+Feedback
+
+Was this page helpful?
+
+Yes
+
+No
+
+No
+
+Need help with this topic?
+
+Want to try using Ask Learn to clarify or guide you through this topic?
+
+Ask Learn
+
+Ask Learn
+
+Suggest a fix?
+
+===== Unit 5: Decide when to extend a semantic model with Fabric IQ =====
+https://learn.microsoft.com/en-us/training/modules/fabric-prepare-semantic-layer/5-enterprise-ontology
+Read in English
+
+Add
+
+Add to Plans
+
+Decide when to extend a semantic model with Fabric IQ
+
+Completed
+
+- 3 minutes
+
+Your semantic model now gives Copilot clear answers for your team's reports. But other teams in your organization might ask the same questions about Customer, Product, or Sales using their own semantic models. If each team defines these terms differently, AI experiences across the organization return inconsistent answers. Fabric IQ lets you create an ontology that standardizes these definitions so every team and every AI experience uses the same business meaning.
+
+Why an ontology expands the value of your data
+
+An ontology is a shared set of business term definitions — what each entity means, how entities relate to each other, and what properties describe them. Without an ontology, each semantic model defines its own version of Customer. The sales team might include resellers, while the service team means only direct buyers. When a data agent queries both models, it can't tell which definition to use. An ontology solves this by declaring one agreed definition that all semantic models align to. Your semantic model still holds its own measures, filters, and calculated columns — the ontology just makes sure the shared terms mean the same thing everywhere.
+
+When to create an ontology
+
+You create an ontology when an entity meets two conditions: its definition is stable, and other teams need it. A reporting detail like a date filter or a calculated column only makes sense inside your reports — it stays in the semantic model. An entity like Customer that multiple teams reference belongs in the ontology.
+
+Not every entity is ready. If your team is still changing what Customer means or who owns the definition, it's too early. Publish only entities with stable definitions and clear owners.
+
+How ontology generation works
+
+Fabric IQ can generate an ontology from your semantic model. It creates entity types from tables, properties from columns, and relationship types from relationships. This gives you a starting point. You still need to review names, keys, and relationship direction before other teams rely on it.
+
+One limit to know: if you want the ontology to answer questions directly from bound data, the semantic model needs Direct Lake mode with inbound public access enabled on the backing lakehouse workspace. Import and DirectQuery modes support definitions but not data bindings.
+
+The semantic model design, Prep for AI controls, and ontology decisions are set. Next, you need to test whether these choices produce the right answers before you approve the semantic model.
+
+Tip
+
+Which entity in your organization's semantic model has a definition stable enough for other teams to use? Which detail only makes sense inside your reports?
+
+Feedback
+
+Was this page helpful?
+
+Yes
+
+No
+
+No
+
+Need help with this topic?
+
+Want to try using Ask Learn to clarify or guide you through this topic?
+
+Ask Learn
+
+Ask Learn
+
+Suggest a fix?
+
+===== Unit 6: Validate AI readiness =====
+https://learn.microsoft.com/en-us/training/modules/fabric-prepare-semantic-layer/6-validate-readiness
+Read in English
+
+Add
+
+Add to Plans
+
+Validate AI readiness
+
+Completed
+
+- 3 minutes
+
+You designed the gold layer and configured Prep for AI controls. But a completed setup doesn't mean the semantic model is ready. Copilot might still use the wrong field, ignore a business rule, or return an unrelated visual. You need to test priority questions and confirm that each answer uses the right reasoning path before you mark the semantic model Approved for Copilot.
+
+Why testing matters
+
+A correct number from the wrong measure can look right today and fail tomorrow when data changes. Approval means you trust the reasoning path, not just the output. If you approve without testing, every Copilot experience that uses your semantic model inherits untested behavior.
+
+How to test
+
+Pick a small set of questions that business leaders use for decisions. For each question, write down the expected measure, dimensions, and filters before you ask Copilot.
+
+Test question |
+What a correct answer uses |
+
+Which category has the highest total sales? |
+Total Sales, product category, correct ranking |
+
+Which product is most profitable? |
+Profit Margin unless total profit is asked |
+
+How do sales compare by customer city? |
+Customer city, not a technical location field |
+
+Ask each question several ways. Copilot can return different answers to the same question, so one correct response doesn't prove the semantic model works.
+
+When an answer is wrong, expand How Copilot arrived at this in the Copilot pane to see which fields and filters Copilot selected. You can also select Add to page to add the visual to your report and inspect its fields directly. Find the earliest point where the answer went wrong, then choose the fix:
+
+What went wrong |
+What to fix |
+
+Wrong measure or entity |
+Improve the name, description, or relationship |
+
+Technical field in the answer |
+Remove it from the AI data schema |
+
+Unknown business phrase |
+Add a synonym |
+
+Missing business rule |
+Add a focused AI instruction |
+
+Stable question needs a set answer |
+Create a verified answer |
+
+After each fix, close and reopen the Copilot pane, then ask the same question again. This confirms the fix works without breaking other answers.
+
+When to approve
+
+Approve the semantic model only after priority questions consistently use the trusted definitions. Record what the semantic model doesn't cover so users don't treat it as an unlimited source of truth.
+
+New measures, changed terms, and new user questions can change that boundary over time. Save failed prompts and their fixes as a regression set for future updates. AI readiness is a release practice, not a one-time checklist.
+
+Tip
+
+If a test returns the right number from the wrong measure, does your review catch that problem before approval?
+
+Feedback
+
+Was this page helpful?
+
+Yes
+
+No
+
+No
+
+Need help with this topic?
+
+Want to try using Ask Learn to clarify or guide you through this topic?
+
+Ask Learn
+
+Ask Learn
+
+Suggest a fix?
+
+===== Unit 7: Exercise: Prepare a semantic model for AI =====
+https://learn.microsoft.com/en-us/training/modules/fabric-prepare-semantic-layer/7-exercise
+Read in English
+
+Add
+
+Add to Plans
+
+Exercise: Prepare a semantic model for AI
+
+Completed
+
+- 30 minutes
+
+In this exercise, you prepare a semantic model for Copilot. You simplify the AI data schema, create a verified answer, add AI instructions, and test Copilot's response before approval.
+
+Note
+
+You need access to a Fabric-enabled workspace to complete this exercise. For information about a trial license, see Getting started with Fabric.
+
+This lab takes approximately 30 minutes to complete.
+
+Launch the exercise and follow the instructions.
+
+Launch the exercise
+
+Feedback
+
+Was this page helpful?
+
+Yes
+
+No
+
+No
+
+Need help with this topic?
+
+Want to try using Ask Learn to clarify or guide you through this topic?
+
+Ask Learn
+
+Ask Learn
+
+Suggest a fix?
+
+===== Unit 8: Module assessment =====
+https://learn.microsoft.com/en-us/training/modules/fabric-prepare-semantic-layer/8-knowledge-check
+Read in English
+
+Add
+
+Add to Plans
+
+Module assessment
+
+Completed
+
+- 2 minutes
+
+Feedback
+
+Was this page helpful?
+
+Yes
+
+No
+
+No
+
+Need help with this topic?
+
+Want to try using Ask Learn to clarify or guide you through this topic?
+
+Ask Learn
+
+Ask Learn
+
+Suggest a fix?
+
+===== Unit 9: Summary =====
+https://learn.microsoft.com/en-us/training/modules/fabric-prepare-semantic-layer/9-summary
+Read in English
+
+Add
+
+Add to Plans
+
+Summary
+
+Completed
+
+- 1 minute
+
+Copilot can only answer business questions as well as the semantic model describes them. When measures, entities, and relationships are unclear, Copilot guesses — and wrong answers misdirect decisions.
+
+Now you know how to fix that. Clear names, descriptions, and visibility give Copilot the right business path. The Prep for AI feature handles the gaps the semantic model can't express. Testing confirms the reasoning path before approval. And when your definitions need to work across teams, an ontology standardizes them without duplicating the work you already did.
+
+This setup isn't a one-time configuration. As business questions change, you come back to the same process: understand what Copilot reads, design the semantic model to express it clearly, add controls where needed, and test before you approve.
+
+Learn more
+
+- Prepare your data for AI in Power BI
+
+- Use Copilot with semantic models
+
+- What is Fabric IQ?
+
+Feedback
+
+Was this page helpful?
+
+Yes
+
+No
+
+No
+
+Need help with this topic?
+
+Want to try using Ask Learn to clarify or guide you through this topic?
+
+Ask Learn
+
+Ask Learn
+
+Suggest a fix?

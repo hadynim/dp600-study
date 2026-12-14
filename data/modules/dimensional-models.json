@@ -1,0 +1,439 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Describe dimensional schema types",
+      "q": "What are the two table types in a dimensional model, and what does each one hold?",
+      "a": "Fact tables hold numeric measurements of business events; dimension tables hold the descriptive entities that give those measurements context."
+    },
+    {
+      "unit": "Unit 2: Describe dimensional schema types",
+      "q": "Which schema arrangement is recommended for most analytics workloads in Microsoft Fabric?",
+      "a": "A star schema: one fact table in the center with every dimension table joined directly to it.\n\nExam tip: Pick star unless the source names a snowflake-specific reason."
+    },
+    {
+      "unit": "Unit 2: Describe dimensional schema types",
+      "q": "Why does a star schema usually outperform a snowflake schema?",
+      "a": "It needs fewer joins, typically only one join per dimension, so queries run faster."
+    },
+    {
+      "unit": "Unit 2: Describe dimensional schema types",
+      "q": "How does a snowflake schema differ structurally from a star schema?",
+      "a": "It normalizes dimensions, splitting related attributes into separate linked tables, such as product, subcategory, and category joined by foreign keys."
+    },
+    {
+      "unit": "Unit 2: Describe dimensional schema types",
+      "q": "Which conditions justify choosing a snowflake schema?",
+      "a": "An extremely large dimension where storage outweighs query performance, keys needed at different grains, or history tracked at higher levels of granularity.\n\nExam tip: The cost is more joins and more complex queries."
+    },
+    {
+      "unit": "Unit 2: Describe dimensional schema types",
+      "q": "If you build a Power BI semantic model over a snowflake schema, what extra object should you create?",
+      "a": "A view that joins the snowflake tables back together, because Power BI hierarchies require columns from a single table."
+    },
+    {
+      "unit": "Unit 2: Describe dimensional schema types",
+      "q": "How do Fabric IQ ontology concepts map onto a dimensional model?",
+      "a": "Entity types correspond to dimensions, properties to attributes, and relationships mirror the key-based connections between tables.\n\nExam tip: You can generate an ontology from a Power BI semantic model."
+    },
+    {
+      "unit": "Unit 3: Design fact tables",
+      "q": "What is a degenerate dimension?",
+      "a": "An event attribute stored in the fact table itself, such as an order number or tracking code, needing no separate dimension table."
+    },
+    {
+      "unit": "Unit 3: Design fact tables",
+      "q": "What does the grain of a fact table specify?",
+      "a": "What a single row in the fact table represents, such as one row per sales order line or one row per product per day."
+    },
+    {
+      "unit": "Unit 3: Design fact tables",
+      "q": "In what order should you make fact table design decisions?",
+      "a": "Define the grain first; the grain then determines which dimension keys and measures belong in the table.\n\nExam tip: Each dimension key must align with the stated grain."
+    },
+    {
+      "unit": "Unit 3: Design fact tables",
+      "q": "What goes wrong when a fact table's grain is set too high-level?",
+      "a": "Detail is lost permanently. Storing daily sales totals instead of order lines prevents later breakdowns by product or customer."
+    },
+    {
+      "unit": "Unit 3: Design fact tables",
+      "q": "Which fact table type stores one unchanging row per business event at the lowest granularity?",
+      "a": "A transaction fact table. Rows are fully known when inserted and change only to correct errors; its measures are additive."
+    },
+    {
+      "unit": "Unit 3: Design fact tables",
+      "q": "Which fact table type records state at regular intervals, such as end-of-day stock levels?",
+      "a": "A periodic snapshot fact table. Its measures are typically semi-additive.\n\nExam tip: Useful for trend analysis and monitoring change over time."
+    },
+    {
+      "unit": "Unit 3: Design fact tables",
+      "q": "Which fact table type has multiple date keys and rows that are updated as a process advances?",
+      "a": "An accumulating snapshot fact table. It tracks milestones such as order placed, approved, shipped, and delivered, often with duration measures."
+    },
+    {
+      "unit": "Unit 3: Design fact tables",
+      "q": "What distinguishes a semi-additive measure from an additive one?",
+      "a": "A semi-additive measure sums across some dimensions but not all, typically not across time; examples are account balance and inventory level."
+    },
+    {
+      "unit": "Unit 3: Design fact tables",
+      "q": "What is a non-additive measure, and how should you store one?",
+      "a": "A value that cannot be summed meaningfully, such as unit price or a ratio. Store the underlying values instead, like discount amount and revenue."
+    },
+    {
+      "unit": "Unit 3: Design fact tables",
+      "q": "What is a factless fact table used for?",
+      "a": "Recording events that have no numeric measures, such as class attendance or a promotion applied to a product; analyze them by counting rows."
+    },
+    {
+      "unit": "Unit 3: Design fact tables",
+      "q": "What is the purpose of an aggregate fact table?",
+      "a": "It stores precomputed summaries at higher granularity or lower dimensionality to accelerate common queries, such as monthly sales from daily transactions."
+    },
+    {
+      "unit": "Unit 4: Design dimension tables",
+      "q": "What is a surrogate key in a dimension table?",
+      "a": "A system-generated unique identifier used as the primary key, insulating the warehouse from source system changes and enabling historical tracking."
+    },
+    {
+      "unit": "Unit 4: Design dimension tables",
+      "q": "What is the natural key in a dimension table used for?",
+      "a": "It is the source system identifier, also called the business key, that links the dimension back to its source data during ETL."
+    },
+    {
+      "unit": "Unit 4: Design dimension tables",
+      "q": "Which dimension is the accepted exception to the surrogate key rule, and how is its key formed?",
+      "a": "The date dimension. Its surrogate key typically uses YYYYMMDD stored as an integer, making it both meaningful and efficient."
+    },
+    {
+      "unit": "Unit 4: Design dimension tables",
+      "q": "Why should dimension tables normally be denormalized?",
+      "a": "Flattening hierarchies costs little storage but removes joins, so queries are faster and users can filter or group by any attribute directly."
+    },
+    {
+      "unit": "Unit 4: Design dimension tables",
+      "q": "How does an unbalanced hierarchy differ from a ragged hierarchy?",
+      "a": "Unbalanced branches vary in depth, as in a parent-child org chart; ragged hierarchies have members that skip intermediate levels, like regions without states."
+    },
+    {
+      "unit": "Unit 4: Design dimension tables",
+      "q": "What is a conformed dimension, and which one is most common?",
+      "a": "A dimension shared across multiple fact tables for consistent analysis. The date dimension is the most common because nearly every fact records events by date."
+    },
+    {
+      "unit": "Unit 4: Design dimension tables",
+      "q": "What is a role-playing dimension?",
+      "a": "One physical dimension referenced several times by the same fact table in different contexts, such as date used for order, ship, and delivery dates."
+    },
+    {
+      "unit": "Unit 4: Design dimension tables",
+      "q": "When should you create a junk dimension, and what does it store?",
+      "a": "When many small low-cardinality dimensions exist. It stores the Cartesian product of their values, such as flags and status codes, under one surrogate key."
+    },
+    {
+      "unit": "Unit 4: Design dimension tables",
+      "q": "Which naming prefixes identify dimension tables in a Fabric Warehouse?",
+      "a": "d_ or Dim_, for example d_Product or Dim_Customer."
+    },
+    {
+      "unit": "Unit 5: Implement slowly changing dimensions",
+      "q": "Which SCD type preserves the original value and never allows a change?",
+      "a": "Type 0, used for fixed reference data such as a date of birth or the original credit score at application time."
+    },
+    {
+      "unit": "Unit 5: Implement slowly changing dimensions",
+      "q": "When is SCD Type 1 the appropriate choice?",
+      "a": "When the change corrects an error, historical accuracy for that attribute does not matter, or you need the simplest possible maintenance."
+    },
+    {
+      "unit": "Unit 5: Implement slowly changing dimensions",
+      "q": "What is the reporting side effect of an SCD Type 1 overwrite?",
+      "a": "All historical facts take on the new value. Overwriting a salesperson's region makes every past sale appear under the new region."
+    },
+    {
+      "unit": "Unit 5: Implement slowly changing dimensions",
+      "q": "How does SCD Type 2 record a change?",
+      "a": "It inserts a new row for the change and keeps the original, giving each version of the member its own surrogate key."
+    },
+    {
+      "unit": "Unit 5: Implement slowly changing dimensions",
+      "q": "Which extra columns does an SCD Type 2 dimension require?",
+      "a": "Start date, end date, and an is-current flag. Current rows carry a far-future end date such as 9999-12-31."
+    },
+    {
+      "unit": "Unit 5: Implement slowly changing dimensions",
+      "q": "How does SCD Type 3 track change, and what is its main limitation?",
+      "a": "It adds a column holding the previous value beside the current one, so all intermediate changes are lost; it is not commonly used."
+    },
+    {
+      "unit": "Unit 5: Implement slowly changing dimensions",
+      "q": "What does SCD Type 6 combine, and what does it cost?",
+      "a": "Types 1, 2, and 3: full version history plus current and previous values on every row. Every row must be updated when the current value changes."
+    },
+    {
+      "unit": "Unit 5: Implement slowly changing dimensions",
+      "q": "Should every attribute in a dimension be tracked with Type 2?",
+      "a": "No. Track history only on attributes the business needs historically and use Type 1 for the rest to keep the dimension manageable."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Describe dimensional schema types",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at a retail company. You are designing a new analytical model in a Fabric Warehouse that will feed a Power BI enterprise semantic model and Copilot answers. Business users filter by product, customer, and date, and the team wants low maintenance as new attributes are added. Which schema should you design?",
+      "options": [
+        "A star schema with denormalized dimension tables",
+        "A snowflake schema that normalizes every dimension",
+        "A normalized model that mirrors the point-of-sale source database",
+        "A single wide table that combines measures and descriptive attributes"
+      ],
+      "answer": 0,
+      "explain": "Why: Star schema is the recommended pattern in Fabric, needs one join per dimension, is a prerequisite for enterprise semantic models and AI, and absorbs new attributes easily. Why not: Snowflake adds joins and query complexity; a source-style normalized model is built for transactions; one wide table loses the fact and dimension separation Copilot relies on."
+    },
+    {
+      "unit": "Unit 2: Describe dimensional schema types",
+      "type": "single_mcq",
+      "q": "Your warehouse uses a snowflake schema where product, subcategory, and category are separate related tables. A report author must build a drill-down hierarchy from category to product in a Power BI semantic model. You must solve this with the least effort. What should you do?",
+      "options": [
+        "Rebuild the warehouse so every dimension is fully normalized",
+        "Create a separate semantic model for each dimension table",
+        "Create a view that joins the snowflake dimension tables into one table",
+        "Add a measure that concatenates the category and subcategory names"
+      ],
+      "answer": 2,
+      "explain": "Why: Power BI hierarchies require columns from a single table, so a view that joins the snowflake tables back together exposes all levels at once. Why not: More normalization worsens the problem; one model per dimension table breaks the relationships; a concatenating measure returns a value, not hierarchy levels."
+    },
+    {
+      "unit": "Unit 2: Describe dimensional schema types",
+      "type": "multi_select",
+      "q": "You are reviewing a dimensional design and must decide whether a dimension should be snowflaked instead of denormalized. Which two conditions justify a snowflake schema? (Choose two.)",
+      "options": [
+        "The dimension is extremely large and storage cost outweighs query performance",
+        "You need keys that relate dimension data to facts at different levels of granularity",
+        "Report authors want the smallest possible number of joins in their queries",
+        "A Power BI report must drill down through a multi-level hierarchy",
+        "Several fact tables need to share the same dimension"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: Snowflaking fits very large dimensions where storage dominates, and cases needing keys at different grains, such as product-level sales against subcategory-level targets. Why not: Fewest joins and drill-down hierarchies both favor a star, since hierarchies need columns in one table; sharing a dimension across fact tables is conformed dimension design, not normalization."
+    },
+    {
+      "unit": "Unit 2: Describe dimensional schema types",
+      "type": "build_list",
+      "q": "Order the steps that take a warehouse design through to AI agents reasoning over business concepts in Fabric IQ.",
+      "options": [
+        "Generate an ontology from the semantic model in Fabric IQ",
+        "Build a Power BI semantic model on the dimensional model",
+        "Design a star schema of fact and dimension tables in the warehouse",
+        "Let AI agents reason over the entity types and relationships in business terms"
+      ],
+      "answer": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "explain": "Why: The star schema must exist before a semantic model can be built on it, the ontology is generated from that semantic model, and only then do AI agents reason over its entity types and relationships."
+    },
+    {
+      "unit": "Unit 3: Design fact tables",
+      "type": "single_mcq",
+      "q": "To save storage, your team loaded a sales fact table with one row per store per day holding the daily revenue total. Analysts now ask for revenue broken down by individual product and customer, and the data cannot be recovered from the fact table. What is the design flaw?",
+      "options": [
+        "The grain is too detailed and inflates storage and processing cost",
+        "The grain is too high-level and loses detail that is needed later",
+        "The fact table holds too many degenerate dimensions",
+        "The measures that were chosen are non-additive"
+      ],
+      "answer": 1,
+      "explain": "Why: A daily total grain discards the order line detail, so product and customer breakdowns are impossible afterward. Why not: Too detailed a grain causes the opposite problem of excess volume; degenerate dimensions are legitimate event attributes such as order numbers; revenue is an additive measure."
+    },
+    {
+      "unit": "Unit 3: Design fact tables",
+      "type": "single_mcq",
+      "q": "An inventory fact table records on-hand quantity for every product at the end of each day. Summing on-hand quantity across products for one day is valid, but summing it across days returns a meaningless number. How should you classify this measure?",
+      "options": [
+        "Additive measure",
+        "Semi-additive measure",
+        "Non-additive measure",
+        "Precomputed aggregate measure"
+      ],
+      "answer": 1,
+      "explain": "Why: Semi-additive measures such as inventory levels and account balances sum across some dimensions but not across time. Why not: Additive measures like revenue sum across all dimensions; non-additive values such as unit price or a ratio cannot be summed at all; a precomputed aggregate is a stored summary, not an additivity class."
+    },
+    {
+      "unit": "Unit 3: Design fact tables",
+      "type": "multi_select",
+      "q": "You are designing a sales fact table at the grain of one order line and must keep it narrow. Which two items belong in the fact table rather than in a dimension table? (Choose two.)",
+      "options": [
+        "The product category name",
+        "A foreign key that references the product dimension",
+        "The customer's loyalty tier",
+        "The sales order number kept as a degenerate dimension",
+        "The store's postal code",
+        "The product brand description"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explain": "Why: A narrow fact table holds dimension keys, measures, and essential event attributes such as the order number, which is a degenerate dimension. Why not: Category name, loyalty tier, postal code, and brand description are descriptive attributes that belong in dimension tables and would widen the fact table."
+    },
+    {
+      "unit": "Unit 3: Design fact tables",
+      "type": "matching",
+      "q": "Match each fact table type to the way it stores data.",
+      "options": [
+        "Transaction fact table -> One row per individual business event",
+        "Periodic snapshot fact table -> State captured at regular intervals, such as end-of-day stock",
+        "Accumulating snapshot fact table -> One row updated as each process milestone is reached",
+        "Factless fact table -> An occurrence recorded with no numeric measure"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Transaction tables log each event once; periodic snapshots record state on a schedule; accumulating snapshots update a row as milestones complete; factless tables capture events you analyze by counting rows."
+    },
+    {
+      "unit": "Unit 4: Design dimension tables",
+      "type": "single_mcq",
+      "q": "A sales fact table must support analysis by order date, ship date, and delivery date. You already maintain one date dimension with full calendar and fiscal attributes, and you must avoid duplicating that data. What should you do?",
+      "options": [
+        "Create three separate date dimension tables, one for each milestone",
+        "Store the three dates in the fact table without dimension keys",
+        "Snowflake the date dimension into order, ship, and delivery branches",
+        "Reference the single date dimension three times as a role-playing dimension"
+      ],
+      "answer": 3,
+      "explain": "Why: A role-playing dimension is one physical table referenced several times by the same fact table, each reference representing a different role. Why not: Three date tables duplicate the same data; storing bare dates removes calendar attributes and hierarchies; snowflaking normalizes levels and does not create separate roles."
+    },
+    {
+      "unit": "Unit 4: Design dimension tables",
+      "type": "single_mcq",
+      "q": "Your warehouse has separate sales and inventory fact tables. Analysts must compare product performance across both business processes using one consistent set of product attributes, with minimum maintenance effort. What should you implement?",
+      "options": [
+        "One conformed product dimension shared by both fact tables",
+        "A separate copy of the product dimension for each fact table",
+        "A single fact table that merges sales and inventory rows",
+        "A junk dimension that stores the product attributes"
+      ],
+      "answer": 0,
+      "explain": "Why: A conformed dimension is shared across multiple fact tables, so product attributes stay consistent across business processes. Why not: Separate copies drift apart and double maintenance; merging two business processes into one fact table breaks the grain; junk dimensions consolidate low-cardinality flags, not a full product dimension."
+    },
+    {
+      "unit": "Unit 4: Design dimension tables",
+      "type": "multi_select",
+      "q": "You are designing a customer dimension that merges records from two CRM systems and must support full history tracking. Which two benefits do surrogate keys provide here? (Choose two.)",
+      "options": [
+        "They let you consolidate data from multiple source systems without key conflicts",
+        "They support Type 2 tracking by giving each version of a member its own key",
+        "They link each dimension row back to its source record during ETL",
+        "They let Power BI build a hierarchy from columns in multiple tables",
+        "They remove the need for descriptive attributes in the dimension"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: Surrogate keys avoid key collisions when sources are merged, and they give every Type 2 version a distinct key. Why not: Linking back to the source is the natural key's job; hierarchies still require columns from a single table; descriptive attributes are still needed for filtering, grouping, and labeling."
+    },
+    {
+      "unit": "Unit 4: Design dimension tables",
+      "type": "single_mcq",
+      "q": "A sales fact table carries foreign keys to eight tiny dimensions that each hold only a handful of values, such as order status, shipping flag, and age group. You want to reduce the number of dimension tables and fact table foreign keys. What should you do?",
+      "options": [
+        "Create a separate dimension table for each flag and indicator",
+        "Store each flag as a measure in the sales fact table",
+        "Snowflake the flags into the customer dimension",
+        "Consolidate the flags into a single junk dimension"
+      ],
+      "answer": 3,
+      "explain": "Why: A junk dimension stores the Cartesian product of several low-cardinality attributes under one surrogate key, cutting both dimension tables and fact table foreign keys. Why not: Separate tables are the problem; flags are not numeric measures; snowflaking into the customer dimension adds joins without reducing key count."
+    },
+    {
+      "unit": "Unit 5: Implement slowly changing dimensions",
+      "type": "single_mcq",
+      "q": "Salespeople are periodically reassigned between regions. Management must report historical sales under the region a salesperson was assigned to at the time of each sale, while new sales roll up to the current region. Which SCD approach should you apply to the region attribute?",
+      "options": [
+        "Apply Type 1 and overwrite the region on the existing row",
+        "Apply Type 0 and keep the original region permanently",
+        "Apply Type 2 and insert a new dimension row for each change",
+        "Apply Type 3 and add a previous region column"
+      ],
+      "answer": 2,
+      "explain": "Why: Type 2 inserts a new row with its own surrogate key per change, so each fact stays joined to the region in effect at that time. Why not: Type 1 moves all past sales to the new region; Type 0 blocks the change entirely; Type 3 keeps only one prior value and loses intermediate reassignments."
+    },
+    {
+      "unit": "Unit 5: Implement slowly changing dimensions",
+      "type": "single_mcq",
+      "q": "A reporting team needs full version history for the employee dimension, and they also want every historical row to expose the employee's current department and the immediately previous one without extra joins. Which SCD type meets this requirement?",
+      "options": [
+        "Type 2, which inserts a new row for each tracked change",
+        "Type 6, a hybrid that keeps versions plus current and previous values",
+        "Type 3, which stores one prior value in an extra column",
+        "Type 1, which overwrites the attribute and keeps no history"
+      ],
+      "answer": 1,
+      "explain": "Why: Type 6 combines Types 1, 2, and 3, so each version row also carries the current and previous values. Why not: Type 2 alone gives history but no current value on old rows; Type 3 keeps only one prior value with no version history; Type 1 keeps no history at all."
+    },
+    {
+      "unit": "Unit 5: Implement slowly changing dimensions",
+      "type": "multi_select",
+      "q": "You are deciding which attributes of a customer dimension should use SCD Type 1. Which two situations make Type 1 the right choice? (Choose two.)",
+      "options": [
+        "The change corrects a data entry error in the source system",
+        "Historical accuracy for that attribute is not important to the business",
+        "Facts must be reported against the attribute value in effect at the time",
+        "Analysts need to compare the current value with the single prior value",
+        "The attribute must keep its original value and never change"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: Type 1 overwrites in place, which suits corrections and attributes where history has no reporting value, and it keeps maintenance simplest. Why not: Point-in-time reporting requires Type 2; comparing current with one prior value is Type 3; an attribute that must never change is Type 0."
+    },
+    {
+      "unit": "Unit 5: Implement slowly changing dimensions",
+      "type": "build_list",
+      "q": "Order the actions an ETL process performs when a Type 2 tracked attribute changes in the source.",
+      "options": [
+        "Insert a new row with the new values, a new surrogate key, and the current flag set to TRUE",
+        "Detect that a tracked attribute changed in the source system",
+        "Use the new surrogate key when loading subsequent fact rows",
+        "Set the end date on the existing current row and change its current flag to FALSE"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": "Why: The load must detect the change first, expire the existing current row, then insert the new version; only after that new surrogate key exists can fact rows be loaded against it."
+    },
+    {
+      "unit": "Unit 5: Implement slowly changing dimensions",
+      "type": "matching",
+      "q": "Match each slowly changing dimension type to how it handles a changed attribute value.",
+      "options": [
+        "Type 0 -> Keeps the original value and never allows a change",
+        "Type 1 -> Overwrites the value and retains no history",
+        "Type 2 -> Inserts a new row with a new surrogate key for each change",
+        "Type 3 -> Adds a column that stores the previous value"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Type 0 freezes fixed reference data; Type 1 overwrites in place; Type 2 versions rows for full history; Type 3 keeps only the most recent prior value in an extra column."
+    }
+  ]
+}

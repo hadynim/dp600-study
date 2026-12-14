@@ -1,0 +1,397 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Describe analytical data store options",
+      "q": "Which three stores are the primary analytical data stores in Microsoft Fabric?",
+      "a": "The lakehouse, the warehouse, and the eventhouse. All three store data in OneLake using open formats such as Delta and Parquet."
+    },
+    {
+      "unit": "Unit 2: Describe analytical data store options",
+      "q": "Which two Fabric data stores serve operational rather than analytical purposes?",
+      "a": "SQL database in Fabric for transactional workloads, and Cosmos DB in Fabric for AI, NoSQL, and vector search scenarios."
+    },
+    {
+      "unit": "Unit 2: Describe analytical data store options",
+      "q": "Which Fabric analytical store provides full multi-table ACID transaction support?",
+      "a": "Only the warehouse, through T-SQL. The lakehouse writes through Spark, and the eventhouse uses append-optimized writes.\n\nExam tip: A multi-table transaction requirement rules out lakehouse and eventhouse."
+    },
+    {
+      "unit": "Unit 2: Describe analytical data store options",
+      "q": "How can a warehouse join data held in other warehouses and lakehouses without moving it?",
+      "a": "With cross-database queries that use three-part naming, such as lakehouse.schema.table."
+    },
+    {
+      "unit": "Unit 2: Describe analytical data store options",
+      "q": "What does a shortcut let you do across Fabric data stores?",
+      "a": "Reference data held in another store without duplicating it, such as a warehouse shortcut to Delta tables managed by a lakehouse."
+    },
+    {
+      "unit": "Unit 2: Describe analytical data store options",
+      "q": "What does the SQL analytics endpoint on a lakehouse expose automatically?",
+      "a": "Its Delta tables, for T-SQL queries and Power BI Direct Lake connections."
+    },
+    {
+      "unit": "Unit 2: Describe analytical data store options",
+      "q": "Which data characteristics is an eventhouse optimized for?",
+      "a": "Time-series and semistructured event data. Warehouses suit structured data, and lakehouses handle structured, semi-structured, and unstructured data."
+    },
+    {
+      "unit": "Unit 2: Describe analytical data store options",
+      "q": "Why does metadata quality matter when preparing Fabric data for AI?",
+      "a": "Clear table names, descriptive column names, and documented relationships help AI tools interpret the data and generate accurate responses."
+    },
+    {
+      "unit": "Unit 3: Evaluate lakehouse capabilities",
+      "q": "What are the two top-level areas of a Fabric lakehouse, and what does each hold?",
+      "a": "Tables holds managed Delta tables; Files holds unstructured or non-Delta data such as documents and images."
+    },
+    {
+      "unit": "Unit 3: Evaluate lakehouse capabilities",
+      "q": "What happens automatically when you place a file in the lakehouse Tables area?",
+      "a": "Fabric validates the file, extracts metadata, and registers the table in the metastore, so no manual CREATE TABLE statement is needed."
+    },
+    {
+      "unit": "Unit 3: Evaluate lakehouse capabilities",
+      "q": "What are the lakehouse's two access paths to the same copy of data?",
+      "a": "Apache Spark for read and write work in notebooks, and the SQL analytics endpoint for read-only T-SQL and Direct Lake."
+    },
+    {
+      "unit": "Unit 3: Evaluate lakehouse capabilities",
+      "q": "What level of transaction support does Delta Lake give a lakehouse?",
+      "a": "Single-table ACID transactions; the lakehouse does not support multi-table transactions.\n\nExam tip: Choose a warehouse when several tables must commit or roll back together."
+    },
+    {
+      "unit": "Unit 3: Evaluate lakehouse capabilities",
+      "q": "How does a lakehouse manage schema?",
+      "a": "Schema-on-read, with optional enforcement through Delta.\n\nExam tip: The warehouse instead uses schema-on-write with enforced data types."
+    },
+    {
+      "unit": "Unit 3: Evaluate lakehouse capabilities",
+      "q": "Why does a lakehouse suit a medallion architecture?",
+      "a": "Its Spark-based transformations and schema flexibility support progressively refining raw data through bronze, silver, and gold layers."
+    },
+    {
+      "unit": "Unit 3: Evaluate lakehouse capabilities",
+      "q": "What does Semantic Link (SemPy) let data scientists do?",
+      "a": "Bridge Power BI semantic models and lakehouse data, so predictions can be validated against business-defined metrics instead of reimplementing that logic."
+    },
+    {
+      "unit": "Unit 3: Evaluate lakehouse capabilities",
+      "q": "Why is the lakehouse Files area important for generative AI workloads?",
+      "a": "It stores the documents and images that RAG pipelines need, and vector embeddings built from that content can be stored as Delta tables."
+    },
+    {
+      "unit": "Unit 3: Evaluate lakehouse capabilities",
+      "q": "Why would a data science team use a second lakehouse instead of the engineering lakehouse?",
+      "a": "For workload isolation, so experimental schema changes and failed runs can't disrupt production pipelines; shortcuts still read the source data without copying."
+    },
+    {
+      "unit": "Unit 4: Evaluate warehouse capabilities",
+      "q": "Which DML operations does a Fabric warehouse support through T-SQL?",
+      "a": "INSERT, UPDATE, DELETE, and MERGE, so data can be modified in place for slowly changing dimensions and corrections."
+    },
+    {
+      "unit": "Unit 4: Evaluate warehouse capabilities",
+      "q": "Which DDL objects can you define in a Fabric warehouse?",
+      "a": "Tables through CREATE TABLE and ALTER TABLE, plus views, stored procedures, and functions, using familiar SQL Server T-SQL."
+    },
+    {
+      "unit": "Unit 4: Evaluate warehouse capabilities",
+      "q": "How does a warehouse enforce schema?",
+      "a": "Schema-on-write with enforced data types, validating data as it loads so type mismatches and constraint violations are caught early."
+    },
+    {
+      "unit": "Unit 4: Evaluate warehouse capabilities",
+      "q": "In which format does a Fabric warehouse store its data?",
+      "a": "Delta, meaning Parquet files with a transaction log, held in OneLake exactly as lakehouse data is."
+    },
+    {
+      "unit": "Unit 4: Evaluate warehouse capabilities",
+      "q": "What capacity or compute tuning does a Fabric warehouse require?",
+      "a": "None. Fabric scales the warehouse automatically, with no capacity configuration and no performance knobs to turn."
+    },
+    {
+      "unit": "Unit 4: Evaluate warehouse capabilities",
+      "q": "Besides individual T-SQL statements, how can data be loaded into a warehouse?",
+      "a": "With COPY INTO and CTAS statements, and through pipelines and dataflows."
+    },
+    {
+      "unit": "Unit 4: Evaluate warehouse capabilities",
+      "q": "How do Fabric data agents use warehouse data?",
+      "a": "They translate natural language into T-SQL against warehouse tables; consistent naming and descriptive column names directly improve agent accuracy."
+    },
+    {
+      "unit": "Unit 5: Evaluate eventhouse capabilities",
+      "q": "What is an eventhouse composed of?",
+      "a": "A workspace of KQL databases that share capacity and resources."
+    },
+    {
+      "unit": "Unit 5: Evaluate eventhouse capabilities",
+      "q": "How does an eventhouse organize ingested data for fast query performance?",
+      "a": "Each KQL database automatically indexes event data and partitions it by ingestion time."
+    },
+    {
+      "unit": "Unit 5: Evaluate eventhouse capabilities",
+      "q": "Which sources can feed data into an eventhouse?",
+      "a": "Eventstream, SDKs, Kafka, Logstash, and dataflows, among others, ingested in near real-time."
+    },
+    {
+      "unit": "Unit 5: Evaluate eventhouse capabilities",
+      "q": "Which query languages can you use against an eventhouse?",
+      "a": "KQL, which gives the richest analytics, plus a subset of T-SQL for teams that prefer SQL syntax."
+    },
+    {
+      "unit": "Unit 5: Evaluate eventhouse capabilities",
+      "q": "How does Power BI read eventhouse data?",
+      "a": "Through DirectQuery.\n\nExam tip: Lakehouses and warehouses support Direct Lake; the eventhouse is read with DirectQuery."
+    },
+    {
+      "unit": "Unit 5: Evaluate eventhouse capabilities",
+      "q": "What transaction behavior does an eventhouse provide?",
+      "a": "It is append-optimized and not designed for UPDATE or DELETE operations, although it supports some data management operations."
+    },
+    {
+      "unit": "Unit 5: Evaluate eventhouse capabilities",
+      "q": "What does the eventhouse Always-On option do?",
+      "a": "It keeps the service continuously available for time-sensitive systems that can't tolerate startup latency, still scaling through the autoscale mechanism."
+    },
+    {
+      "unit": "Unit 5: Evaluate eventhouse capabilities",
+      "q": "Which built-in KQL functions support time-series analysis in an eventhouse?",
+      "a": "make-series, series_decompose, series_decompose_anomalies for outlier detection, and series_decompose_forecast for projecting future values."
+    },
+    {
+      "unit": "Unit 5: Evaluate eventhouse capabilities",
+      "q": "How does an eventhouse manage schema?",
+      "a": "Schema-on-write, with dynamic fields that accommodate semistructured data such as JSON."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Describe analytical data store options",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at a retail company. The BI team's warehouse must combine curated Delta tables produced by the engineering lakehouse with its own dimension tables. Company policy forbids copying or moving the data. What should you use?",
+      "options": [
+        "A Dataflow Gen2 that loads the lakehouse tables into the warehouse",
+        "A pipeline Copy activity scheduled to run nightly",
+        "A cross-database query that uses three-part naming",
+        "A separate semantic model built on each of the two stores"
+      ],
+      "answer": 2,
+      "explain": "Why: Cross-database queries let a warehouse join data from lakehouse SQL analytics endpoints with three-part naming and no data movement. Why not: Dataflow Gen2 and the Copy activity both duplicate the data into the warehouse; separate semantic models report on the stores rather than joining them."
+    },
+    {
+      "unit": "Unit 2: Describe analytical data store options",
+      "type": "single_mcq",
+      "q": "Your organization is building a mobile app backend that needs low-latency NoSQL access and vector search for an AI feature. The workload is operational rather than analytical. Which Fabric store should you recommend?",
+      "options": [
+        "Cosmos DB in Fabric",
+        "Eventhouse",
+        "Warehouse",
+        "Lakehouse"
+      ],
+      "answer": 0,
+      "explain": "Why: Cosmos DB in Fabric is the operational store intended for AI, NoSQL, and vector search scenarios. Why not: Eventhouse, warehouse, and lakehouse are the analytical stores, built for real-time, structured, and mixed-format analytics rather than operational application access."
+    },
+    {
+      "unit": "Unit 3: Evaluate lakehouse capabilities",
+      "type": "single_mcq",
+      "q": "A data science team at your retail company must explore structured transaction data together with raw web clickstream JSON logs. The team works in Python and trains models on the same data. Which analytical store should you recommend?",
+      "options": [
+        "Warehouse",
+        "Lakehouse",
+        "Eventhouse",
+        "SQL database in Fabric"
+      ],
+      "answer": 1,
+      "explain": "Why: The lakehouse keeps structured and semi-structured data in its Tables and Files areas and gives Spark notebooks a Python environment for exploration and model training. Why not: The warehouse accepts only structured data through T-SQL; the eventhouse targets streaming time-series; SQL database in Fabric is operational."
+    },
+    {
+      "unit": "Unit 3: Evaluate lakehouse capabilities",
+      "type": "single_mcq",
+      "q": "Contoso's data science team needs the same Spark and Python environment as the engineering team, but frequent schema changes and failed experiment runs must never affect production pipelines. The team must read engineering data without copying it. What should you recommend?",
+      "options": [
+        "Give the team its own schema in the engineering lakehouse",
+        "Grant the team write access to the curated warehouse tables",
+        "Copy the curated tables into a new warehouse each night",
+        "Create a second lakehouse that reads the data through shortcuts"
+      ],
+      "answer": 3,
+      "explain": "Why: A dedicated second lakehouse isolates experiments from production pipelines, and shortcuts let the team read engineering lakehouse and warehouse data without duplicating it. Why not: A schema inside the engineering lakehouse and write access to warehouse tables both touch production items; a nightly copy duplicates data."
+    },
+    {
+      "unit": "Unit 4: Evaluate warehouse capabilities",
+      "type": "single_mcq",
+      "q": "The BI team maintains star schemas whose slowly changing dimensions require daily in-place price and address corrections. Changes must commit across several tables together, and the team writes stored procedures in T-SQL. Which store should you recommend?",
+      "options": [
+        "Warehouse",
+        "Lakehouse through its SQL analytics endpoint",
+        "Eventhouse",
+        "Lakehouse through Spark notebooks"
+      ],
+      "answer": 0,
+      "explain": "Why: Only the warehouse offers full T-SQL DML with multi-table ACID transactions and stored procedures for dimensional models. Why not: The SQL analytics endpoint is read-only; Spark notebooks give only single-table Delta transactions; the eventhouse is append-optimized and not built for updates."
+    },
+    {
+      "unit": "Unit 4: Evaluate warehouse capabilities",
+      "type": "single_mcq",
+      "q": "A regulated finance group requires that data types and constraints are enforced the moment data is loaded, so mismatches fail during loading rather than surfacing later at query time. Which approach meets the requirement with the least effort?",
+      "options": [
+        "Eventhouse dynamic fields for semistructured data",
+        "Lakehouse schema-on-read with optional Delta enforcement",
+        "Warehouse schema-on-write with enforced data types",
+        "Lakehouse Files area with custom validation notebooks"
+      ],
+      "answer": 2,
+      "explain": "Why: The warehouse validates data on write with enforced data types, catching type mismatches and constraint violations as data loads. Why not: Lakehouse schema-on-read enforces only optionally; validation notebooks add custom work; eventhouse dynamic fields exist to accept flexible semistructured data."
+    },
+    {
+      "unit": "Unit 5: Evaluate eventhouse capabilities",
+      "type": "single_mcq",
+      "q": "Point-of-sale systems across 500 stores generate 50,000 events per second. The operations team must answer time-window questions, such as units sold in the last 15 minutes, within seconds of the events arriving. Which store should you recommend?",
+      "options": [
+        "Warehouse",
+        "Lakehouse",
+        "SQL database in Fabric",
+        "Eventhouse"
+      ],
+      "answer": 3,
+      "explain": "Why: The eventhouse is built for high-throughput streaming ingestion with time-based partitioning and KQL time-window operators that return results within seconds. Why not: The warehouse and lakehouse load in batch or micro-batch patterns; SQL database in Fabric is an operational transactional store."
+    },
+    {
+      "unit": "Unit 5: Evaluate eventhouse capabilities",
+      "type": "single_mcq",
+      "q": "An eventhouse backs a monitoring system that cannot tolerate any startup latency when a query arrives. The team wants the service to stay available continuously while still scaling with load. Which eventhouse option should you enable?",
+      "options": [
+        "DirectQuery for Power BI reports",
+        "Always-On",
+        "Streaming ingestion from an eventstream",
+        "Schema-on-write with dynamic fields"
+      ],
+      "answer": 1,
+      "explain": "Why: The Always-On option keeps the eventhouse continuously available for time-sensitive systems and still scales through the autoscale mechanism. Why not: DirectQuery is a Power BI connection mode; eventstream ingestion delivers events but does not remove startup latency; dynamic fields handle semistructured schemas."
+    },
+    {
+      "unit": "Unit 2: Describe analytical data store options",
+      "type": "multi_select",
+      "q": "Your warehouse team and lakehouse team must read each other's curated tables for a shared report, and the architecture forbids duplicating data. Which two Fabric capabilities meet this requirement? (Choose two.)",
+      "options": [
+        "A nightly pipeline Copy activity between the two stores",
+        "Shortcuts that reference data held in another store",
+        "A Dataflow Gen2 that refreshes a copy into each store",
+        "Cross-database queries that use three-part naming",
+        "A scheduled export of Delta tables to Parquet files"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explain": "Why: Shortcuts reference data in another store without duplicating it, and cross-database queries join warehouse and lakehouse SQL analytics endpoint data using three-part naming. Why not: The Copy activity, the Dataflow Gen2 refresh, and the Parquet export each create a second copy of the data."
+    },
+    {
+      "unit": "Unit 3: Evaluate lakehouse capabilities",
+      "type": "multi_select",
+      "q": "You are documenting what a single lakehouse can deliver to both data engineers and SQL analysts without adding a second store. Which two capabilities does the lakehouse provide? (Choose two.)",
+      "options": [
+        "Multi-table ACID transactions across several tables",
+        "Read and write access through Spark notebooks",
+        "Stored procedures, views, and ALTER TABLE statements",
+        "Read-only T-SQL through the SQL analytics endpoint",
+        "Subsecond streaming ingestion and querying"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explain": "Why: The lakehouse gives Spark notebooks read and write access, and exposes the same Delta tables for read-only T-SQL through its SQL analytics endpoint. Why not: Multi-table transactions and full DDL such as stored procedures belong to the warehouse; subsecond streaming is the eventhouse pattern."
+    },
+    {
+      "unit": "Unit 4: Evaluate warehouse capabilities",
+      "type": "multi_select",
+      "q": "You are deciding between a lakehouse and a warehouse for a new curated serving layer. Which two requirements point to the warehouse? (Choose two.)",
+      "options": [
+        "Running MERGE across several tables in one transaction",
+        "Storing scanned invoice PDFs beside the tables",
+        "Enforcing data types and constraints at load time",
+        "Training models with Spark MLlib in notebooks",
+        "Ingesting continuous sensor telemetry from devices"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: Only the warehouse supports MERGE inside multi-table ACID transactions and enforces data types on write. Why not: Scanned PDFs and Spark MLlib training suit the lakehouse Files area and notebooks; continuous sensor telemetry suits the eventhouse streaming ingestion."
+    },
+    {
+      "unit": "Unit 5: Evaluate eventhouse capabilities",
+      "type": "multi_select",
+      "q": "Your operations team monitors IoT telemetry in an eventhouse and must spot outliers in sensor readings as the events arrive. Which two eventhouse characteristics support this requirement? (Choose two.)",
+      "options": [
+        "Schema-on-read with optional Delta enforcement",
+        "Automatic indexing and partitioning by ingestion time",
+        "A Spark execution environment for MLlib models",
+        "Multi-table ACID transactions for corrections",
+        "Built-in KQL functions such as series_decompose_anomalies"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "explain": "Why: Eventhouse data is automatically indexed and partitioned by ingestion time for fast queries, and KQL's series_decompose_anomalies finds outliers in time-series data as events arrive. Why not: Schema-on-read and Spark belong to the lakehouse; the eventhouse is append-optimized rather than transactional."
+    },
+    {
+      "unit": "Unit 2: Describe analytical data store options",
+      "type": "build_list",
+      "q": "Contoso builds its Fabric analytics platform in layers. Order the steps that turn raw source data into a Power BI semantic model.",
+      "options": [
+        "Build a Power BI semantic model in Direct Lake mode on the warehouse star schema",
+        "Land raw mirrored, CSV, and JSON source data in the engineering lakehouse",
+        "Create warehouse star schemas that read lakehouse tables through cross-database queries",
+        "Transform the raw data into curated Delta tables with Spark notebooks"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "explain": "Why: Raw data must land in the engineering lakehouse and be curated into Delta tables before the warehouse can build star schemas on it through cross-database queries, and the semantic model is built last on that star schema."
+    },
+    {
+      "unit": "Unit 2: Describe analytical data store options",
+      "type": "matching",
+      "q": "Match each Fabric data store surface to the query experience it provides.",
+      "options": [
+        "Warehouse -> Full T-SQL DDL and DML",
+        "Eventhouse -> Kusto Query Language",
+        "Lakehouse SQL analytics endpoint -> Read-only T-SQL",
+        "Lakehouse notebooks -> Apache Spark with Python, Scala, or R"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: The warehouse offers the full T-SQL surface; the eventhouse's richest analytics come from KQL; the lakehouse SQL analytics endpoint serves read-only T-SQL; lakehouse notebooks run the Spark languages."
+    },
+    {
+      "unit": "Unit 2: Describe analytical data store options",
+      "type": "matching",
+      "q": "Match each Fabric integration pattern to its role in an integrated analytics solution.",
+      "options": [
+        "OneLake shortcuts -> Read another store's data without duplicating it",
+        "Cross-database queries -> Join lakehouse tables from a warehouse using three-part naming",
+        "Eventstreams -> Route the same source events to an eventhouse and a lakehouse",
+        "Direct Lake -> Let Power BI read OneLake data with no import refresh"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Shortcuts avoid duplication; cross-database queries join across stores with three-part naming; eventstreams fan the same events out to two destinations; Direct Lake reads OneLake data without an import refresh."
+    }
+  ]
+}

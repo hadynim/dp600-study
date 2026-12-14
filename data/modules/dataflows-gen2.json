@@ -1,0 +1,427 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "q": "What kind of tool is a Dataflow Gen2, and which engine does it use?",
+      "a": "A cloud-based ETL tool that uses Power Query to connect to sources, apply transformations, and load results to a destination."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "q": "What infrastructure must you provision to run a dataflow against cloud data sources?",
+      "a": "None. Dataflows use Fabric managed compute, with no gateway for cloud sources; Fabric handles compute, scheduling, and monitoring.\n\nExam tip: On-premises sources still require a gateway."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "q": "What does the Replace update method do at each dataflow refresh?",
+      "a": "It drops and recreates the destination every refresh, producing a full snapshot of the transformed data."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "q": "What does the Append update method do at each dataflow refresh?",
+      "a": "It adds new rows to the existing destination without removing previous data, suited to incremental loads that must keep history."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "q": "What does the Incremental refresh update method require and how does it work?",
+      "a": "It uses a DateTime column to divide data into configurable time-range buckets and refreshes only new or changed data."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "q": "Which destinations support the Incremental refresh update method?",
+      "a": "Fabric Lakehouse, Fabric Warehouse, and Azure SQL Database."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "q": "Which update method is the only one supported by Azure Data Explorer and KQL database destinations?",
+      "a": "Append."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "q": "Which destination types are schema-aware, and what does that allow?",
+      "a": "Lakehouses, warehouses, and SQL databases support writing into specific schemas, giving more control over table organization and naming conventions."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "q": "Is configuring a data destination mandatory for a Dataflow Gen2?",
+      "a": "No. Without a destination the dataflow still runs its transformations, and you can consume it from a pipeline or Power BI."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "q": "In what forms can a dataflow land data in a lakehouse destination?",
+      "a": "As Delta tables, or as files in CSV, Parquet, or Excel (Preview) format."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "q": "How do Dataflows Gen1 differ from Dataflows Gen2?",
+      "a": "Gen1 are legacy Power BI service dataflows limited to internal storage; Gen2 run in Fabric with lakehouse and warehouse output and Copilot support."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "q": "In which three ways can a Dataflow Gen2 be executed?",
+      "a": "Manually, on a refresh schedule with parameter support, or as an activity inside a data pipeline.\n\nExam tip: Email alerts notify you when scheduled refreshes fail."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "q": "When should you choose Spark notebooks or T-SQL instead of a dataflow?",
+      "a": "For complex code-based logic, iterative processing, large-scale distributed compute, or transformations needing stored procedures, complex joins, and DML operations."
+    },
+    {
+      "unit": "Unit 3: Transform data with Power Query",
+      "q": "How do you create a Dataflow Gen2 in a Fabric workspace?",
+      "a": "Select + New item in the workspace, then select Dataflow Gen2, which opens the Power Query Online editor."
+    },
+    {
+      "unit": "Unit 3: Transform data with Power Query",
+      "q": "What must you do when an applied step has no gear icon but needs different settings?",
+      "a": "Delete the step and reapply the transformation with the settings you want."
+    },
+    {
+      "unit": "Unit 3: Transform data with Power Query",
+      "q": "Which Power Query operations correspond to a SQL JOIN and a SQL UNION?",
+      "a": "Merge queries joins two queries on matching columns; Append queries stacks rows from two or more queries."
+    },
+    {
+      "unit": "Unit 3: Transform data with Power Query",
+      "q": "What is the difference between pivoting and unpivoting columns?",
+      "a": "Pivot converts row values into column headers; unpivot converts column headers into row values."
+    },
+    {
+      "unit": "Unit 3: Transform data with Power Query",
+      "q": "Which two options handle rows where a transformation produced an error?",
+      "a": "Remove Errors filters those rows out; Replace Errors substitutes a default value."
+    },
+    {
+      "unit": "Unit 3: Transform data with Power Query",
+      "q": "What is M, and where do you view or edit the complete script?",
+      "a": "M is the functional language generated behind every transformation; open the full script with Advanced Editor on the View tab."
+    },
+    {
+      "unit": "Unit 3: Transform data with Power Query",
+      "q": "Which licensing is required for Copilot for Dataflow Gen2?",
+      "a": "A paid Fabric capacity of F2 or higher, or P1 or higher.\n\nExam tip: Trial SKUs are not supported."
+    },
+    {
+      "unit": "Unit 3: Transform data with Power Query",
+      "q": "How do you get a plain-language explanation of an inherited query or a single step?",
+      "a": "Right-click the query in the Queries pane and select Describe or Explain, or right-click a step and select Explain this step."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "q": "What is the Modern Query Evaluator and what must you configure to use it?",
+      "a": "A performance and reliability improvement for Power Query transformations; nothing to configure, it is enabled by default for all Dataflow Gen2 instances."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "q": "What is query folding?",
+      "a": "Translating Power Query steps into a native query that the data source executes, so the source returns only the transformed results."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "q": "What are the three possible query folding outcomes?",
+      "a": "Full folding, partial folding, and no folding.\n\nExam tip: Full folding is ideal; avoid no folding on large datasets."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "q": "How do you check whether a specific applied step folds?",
+      "a": "Right-click the step in Applied Steps and look for View Native Query; if the option is grayed out, the step does not fold."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "q": "What happens to later steps once folding breaks at one step?",
+      "a": "That step and all following steps run in the Power Query engine, so step order matters for performance."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "q": "Which kinds of data sources generally support query folding?",
+      "a": "Structured sources such as SQL databases and OData feeds; file-based sources like CSV and Excel generally do not fold."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "q": "Which common transformations typically fold to a structured source?",
+      "a": "Filtering rows, selecting or removing columns, sorting, grouping and aggregating, merging queries from the same source, changing data types, and renaming columns."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "q": "Which transformations typically break query folding?",
+      "a": "Custom columns with complex M, pivot and unpivot, merges across different sources, Table.Buffer, and some M-specific text functions."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "q": "What is a preview-only step and how do you create one?",
+      "a": "A step that runs during preview and authoring validation but is excluded from refresh; right-click the step and select Enable only in previews."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "q": "Which two step-ordering practices reduce the data a dataflow processes?",
+      "a": "Filter rows early and remove unneeded columns early, so every later transformation handles less data."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "q": "How do you stop a staging or lookup query from writing to the destination?",
+      "a": "Right-click the query in the Queries pane and deselect Enable load."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "q": "What is the staging dataflow pattern?",
+      "a": "One dataflow extracts and stages raw data in a lakehouse; a second dataflow reads that staged data and applies transformations.\n\nExam tip: Staged raw data survives a failed transformation."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "q": "How do public parameters differ from Fabric Variable Libraries for parameterization?",
+      "a": "Public parameters are reusable inputs overridden at runtime through a pipeline; Variable Libraries hold centralized workspace-level values referenced in the dataflow script."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "q": "What prerequisite do Fabric Variable Libraries have in a dataflow?",
+      "a": "Dataflow Gen2 with CI/CD, a variant enabled at creation by selecting the Git integration option."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at a retail company. A Dataflow Gen2 loads a regional product catalog into a warehouse table each night, and the business requires the table to always be a complete snapshot of the current source with deleted products removed. Which update method should you configure on the destination?",
+      "options": [
+        "Append",
+        "Replace",
+        "Incremental refresh",
+        "Enable load"
+      ],
+      "answer": 1,
+      "explain": "Why: Replace drops and recreates the destination with every refresh, giving a full snapshot that drops removed products. Why not: Append only adds rows and keeps deleted products; Incremental refresh updates only changed date ranges; Enable load is a query setting, not an update method."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "type": "single_mcq",
+      "q": "A colleague builds a Dataflow Gen2 that cleans supplier data but never configures a data destination. They plan to consume the output from a Data Factory pipeline. What is the result when they publish the dataflow?",
+      "options": [
+        "The dataflow runs and can be consumed from a pipeline or Power BI",
+        "Publishing fails because a destination is required for validation",
+        "Fabric writes the output to a default staging lakehouse instead",
+        "The item is downgraded to a Dataflow Gen1 in the workspace"
+      ],
+      "answer": 0,
+      "explain": "Why: Adding a destination is optional; the dataflow still processes its transformations and can act as a source for a pipeline or Power BI. Why not: Publishing does not require a destination, Fabric does not pick a default lakehouse, and no downgrade to Gen1 occurs."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "type": "single_mcq",
+      "q": "Your team must join several terabyte-scale tables and run an iterative scoring algorithm over the result before loading it to a lakehouse. The workload needs distributed compute across a cluster. Which Fabric option is the most appropriate for the transformation?",
+      "options": [
+        "A Dataflow Gen2 using Power Query Online",
+        "A Dataflow Gen1 in the Power BI service",
+        "An Apache Spark notebook",
+        "A Power Platform dataflow"
+      ],
+      "answer": 2,
+      "explain": "Why: Spark notebooks provide the flexibility and distributed compute needed for large-scale joins and iterative processing. Why not: Dataflows Gen2 suit simple-to-moderate low-code shaping; Gen1 is legacy Power BI storage; Power Platform dataflows prepare business application data."
+    },
+    {
+      "unit": "Unit 3: Transform data with Power Query",
+      "type": "single_mcq",
+      "q": "Analysts at your company want to use natural language prompts in the Power Query Online editor to generate transformation steps in a Dataflow Gen2. The workspace currently runs on a Fabric trial. What must you provide so Copilot for Dataflow Gen2 is available?",
+      "options": [
+        "An extended Fabric trial SKU for the workspace",
+        "A free Fabric license for each dataflow author",
+        "An F1 capacity assigned to the workspace",
+        "A paid capacity of F2 or higher, or P1 or higher"
+      ],
+      "answer": 3,
+      "explain": "Why: Copilot for Dataflow Gen2 requires a paid Fabric capacity of F2 or higher, or P1 or higher. Why not: Trial SKUs are explicitly unsupported; free per-user licenses do not enable Copilot; an F1 capacity is below the F2 minimum."
+    },
+    {
+      "unit": "Unit 3: Transform data with Power Query",
+      "type": "single_mcq",
+      "q": "While editing an inherited dataflow, you need to change the delimiter used by an existing Split Column step. The step shows no gear icon in the Applied Steps pane. What should you do?",
+      "options": [
+        "Reorder the step to the end of the Applied Steps list",
+        "Delete the step and reapply the transformation with new settings",
+        "Mark the step as preview-only and add a replacement step",
+        "Duplicate the query and disable load on the original"
+      ],
+      "answer": 1,
+      "explain": "Why: A step without a gear icon cannot be edited, so you must delete it and reapply the transformation with different settings. Why not: Reordering does not change settings; preview-only excludes a step from refresh; duplicating the query leaves the same uneditable step."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "type": "single_mcq",
+      "q": "A dataflow that reads from an Azure SQL Database source refreshes slowly. You suspect that one of the applied steps stops transformation logic from being pushed to the source. How should you confirm which step breaks folding?",
+      "options": [
+        "Open Diagram view and inspect how the queries connect",
+        "Select Export data on the Home tab and compare row counts",
+        "Turn on the Modern Query Evaluator in the dataflow settings",
+        "Right-click each step and check for the View Native Query option"
+      ],
+      "answer": 3,
+      "explain": "Why: If View Native Query is available the step folds; when it is grayed out, that step and every later step run in the Power Query engine. Why not: Diagram view shows query relationships; Export data shares samples; the Modern Query Evaluator is already on by default."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "type": "single_mcq",
+      "q": "In your dataflow, a small Regions query exists only to be merged into the Sales query as a lookup. It should not create a table in the lakehouse destination, and you want to cut processing time. What should you do?",
+      "options": [
+        "Mark every step in the Regions query as preview-only",
+        "Set the Regions query update method to Append",
+        "Deselect Enable load for the Regions query",
+        "Move the Regions query to a separate staging dataflow"
+      ],
+      "answer": 2,
+      "explain": "Why: Deselecting Enable load stops a staging or reference query from loading to the destination and reduces processing time. Why not: Preview-only applies to individual steps, not destination loading; Append is an update method; a separate staging dataflow adds effort without being required."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "type": "single_mcq",
+      "q": "You are authoring a dataflow against a very large sales table and previews are slow. You want to work with a small sample while designing, but scheduled refreshes must still process the full dataset, with the least ongoing effort. What should you do?",
+      "options": [
+        "Add a row filter step and select Enable only in previews",
+        "Add a row filter step and delete it before every refresh",
+        "Configure incremental refresh with a DateTime column",
+        "Create a staging dataflow that holds only sample rows"
+      ],
+      "answer": 0,
+      "explain": "Why: A preview-only step runs during preview and authoring validation but is excluded from refresh execution, so production still loads all rows. Why not: Deleting a step each refresh is manual; incremental refresh changes production loading; a sample staging dataflow would not deliver the full dataset."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "type": "multi_select",
+      "q": "Your data team prepares regional sales extracts for analysts. Most team members come from Excel and Power BI Desktop backgrounds, and the work is limited to filtering, merging, and cleaning columns. Which two conditions support choosing Dataflows Gen2 over other transformation tools? (Choose two.)",
+      "options": [
+        "The team prefers a low-code tool and does not write Spark or T-SQL",
+        "The logic relies on stored procedures and DML statements",
+        "The transformations are simple to moderate shaping and cleaning",
+        "The workload needs distributed compute across a Spark cluster",
+        "The processing involves iterative advanced algorithms"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: Dataflows fit teams that prefer low-code Power Query and workloads built from filtering, merging, reshaping, and cleaning. Why not: Stored procedures and DML point to T-SQL in a warehouse, while distributed compute and iterative algorithms point to Spark notebooks."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "type": "multi_select",
+      "q": "You must load a large, frequently updated orders table through a Dataflow Gen2 and want to use the Incremental refresh update method to cut refresh time. Besides Azure SQL Database, which two destinations support that update method? (Choose two.)",
+      "options": [
+        "Fabric lakehouse",
+        "Azure Data Explorer (Kusto)",
+        "SharePoint Files",
+        "Fabric warehouse",
+        "Snowflake"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explain": "Why: Incremental refresh is supported for Fabric Lakehouse, Fabric Warehouse, and Azure SQL Database. Why not: Azure Data Explorer and KQL databases support only Append, and SharePoint Files and Snowflake are not listed as incremental refresh destinations."
+    },
+    {
+      "unit": "Unit 3: Transform data with Power Query",
+      "type": "multi_select",
+      "q": "You are reviewing a dataflow where some logic was written directly in the Advanced Editor instead of using the ribbon. Which two requirements genuinely justify writing M code by hand? (Choose two.)",
+      "options": [
+        "Building a reusable custom function applied across several queries",
+        "Removing duplicate rows based on a single column",
+        "Trimming leading and trailing spaces from a text column",
+        "Handling errors with try...otherwise fallback values",
+        "Filtering out rows where a status value is null"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explain": "Why: Custom reusable functions and try...otherwise error handling are scenarios where writing M directly adds value. Why not: Removing duplicates, trimming whitespace, and filtering null rows are all point-and-click transformations where the visual interface is faster and less error-prone."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "type": "multi_select",
+      "q": "A dataflow reads from a SQL database source and must push as much work as possible to that source. You are reviewing the applied steps for folding behavior. Which two transformations typically fold to the data source? (Choose two.)",
+      "options": [
+        "Filtering rows on a WHERE condition",
+        "Adding a custom column with a complex M expression",
+        "Grouping and aggregating with SUM or COUNT",
+        "Unpivoting a set of monthly columns",
+        "Merging queries from two different data sources"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: Row filters translate to WHERE clauses and group-by aggregations translate to GROUP BY, so both fold to structured sources. Why not: Complex custom M columns, pivot and unpivot operations, and merges across different sources all break folding and run in the Power Query engine."
+    },
+    {
+      "unit": "Unit 3: Transform data with Power Query",
+      "type": "build_list",
+      "q": "You are creating a Dataflow Gen2 that cleans regional sales files and lands them in a lakehouse table. Order the steps.",
+      "options": [
+        "Apply Power Query transformations as applied steps",
+        "Select + New item in the workspace and choose Dataflow Gen2",
+        "Publish the dataflow and verify the results",
+        "Use Get data to connect to the sales data source",
+        "Configure the lakehouse as the data destination"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        4,
+        2
+      ],
+      "explain": "Why: The dataflow item must exist before you can connect with Get data, transformations need connected data to shape, the destination is configured on the finished query, and publishing runs last."
+    },
+    {
+      "unit": "Unit 4: Optimize Dataflows Gen2 performance",
+      "type": "build_list",
+      "q": "You are implementing the staging dataflow pattern so extraction and transformation refresh independently. Order the steps.",
+      "options": [
+        "Set a staging lakehouse as the extraction dataflow's destination",
+        "Apply transformations and load results to the reporting destination",
+        "Create a dataflow that extracts raw data from the source systems",
+        "Create a second dataflow that reads from the staging lakehouse"
+      ],
+      "answer": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "explain": "Why: Extraction must be built and pointed at a staging lakehouse before a second dataflow can read that staged data, and transformations and the final load happen in that second dataflow."
+    },
+    {
+      "unit": "Unit 2: Understand Dataflows Gen2",
+      "type": "matching",
+      "q": "Match each dataflow destination update behavior to its description.",
+      "options": [
+        "Replace -> Drops and recreates the destination on every refresh",
+        "Append -> Adds new rows while keeping previously loaded data",
+        "Incremental refresh -> Loads only new or changed data using a DateTime column",
+        "Azure Data Explorer destination -> Supports only one update method for loading"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Replace recreates the destination each refresh; Append preserves history and adds rows; Incremental refresh uses DateTime buckets for changed data; Azure Data Explorer and KQL databases accept only the Append method."
+    },
+    {
+      "unit": "Unit 3: Transform data with Power Query",
+      "type": "matching",
+      "q": "Match each area of the Power Query Online editor to its purpose.",
+      "options": [
+        "Queries pane -> Lists every data source connection in the dataflow",
+        "Diagram view -> Shows visually how queries connect to each other",
+        "Data preview -> Displays a subset of rows to check each transformation",
+        "Query settings -> Lists Applied Steps and the configured destination"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: The Queries pane holds the connections; Diagram view visualizes query relationships; Data preview shows sample rows for checking effects; Query settings exposes Applied Steps and the data destination."
+    }
+  ]
+}

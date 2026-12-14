@@ -1,0 +1,422 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Create calculated tables",
+      "q": "What is a calculated table in a semantic model?",
+      "a": "A table created by a DAX formula that returns a table object, duplicating or transforming existing model data into a new table."
+    },
+    {
+      "unit": "Unit 2: Create calculated tables",
+      "q": "Why would you duplicate the Date table with a formula such as Ship Date = 'Date'?",
+      "a": "Only one relationship between two tables can be active, so the duplicate provides an active relationship for a second date role such as ship date."
+    },
+    {
+      "unit": "Unit 2: Create calculated tables",
+      "q": "What is the main cost of adding calculated tables to a model?",
+      "a": "They increase the model's storage size and can prolong data refresh times, especially when they depend on other tables."
+    },
+    {
+      "unit": "Unit 2: Create calculated tables",
+      "q": "If only one calculation needs an alternate date role, what alternative avoids duplicating the date table?",
+      "a": "A measure that uses the inactive relationship instead of duplicating the table.\n\nExam tip: Duplicate tables let authors group by several date roles in one visual."
+    },
+    {
+      "unit": "Unit 2: Create calculated tables",
+      "q": "How does CALENDARAUTO decide which dates to generate?",
+      "a": "It scans the model's date and date/time columns for the earliest and latest dates, then generates a complete set of dates spanning all those years.\n\nExam tip: CALENDAR instead builds a date table from an explicit start and end date."
+    },
+    {
+      "unit": "Unit 2: Create calculated tables",
+      "q": "What does the optional argument of CALENDARAUTO specify?",
+      "a": "The last month of the financial year; CALENDARAUTO(6) ends the year in June. Omit it and the year ends in December."
+    },
+    {
+      "unit": "Unit 2: Create calculated tables",
+      "q": "What does Power BI Desktop validate when you mark a table as a date table?",
+      "a": "That the column has unique values, no nulls, contiguous dates, and the same timestamp across values for Date/Time data types."
+    },
+    {
+      "unit": "Unit 2: Create calculated tables",
+      "q": "What must a model have before time intelligence functions will work?",
+      "a": "Either a date table marked in Power BI Desktop, or the built-in auto date/time feature.\n\nExam tip: Auto date/time has limited values and cannot be customized."
+    },
+    {
+      "unit": "Unit 3: Create calculated columns",
+      "q": "Where should a new column ideally be added, and which in-Power BI option is generally preferred?",
+      "a": "Ideally in the data source; inside Power BI, a Power Query custom column is preferred because it loads into the model more compactly and optimally."
+    },
+    {
+      "unit": "Unit 3: Create calculated columns",
+      "q": "When is a DAX calculated column recommended instead of a Power Query custom column?",
+      "a": "When adding columns to a calculated table, or when the formula depends on summarized model data or needs DAX-only functions such as RELATED or RELATEDTABLE."
+    },
+    {
+      "unit": "Unit 3: Create calculated columns",
+      "q": "What must a calculated column formula return?",
+      "a": "A single scalar value for each row of the table."
+    },
+    {
+      "unit": "Unit 3: Create calculated columns",
+      "q": "What is row context?",
+      "a": "The current row being evaluated; Power BI evaluates a calculated column formula once for every row in its table."
+    },
+    {
+      "unit": "Unit 3: Create calculated columns",
+      "q": "How do RELATED and RELATEDTABLE differ?",
+      "a": "RELATED returns a value from the one-side of a relationship; RELATEDTABLE returns a table of values from the many-side."
+    },
+    {
+      "unit": "Unit 3: Create calculated columns",
+      "q": "Which function retrieves a value from another table when no relationship exists between them?",
+      "a": "LOOKUPVALUE.\n\nExam tip: Prefer RELATED where a relationship exists; it is usually faster than LOOKUPVALUE."
+    },
+    {
+      "unit": "Unit 3: Create calculated columns",
+      "q": "Why add a numeric MonthKey column calculated as (YEAR * 100) + MONTH?",
+      "a": "It produces a numeric value that sorts the text month labels in chronological order."
+    },
+    {
+      "unit": "Unit 4: Understand implicit measures",
+      "q": "What is an implicit measure?",
+      "a": "Automatic summarization behavior that lets a visual aggregate a column's values without any DAX formula being written."
+    },
+    {
+      "unit": "Unit 4: Understand implicit measures",
+      "q": "What two facts does the sigma symbol beside a field in the Data pane indicate?",
+      "a": "The column is numeric, and its values are summarized when used in a visual that supports summarization."
+    },
+    {
+      "unit": "Unit 4: Understand implicit measures",
+      "q": "Which model property controls how a column summarizes, and what removes the sigma symbol?",
+      "a": "The Summarization property; setting it to Don't summarize removes the sigma symbol from the Data pane."
+    },
+    {
+      "unit": "Unit 4: Understand implicit measures",
+      "q": "Why would a modeler set a Unit Price column to default to Average rather than Sum?",
+      "a": "Unit prices are rates and therefore non-additive, so summing them produces misleading results.\n\nExam tip: Report authors can still override the default summarization in a visual."
+    },
+    {
+      "unit": "Unit 4: Understand implicit measures",
+      "q": "Which aggregations can a visual apply to text and date columns?",
+      "a": "Text columns offer First, Last, Count, and Count (Distinct); date columns offer Earliest, Latest, Count, and Count (Distinct)."
+    },
+    {
+      "unit": "Unit 4: Understand implicit measures",
+      "q": "What is the biggest limitation of implicit measures?",
+      "a": "They apply only a single aggregation function to a column, so a calculation such as a month's share of yearly sales needs an explicit measure."
+    },
+    {
+      "unit": "Unit 5: Create explicit measures",
+      "q": "Where do measures store their results in the model?",
+      "a": "Nowhere; measures store no values and are calculated at query time to summarize model data."
+    },
+    {
+      "unit": "Unit 5: Create explicit measures",
+      "q": "Why must a measure formula use a function rather than naming a column on its own?",
+      "a": "Measures cannot reference a table or column directly, and must return a single value, so a summarization function is required."
+    },
+    {
+      "unit": "Unit 5: Create explicit measures",
+      "q": "How does a compound measure differ from a simple measure?",
+      "a": "A simple measure aggregates a single column or table; a compound measure references one or more other measures."
+    },
+    {
+      "unit": "Unit 5: Create explicit measures",
+      "q": "How do COUNT and DISTINCTCOUNT differ?",
+      "a": "COUNT counts non-BLANK values in a column, while DISTINCTCOUNT counts unique values, which is what an order count needs when orders span several lines."
+    },
+    {
+      "unit": "Unit 5: Create explicit measures",
+      "q": "What is the benefit of replacing a calculated column with a compound measure?",
+      "a": "The semantic model gets smaller and data refresh times get shorter, because a value no longer has to be stored for every row."
+    },
+    {
+      "unit": "Unit 5: Create explicit measures",
+      "q": "How do calculated columns and measures differ in how they are evaluated?",
+      "a": "Calculated columns are evaluated with row context at data refresh time; measures are evaluated with filter context at query time."
+    },
+    {
+      "unit": "Unit 6: Use iterator functions",
+      "q": "What two arguments does every iterator function require?",
+      "a": "A table, which can be a model table or any expression returning a table, and an expression returning a single value per row."
+    },
+    {
+      "unit": "Unit 6: Use iterator functions",
+      "q": "What is the relationship between SUM and SUMX?",
+      "a": "SUM is shorthand that Power BI internally converts to SUMX, so both return the same result with the same performance."
+    },
+    {
+      "unit": "Unit 6: Use iterator functions",
+      "q": "Which evaluation contexts apply when an iterator function runs?",
+      "a": "The expression is evaluated row by row using row context, while the table itself is evaluated in filter context."
+    },
+    {
+      "unit": "Unit 6: Use iterator functions",
+      "q": "Which functions are expensive inside an iterator over a large table, and what is faster?",
+      "a": "SEARCH and LOOKUPVALUE are expensive; use RELATED where possible for better performance."
+    },
+    {
+      "unit": "Unit 6: Use iterator functions",
+      "q": "How do you average revenue per sales order rather than per order line?",
+      "a": "Use AVERAGEX over VALUES of the sales order column, averaging the Revenue measure, instead of iterating the rows of the Sales table."
+    },
+    {
+      "unit": "Unit 6: Use iterator functions",
+      "q": "What are the default sort order and tie behavior of RANKX?",
+      "a": "Descending order, so the highest value ranks first, and ties cause the following ranks to be skipped.\n\nExam tip: Pass DENSE to keep numbering sequential after a tie."
+    },
+    {
+      "unit": "Unit 6: Use iterator functions",
+      "q": "How do you stop a rank measure from showing a rank on the total row?",
+      "a": "Wrap RANKX in IF with HASONEVALUE, so the measure returns BLANK unless a single value is in filter context."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Create calculated tables",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at Contoso, whose financial year ends on 30 June. You need a calculated date table that automatically spans every complete financial year present in the model data, with no manual maintenance as new sales arrive. Which formula should you use?",
+      "options": [
+        "CALENDAR(DATE(2021, 7, 1), DATE(2022, 6, 30))",
+        "CALENDARAUTO()",
+        "CALENDARAUTO(6)",
+        "CALENDARAUTO(7)"
+      ],
+      "answer": 2,
+      "explain": "Why: CALENDARAUTO scans the model's date columns for the earliest and latest dates, and its argument sets the last month of the financial year, so 6 produces July-June years. Why not: CALENDARAUTO() ends the year in December, CALENDARAUTO(7) ends it in July, and the CALENDAR range is fixed and will not grow with new data."
+    },
+    {
+      "unit": "Unit 2: Create calculated tables",
+      "type": "single_mcq",
+      "q": "The Sales table in your semantic model stores order date, ship date, and due date keys, all related to one Date table, but only the order date relationship is active. Report authors must group sales by ship date and order date in the same visual. What should you create?",
+      "options": [
+        "A calculated table that duplicates the Date table",
+        "A calculated column that copies the ship date key",
+        "A Quick measure based on the ship date key",
+        "An implicit measure on the ship date key"
+      ],
+      "answer": 0,
+      "explain": "Why: Duplicating the Date table as a calculated table gives ship date its own active relationship, so both date roles can be used in one visual. Why not: A calculated column copying a key and an implicit measure cannot activate a relationship, and a Quick measure only generates DAX for a common calculation."
+    },
+    {
+      "unit": "Unit 3: Create calculated columns",
+      "type": "single_mcq",
+      "q": "You must add a Discount Amount column to the Sales table that uses each row's order quantity together with the product list price stored in the related Product table on the one-side. The model is large, so you want the best performing option. Which function should the calculated column use?",
+      "options": [
+        "LOOKUPVALUE",
+        "RELATEDTABLE",
+        "VALUES",
+        "RELATED"
+      ],
+      "answer": 3,
+      "explain": "Why: RELATED retrieves a value from the one-side of an existing relationship and is usually faster because of how the data is stored and indexed. Why not: LOOKUPVALUE is for unrelated tables and is slower, RELATEDTABLE returns a table from the many-side, and VALUES returns unique column values rather than a related row value."
+    },
+    {
+      "unit": "Unit 4: Understand implicit measures",
+      "type": "single_mcq",
+      "q": "Report authors keep dragging a Unit Price column into visuals where it is summed, producing inflated values. You want the field to default to a meaningful aggregation while still letting authors choose another one. What should you do?",
+      "options": [
+        "Set the column's Summarization property to Don't summarize",
+        "Set the column's Summarization property to Average",
+        "Add a calculated column that averages the unit price",
+        "Hide the Unit Price column from the Data pane"
+      ],
+      "answer": 1,
+      "explain": "Why: Unit prices are non-additive rates, so a default summarization of Average is meaningful and report authors can still change it in the visual. Why not: Don't summarize removes the sigma and blocks aggregation entirely, a calculated column stores a per-row value, and hiding the column takes it away from report authors."
+    },
+    {
+      "unit": "Unit 5: Create explicit measures",
+      "type": "single_mcq",
+      "q": "Each row of your Sales table is an order line, so the Sales Order value repeats across the lines of the same order. You must add a measure that returns the number of orders in the current filter context. Which function should the measure use?",
+      "options": [
+        "COUNT",
+        "COUNTROWS",
+        "DISTINCTCOUNT",
+        "SUM"
+      ],
+      "answer": 2,
+      "explain": "Why: DISTINCTCOUNT counts unique values, so a repeated sales order number is counted once. Why not: COUNT counts non-BLANK values in a column and COUNTROWS counts table rows, both returning order lines rather than orders, and SUM totals numeric values instead of counting them."
+    },
+    {
+      "unit": "Unit 5: Create explicit measures",
+      "type": "single_mcq",
+      "q": "Your import semantic model contains a Profit Amount calculated column whose only purpose is to produce a Profit total, and refresh times are growing. Revenue and Cost measures already exist. You must keep the Profit total with the least impact on model size. What should you do?",
+      "options": [
+        "Create a compound Profit measure from Revenue and Cost, then delete the column",
+        "Move the Profit Amount calculation into a new calculated table in the model",
+        "Change the Profit Amount column's default summarization property to Sum",
+        "Rewrite the Profit Amount column with an iterator function such as SUMX"
+      ],
+      "answer": 0,
+      "explain": "Why: A compound measure referencing Revenue and Cost produces the same result at query time, and removing the stored column decreases model size and shortens refresh. Why not: A calculated table and a rewritten calculated column both still store values, and changing the summarization property leaves the column in the model."
+    },
+    {
+      "unit": "Unit 6: Use iterator functions",
+      "type": "single_mcq",
+      "q": "You need a Revenue measure that, for every row of the Sales table, multiplies order quantity by unit price and applies that row's discount percentage, then totals the results within the current filter context. Which approach should the measure use?",
+      "options": [
+        "SUM over the Sales Amount column",
+        "COUNTX over the Sales table",
+        "RANKX over the Sales table",
+        "SUMX over the Sales table"
+      ],
+      "answer": 3,
+      "explain": "Why: SUMX iterates the Sales table, evaluates the quantity, price, and discount expression for each row in row context, and sums the results. Why not: SUM aggregates one stored column and cannot multiply row values, COUNTX counts rather than totals, and RANKX produces ranks instead of a revenue amount."
+    },
+    {
+      "unit": "Unit 6: Use iterator functions",
+      "type": "single_mcq",
+      "q": "A Product Quantity Rank measure uses RANKX with default settings over all products. Two products tie for tenth place, and the business wants the next product to be ranked eleventh rather than twelfth. What should you change in the measure?",
+      "options": [
+        "Switch the rank order argument to ascending",
+        "Pass the DENSE argument to RANKX",
+        "Wrap the RANKX call in HASONEVALUE",
+        "Remove the ALL function from the RANKX table"
+      ],
+      "answer": 1,
+      "explain": "Why: Dense ranking assigns the next rank after a tie without skipping numbers, so the following product is ranked eleventh. Why not: Ascending order only reverses the direction of the ranking, HASONEVALUE blanks the rank on the total row, and removing ALL would rank only the filtered product."
+    },
+    {
+      "unit": "Unit 2: Create calculated tables",
+      "type": "multi_select",
+      "q": "You duplicate the Date table as a calculated table named Ship Date so that sales can also be analyzed by ship date. Which two statements about this design are true? (Choose two.)",
+      "options": [
+        "The Ship Date table is recalculated when the Date table is refreshed",
+        "The duplicate reduces the model's storage size",
+        "An active relationship can be created between Ship Date and Sales",
+        "Renaming and sort-by settings carry over from the original automatically",
+        "Existing inactive relationships to the Date table become active",
+        "Time intelligence no longer requires a marked date table"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: A calculated table is recalculated with its source so it stays synchronized, and the duplicate supports its own active relationship to Sales. Why not: Duplicates increase model size, custom configuration such as renaming and sort-by must be reapplied, inactive relationships stay inactive, and time intelligence still needs a marked date table."
+    },
+    {
+      "unit": "Unit 3: Create calculated columns",
+      "type": "multi_select",
+      "q": "You are adding a new column to a table in an import semantic model and want to follow Microsoft guidance about where to define it. Which two situations justify a DAX calculated column rather than a Power Query custom column? (Choose two.)",
+      "options": [
+        "The column simply concatenates two text fields already in the source",
+        "The formula depends on summarized model data",
+        "The column is being added to a calculated table",
+        "The column must load into the model as compactly as possible",
+        "The column value can be computed by the source system at load time"
+      ],
+      "answer": [
+        1,
+        2
+      ],
+      "explain": "Why: Calculated columns are recommended on calculated tables and when the formula depends on summarized model data or on DAX-only functions such as RELATED. Why not: Simple concatenation and values the source can produce belong upstream, and Power Query columns are the ones loaded into the model more compactly."
+    },
+    {
+      "unit": "Unit 4: Understand implicit measures",
+      "type": "multi_select",
+      "q": "Report authors in your workspace build visuals from your semantic model by dragging fields onto visuals without writing any DAX. Which two statements about implicit measures are true? (Choose two.)",
+      "options": [
+        "A sigma symbol marks a numeric column that visuals summarize",
+        "Their values are stored in the model during data refresh",
+        "Report authors can change the default summarization in a visual",
+        "Setting Don't summarize keeps the sigma symbol in the Data pane",
+        "They can return each month's sales as a ratio of yearly sales"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explain": "Why: The sigma symbol marks numeric columns that are summarized in visuals, and report authors can switch the aggregation to suit the visual. Why not: Implicit measures are visual behaviors rather than stored values, Don't summarize removes the sigma, and a month-to-year ratio requires an explicit measure."
+    },
+    {
+      "unit": "Unit 6: Use iterator functions",
+      "type": "multi_select",
+      "q": "Your Sales table holds one row per order line. You need a measure that returns the average revenue per sales order rather than per order line, honoring the filters applied by each visual. Which two functions should the measure use? (Choose two.)",
+      "options": [
+        "SUMX",
+        "AVERAGEX",
+        "RANKX",
+        "VALUES",
+        "HASONEVALUE",
+        "DISTINCTCOUNT"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explain": "Why: VALUES returns the unique sales orders in the current filter context, and AVERAGEX iterates that list to average the revenue of each order. Why not: SUMX totals instead of averaging, RANKX produces ranks, HASONEVALUE only tests for a single filtered value, and DISTINCTCOUNT counts orders."
+    },
+    {
+      "unit": "Unit 3: Create calculated columns",
+      "type": "build_list",
+      "q": "A Due Fiscal Year calculated column concatenates FY with the year and adds one for months after June. Order the steps Power BI performs when evaluating the formula for a row.",
+      "options": [
+        "Add the IF result to the year, converting BLANK to zero",
+        "YEAR returns the whole number year of the due date",
+        "Concatenate the literal text FY with the resulting value",
+        "IF returns 1 when the month number is 7 to 12, otherwise BLANK"
+      ],
+      "answer": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": "Why: The addition operator is evaluated before text concatenation, so YEAR and IF resolve first, their results are added with BLANK implicitly converted to zero, and the text FY is concatenated last."
+    },
+    {
+      "unit": "Unit 5: Create explicit measures",
+      "type": "build_list",
+      "q": "You are refactoring a model that calculates profit with a Profit Amount calculated column. Order the required steps.",
+      "options": [
+        "Delete the Profit Amount calculated column to shrink the model",
+        "Create a Revenue measure that sums the Sales Amount column",
+        "Use a Quick measure to divide Profit by Revenue for Profit Margin",
+        "Define Profit as a compound measure using Revenue and Cost"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "explain": "Why: The compound Profit measure can only reference Revenue once that measure exists, the Profit Margin Quick measure divides the Profit measure by Revenue, and the calculated column can be deleted only after nothing depends on it."
+    },
+    {
+      "unit": "Unit 6: Use iterator functions",
+      "type": "matching",
+      "q": "Match each DAX element to the role it plays in a RANKX-based measure.",
+      "options": [
+        "ALL -> Removes filters so that every product is ranked",
+        "VALUES -> Returns the unique values in the current filter context",
+        "HASONEVALUE -> Detects a single filtered value so totals stay blank",
+        "DENSE -> Continues rank numbering without skipping after a tie"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: ALL clears filters from the ranking table; VALUES returns unique values under current filters; HASONEVALUE identifies a single filtered value so the total returns BLANK; DENSE prevents skipped ranks after ties."
+    },
+    {
+      "unit": "Unit 5: Create explicit measures",
+      "type": "matching",
+      "q": "Match each semantic model calculation to its description.",
+      "options": [
+        "Calculated column -> Evaluated with row context at data refresh time",
+        "Measure -> Evaluated with filter context at query time",
+        "Implicit measure -> Default summarization applied by a visual without DAX",
+        "Quick measure -> Generated DAX for a common calculation such as division"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: Calculated columns use row context at refresh and store values; measures use filter context at query time; implicit measures are a visual's default summarization; Quick measures generate the DAX for common calculations."
+    }
+  ]
+}

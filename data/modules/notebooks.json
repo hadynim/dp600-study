@@ -1,0 +1,420 @@
+{
+  "flashcards": [
+    {
+      "unit": "Unit 2: Describe notebooks in Fabric",
+      "q": "What engine do Fabric notebooks run on, and when does the session start?",
+      "a": "Apache Spark. Fabric starts the Spark session automatically when you run the first cell."
+    },
+    {
+      "unit": "Unit 2: Describe notebooks in Fabric",
+      "q": "Which languages can you write code in inside a Fabric notebook?",
+      "a": "PySpark (Python), Spark SQL, Scala, and R."
+    },
+    {
+      "unit": "Unit 2: Describe notebooks in Fabric",
+      "q": "What happens to variables and temporary views created in one notebook cell?",
+      "a": "All cells share the same Spark session, so they stay available in later cells until the session is stopped or times out from inactivity."
+    },
+    {
+      "unit": "Unit 2: Describe notebooks in Fabric",
+      "q": "What does pinning a default lakehouse to a notebook change?",
+      "a": "It sets the Hive metastore context for Spark SQL, so you can query tables by name instead of specifying a full path."
+    },
+    {
+      "unit": "Unit 2: Describe notebooks in Fabric",
+      "q": "How do you run a Spark SQL statement in a notebook whose default language is PySpark?",
+      "a": "Put the %%sql magic command at the top of the cell.\n\nExam tip: Magic commands let one notebook mix languages per task instead of splitting notebooks."
+    },
+    {
+      "unit": "Unit 2: Describe notebooks in Fabric",
+      "q": "Which transformation requirements point to notebooks rather than Dataflows Gen2?",
+      "a": "Complex joins, window functions, conditional logic, custom functions, and large datasets that benefit from Spark's distributed processing."
+    },
+    {
+      "unit": "Unit 2: Describe notebooks in Fabric",
+      "q": "Which transformation requirements point to Dataflows Gen2 rather than notebooks?",
+      "a": "Simple to moderate transformations on smaller to mid-size datasets, where the team prefers a visual, low-code Power Query interface."
+    },
+    {
+      "unit": "Unit 2: Describe notebooks in Fabric",
+      "q": "How does a notebook read a table that a SQL team manages in a Fabric warehouse?",
+      "a": "With cross-database queries using three-part naming: warehouse.schema.table."
+    },
+    {
+      "unit": "Unit 2: Describe notebooks in Fabric",
+      "q": "What does designating a parameters cell in a notebook enable?",
+      "a": "The calling process injects values that override the defaults at run time, such as date ranges, file paths, or environment names."
+    },
+    {
+      "unit": "Unit 2: Describe notebooks in Fabric",
+      "q": "What does a Data Factory pipeline add when it runs a notebook through a notebook activity?",
+      "a": "Orchestration, retries, and monitoring, plus chaining with activities such as data copies and dataflow refreshes, leaving the notebook to handle transformation logic."
+    },
+    {
+      "unit": "Unit 3: Shape and clean data",
+      "q": "Which operations remove exact duplicate rows in Spark SQL and in PySpark?",
+      "a": "SELECT DISTINCT * in Spark SQL, and dropDuplicates() with no column list in PySpark."
+    },
+    {
+      "unit": "Unit 3: Shape and clean data",
+      "q": "How do you keep one row per business key when the duplicate rows differ in other columns?",
+      "a": "Deduplicate on that column with dropDuplicates([\"order_id\"]), or use ROW_NUMBER() partitioned by order_id and keep the rows where rn = 1."
+    },
+    {
+      "unit": "Unit 3: Shape and clean data",
+      "q": "What are the two main strategies for handling null values while cleaning data?",
+      "a": "Replace nulls with meaningful defaults, or drop rows that are unusable without a value.\n\nExam tip: Fill a missing region with 'Unknown'; drop rows missing customer_id, which cannot be joined."
+    },
+    {
+      "unit": "Unit 3: Shape and clean data",
+      "q": "What do nulls do to numeric calculations and to grouping columns?",
+      "a": "A null makes any calculation involving it return null, and in a grouping column it creates an \"Unknown\" group that is easy to overlook."
+    },
+    {
+      "unit": "Unit 3: Shape and clean data",
+      "q": "How should you combine multiple filter conditions in PySpark?",
+      "a": "Wrap each condition in parentheses and use & for AND and | for OR, which avoids operator precedence issues that produce wrong results."
+    },
+    {
+      "unit": "Unit 3: Shape and clean data",
+      "q": "How do you rename a column while selecting it in PySpark?",
+      "a": "Use col(\"prod_code\").alias(\"product_id\") inside .select()."
+    },
+    {
+      "unit": "Unit 3: Shape and clean data",
+      "q": "Which PySpark method adds a calculated or conditional column to a DataFrame?",
+      "a": ".withColumn(), with an expression such as col(\"quantity\") * col(\"unit_price\"), or when().otherwise() for CASE-style business rules."
+    },
+    {
+      "unit": "Unit 3: Shape and clean data",
+      "q": "Why convert data types explicitly during transformation?",
+      "a": "CSV sources load everything as strings and low precision rounds off values, so casting catches these issues at transformation time instead of in a downstream report."
+    },
+    {
+      "unit": "Unit 4: Combine and aggregate data",
+      "q": "What does an inner join do with a sales row whose customer_id has no match in the customers table?",
+      "a": "It excludes that row from the result."
+    },
+    {
+      "unit": "Unit 4: Combine and aggregate data",
+      "q": "Which join types does Spark support?",
+      "a": "INNER, LEFT, RIGHT, FULL OUTER, and CROSS.\n\nExam tip: Inner or left joins suit most fact-to-dimension joins."
+    },
+    {
+      "unit": "Unit 4: Combine and aggregate data",
+      "q": "How do you filter aggregated results in Spark SQL versus PySpark?",
+      "a": "Use HAVING in Spark SQL, and apply .filter() to the aggregated column after .agg() in PySpark."
+    },
+    {
+      "unit": "Unit 4: Combine and aggregate data",
+      "q": "How do window functions differ from GROUP BY aggregations?",
+      "a": "Window functions calculate values across related rows while keeping every original row; GROUP BY collapses rows into one summary row per group."
+    },
+    {
+      "unit": "Unit 4: Combine and aggregate data",
+      "q": "What do the PARTITION BY and ORDER BY clauses control in a window function?",
+      "a": "PARTITION BY defines the group of rows used for the calculation; ORDER BY determines the sequence within each partition."
+    },
+    {
+      "unit": "Unit 4: Combine and aggregate data",
+      "q": "How do ROW_NUMBER() and RANK() differ?",
+      "a": "ROW_NUMBER() assigns a sequential number within each partition, while RANK() assigns rank with gaps for ties."
+    },
+    {
+      "unit": "Unit 4: Combine and aggregate data",
+      "q": "What are common table expressions used for, and what is the PySpark equivalent?",
+      "a": "CTEs break a complex query into named temporary result sets; in PySpark you chain DataFrame operations, with each variable holding an intermediate result."
+    },
+    {
+      "unit": "Unit 4: Combine and aggregate data",
+      "q": "Why specify the pivot values, such as Q1 through Q4, when pivoting data?",
+      "a": "Spark then does not have to scan the data first to discover the distinct values, which improves performance.\n\nExam tip: Nulls appear where a category has no data."
+    },
+    {
+      "unit": "Unit 5: Write and size Delta tables",
+      "q": "Which two write modes do Delta tables support, and when do you use each?",
+      "a": "overwrite replaces the entire table, for a full refresh; append adds new rows to the existing table, for incremental loads."
+    },
+    {
+      "unit": "Unit 5: Write and size Delta tables",
+      "q": "What should you use instead of overwrite mode when only specific rows need updating?",
+      "a": "A Delta MERGE operation."
+    },
+    {
+      "unit": "Unit 5: Write and size Delta tables",
+      "q": "At what point should you partition a Delta table?",
+      "a": "When the table exceeds 1 TB and queries frequently filter on the partition column; for tables under 1 TB, skip partitioning.\n\nExam tip: Target at least 1 GB per partition."
+    },
+    {
+      "unit": "Unit 5: Write and size Delta tables",
+      "q": "Why is a high-cardinality column such as customer ID a poor partition column?",
+      "a": "Over-partitioning creates too many small files; common partition columns are year, month, and region instead."
+    },
+    {
+      "unit": "Unit 5: Write and size Delta tables",
+      "q": "What individual file size should you target for the Parquet files behind a Delta table?",
+      "a": "Between 128 MB and 1 GB for most workloads."
+    },
+    {
+      "unit": "Unit 5: Write and size Delta tables",
+      "q": "Which Fabric feature consolidates small files during write operations, and is it on by default?",
+      "a": "Optimize Write, and yes, it is enabled by default."
+    },
+    {
+      "unit": "Unit 5: Write and size Delta tables",
+      "q": "What do the OPTIMIZE and VACUUM commands do on a Delta table?",
+      "a": "OPTIMIZE compacts fragmented small files into larger ones; VACUUM removes old, unreferenced files to reclaim storage."
+    },
+    {
+      "unit": "Unit 5: Write and size Delta tables",
+      "q": "What is V-Order, and what is its default state in new Fabric workspaces?",
+      "a": "A write-time Parquet optimization for read-heavy workloads. It is disabled by default and can be enabled at the session level."
+    }
+  ],
+  "quiz": [
+    {
+      "unit": "Unit 2: Describe notebooks in Fabric",
+      "type": "single_mcq",
+      "q": "You are a Fabric analytics engineer at a retail company. Your transformation notebook must query lakehouse Delta tables by table name alone, so the same Spark SQL runs in the development and production workspaces without editing paths. What should you do first?",
+      "options": [
+        "Add a parameters cell that stores the lakehouse path",
+        "Add the %%sql magic command to every cell",
+        "Pin the lakehouse as the notebook's default lakehouse",
+        "Run the notebook from a Data Factory notebook activity"
+      ],
+      "answer": 2,
+      "explain": "Why: Pinning a default lakehouse sets the Hive metastore context for Spark SQL, so tables resolve by name with no full path. Why not: A parameters cell only injects run-time values; %%sql just switches a cell's language; a pipeline activity orchestrates the run rather than resolving table names."
+    },
+    {
+      "unit": "Unit 2: Describe notebooks in Fabric",
+      "type": "single_mcq",
+      "q": "Your team must join four large sales tables, apply window functions for running totals, and encode custom business rules, with the resulting work kept under version control and code review. Which Fabric option should you choose?",
+      "options": [
+        "A Dataflow Gen2 built with Power Query",
+        "A Fabric notebook using Spark SQL and PySpark",
+        "A pipeline copy activity that moves the tables",
+        "A KQL database queried with KQL"
+      ],
+      "answer": 1,
+      "explain": "Why: Notebooks handle complex joins, window functions, and custom logic on large datasets with Spark, and support version control and code review. Why not: Dataflows Gen2 target simple to moderate visual transformations on smaller datasets; a copy activity moves data without transforming it; KQL databases serve real-time analytics."
+    },
+    {
+      "unit": "Unit 3: Shape and clean data",
+      "type": "single_mcq",
+      "q": "Retries in your nightly load left raw_sales with several rows per order_id that differ in their non-key columns. Analysts need exactly one row per order, the earliest by order_date. What should you use?",
+      "options": [
+        "ROW_NUMBER() over order_id ordered by order_date, keeping rn = 1",
+        "SELECT DISTINCT * across every column in the raw table",
+        "dropDuplicates() called with no column list at all",
+        "COALESCE applied to order_id to merge the extra rows"
+      ],
+      "answer": 0,
+      "explain": "Why: The rows differ outside the business key, so a ROW_NUMBER window partitioned by order_id and ordered by order_date keeps the earliest row per order. Why not: DISTINCT and an argument-free dropDuplicates remove only exactly identical rows; COALESCE substitutes null values and cannot deduplicate."
+    },
+    {
+      "unit": "Unit 3: Shape and clean data",
+      "type": "single_mcq",
+      "q": "In your sales table, region is null on some rows and discount is null on others. Reports must group every sales row by region, and discount calculations must not return null. What should you do?",
+      "options": [
+        "Drop the rows where region or discount is null",
+        "Cast region to string and discount to decimal",
+        "Add a conditional column that tiers each row by value",
+        "Replace the nulls with 'Unknown' and 0"
+      ],
+      "answer": 3,
+      "explain": "Why: COALESCE in Spark SQL, or fillna in PySpark, substitutes defaults such as 'Unknown' and 0, keeping every row and stopping nulls from propagating through calculations. Why not: Dropping rows loses sales; casting changes data types but leaves the nulls; a conditional tier column categorizes values rather than filling them."
+    },
+    {
+      "unit": "Unit 4: Combine and aggregate data",
+      "type": "single_mcq",
+      "q": "Analysts need every order row to keep its detail while also showing a sequence number and a running total of amount within each customer's order history. Which approach should you use?",
+      "options": [
+        "GROUP BY customer_id with SUM and COUNT aggregates",
+        "ROW_NUMBER() and SUM() over a window partitioned by customer_id",
+        "An inner join of the orders table back to itself",
+        "A pivot of the orders table by customer_id"
+      ],
+      "answer": 1,
+      "explain": "Why: Window functions partitioned by customer_id and ordered by order_date add a sequence and a running total while keeping all original rows. Why not: GROUP BY collapses the detail into one row per customer; a self-join does not produce ordered running values; a pivot reshapes rows into columns."
+    },
+    {
+      "unit": "Unit 4: Combine and aggregate data",
+      "type": "single_mcq",
+      "q": "You must reshape sales into one row per product with a column for each of the four quarters Q1 through Q4. The dataset is large and you want to avoid an extra pass over the data. What should you do?",
+      "options": [
+        "Pivot on quarter without listing the quarter values",
+        "Group by product and quarter, then sort the result",
+        "Pivot on quarter and list 'Q1', 'Q2', 'Q3', 'Q4' explicitly",
+        "Join the sales table to a quarter dimension table"
+      ],
+      "answer": 2,
+      "explain": "Why: Specifying the pivot values means Spark does not scan the data first to discover the distinct quarters, which improves performance. Why not: Pivoting without values forces that discovery scan; grouping and sorting leaves quarters in rows; a join adds columns from another table instead of reshaping rows."
+    },
+    {
+      "unit": "Unit 5: Write and size Delta tables",
+      "type": "single_mcq",
+      "q": "Your gold fact table holds about 200 GB in a Fabric lakehouse, and most queries filter on customer ID. A colleague proposes partitioning the Delta table by customer ID. What should you recommend?",
+      "options": [
+        "Partition by customer ID as proposed",
+        "Partition by customer ID and run VACUUM nightly",
+        "Partition by year and month instead of customer ID",
+        "Skip partitioning because the table is under 1 TB"
+      ],
+      "answer": 3,
+      "explain": "Why: Partitioning is recommended only when a table exceeds 1 TB; Spark and Delta handle smaller tables efficiently without it. Why not: Customer ID is high cardinality and creates too many small files, with or without VACUUM, which only removes unreferenced files; year and month partitions are still unnecessary here."
+    },
+    {
+      "unit": "Unit 5: Write and size Delta tables",
+      "type": "single_mcq",
+      "q": "A curated Delta table feeds interactive dashboards that are read far more often than they are written. The workspace is new and no Spark settings have been changed. What should you do to improve read performance?",
+      "options": [
+        "Enable V-Order at the session level before writing",
+        "Run VACUUM on the table after every write",
+        "Switch the write mode from overwrite to append",
+        "Disable Optimize Write for the Spark session"
+      ],
+      "answer": 0,
+      "explain": "Why: V-Order is a write-time Parquet optimization for read-heavy workloads and is disabled by default in new Fabric workspaces, so you enable it at the session level. Why not: VACUUM only reclaims storage from unreferenced files; write mode controls replace versus add; disabling Optimize Write reintroduces small files."
+    },
+    {
+      "unit": "Unit 2: Describe notebooks in Fabric",
+      "type": "multi_select",
+      "q": "Your transformation notebook must run nightly for different date ranges and environments, and retries and monitoring must be handled outside the notebook code. Which two capabilities should you use? (Choose two.)",
+      "options": [
+        "A parameters cell whose values the caller overrides",
+        "A notebook activity inside a Data Factory pipeline",
+        "Markdown cells that document the transformation logic",
+        "A separate copy of the notebook for each environment",
+        "The %%sql magic command added to every code cell"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: A parameters cell lets the caller inject date ranges and environment names, and a pipeline notebook activity supplies orchestration, retries, and monitoring. Why not: Markdown cells only document logic; a copy per environment duplicates code that parameters remove; %%sql only switches a cell's language."
+    },
+    {
+      "unit": "Unit 3: Shape and clean data",
+      "type": "multi_select",
+      "q": "Raw sales rows contain nulls in two columns: region, which reports group by, and customer_id, which is required to join to the customers table. You must keep as much valid sales data as possible. Which two actions should you take? (Choose two.)",
+      "options": [
+        "Replace null region values with 'Unknown'",
+        "Drop the rows where customer_id is null",
+        "Cast the region column to DECIMAL(10,2)",
+        "Replace null customer_id values with zero",
+        "Deduplicate the whole table on the region column"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: A missing region can be filled with 'Unknown' so grouping stays predictable, while a sales row without customer_id cannot be joined to customer data and is better removed. Why not: Casting a region string to decimal is invalid; a zero customer_id still matches nothing; deduplicating on region discards valid orders."
+    },
+    {
+      "unit": "Unit 4: Combine and aggregate data",
+      "type": "multi_select",
+      "q": "After grouping sales by region, you must return only the regions whose total sales exceed 10,000. Which two approaches produce that result? (Choose two.)",
+      "options": [
+        "A HAVING clause on SUM(amount) in Spark SQL",
+        "A .filter() on the aggregated column after .agg() in PySpark",
+        "A WHERE clause on SUM(amount) alongside GROUP BY",
+        "A window function partitioned by region",
+        "A pivot of amount by region"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: Spark SQL filters aggregated results with HAVING, and PySpark applies .filter() to the column produced by .agg(). Why not: WHERE cannot filter on an aggregate beside GROUP BY; a window function keeps every detail row instead of filtering groups; a pivot reshapes rows into columns."
+    },
+    {
+      "unit": "Unit 5: Write and size Delta tables",
+      "type": "multi_select",
+      "q": "Nightly append loads have fragmented a lakehouse Delta table into thousands of small Parquet files, and queries have slowed noticeably. Which two actions address the small files problem? (Choose two.)",
+      "options": [
+        "Run the OPTIMIZE command on the table",
+        "Keep Optimize Write enabled so writes consolidate files",
+        "Run VACUUM to remove unreferenced files",
+        "Partition the table by order ID",
+        "Switch every load to overwrite mode"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "Why: OPTIMIZE compacts existing small files, and Optimize Write, enabled by default in Fabric, consolidates files as they are written. Why not: VACUUM reclaims storage from unreferenced files without compacting; partitioning on a high-cardinality column creates more small files; overwrite mode replaces data rather than resizing files."
+    },
+    {
+      "unit": "Unit 3: Shape and clean data",
+      "type": "build_list",
+      "q": "You must derive a value_tier column from the raw_sales table in a notebook. Order the required steps.",
+      "options": [
+        "Add a line_total column from quantity and unit price",
+        "Read the raw_sales table into a DataFrame",
+        "Remove duplicate rows from the data",
+        "Derive value_tier from line_total with conditional logic"
+      ],
+      "answer": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "explain": "Why: You read the table before transforming it, deduplicate so later calculations are not inflated, compute line_total, and only then tier rows on that calculated column."
+    },
+    {
+      "unit": "Unit 4: Combine and aggregate data",
+      "type": "build_list",
+      "q": "You must write the top five sales months to a Delta table. Order the required steps.",
+      "options": [
+        "Rank the monthly totals with RANK() over total descending",
+        "Group sales by year and month to compute monthly totals",
+        "Save the filtered result as a Delta table in the lakehouse",
+        "Keep only the rows where sales_rank is 5 or less"
+      ],
+      "answer": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "explain": "Why: Monthly totals must exist before they can be ranked, the rank must exist before it can be filtered, and only the final filtered result set is written to the Delta table."
+    },
+    {
+      "unit": "Unit 4: Combine and aggregate data",
+      "type": "matching",
+      "q": "Match each Spark join type to the rows it returns.",
+      "options": [
+        "INNER -> Rows that match in both tables",
+        "LEFT -> All rows from the left table, with matches from the right",
+        "FULL OUTER -> All rows from both tables, with nulls where no match exists",
+        "CROSS -> Every combination of rows from both tables"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: INNER keeps only matching rows; LEFT keeps every left row; FULL OUTER keeps both sides and pads with nulls; CROSS produces every row combination."
+    },
+    {
+      "unit": "Unit 5: Write and size Delta tables",
+      "type": "matching",
+      "q": "Match each Delta table feature to what it provides.",
+      "options": [
+        "ACID transactions -> A write either fully succeeds or fully rolls back",
+        "Schema enforcement -> Writes with mismatched columns or types are rejected",
+        "V-Order -> Write-time Parquet optimization for read-heavy workloads",
+        "Optimize Write -> Small files are consolidated during write operations"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "Why: ACID transactions make writes all-or-nothing; schema enforcement rejects mismatched data; V-Order optimizes Parquet files for reads; Optimize Write consolidates small files as data is written."
+    }
+  ]
+}
