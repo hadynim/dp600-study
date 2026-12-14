@@ -6,52 +6,31 @@
   "modules": [
    {
     "id": "intro-end-to-end-analytics",
-    "title": "Introduction to end-to-end analytics using Microsoft Fabric"
+    "title": "Introduction to end-to-end analytics using Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/introduction-end-analytics-use-microsoft-fabric/"
    },
    {
     "id": "discover-onelake",
-    "title": "Discover and connect to data in OneLake"
+    "title": "Discover and connect to data in OneLake",
+    "url": "https://learn.microsoft.com/en-us/training/modules/discover-data-onelake/"
    },
    {
     "id": "lakehouses",
-    "title": "Get started with lakehouses in Microsoft Fabric"
+    "title": "Get started with lakehouses in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/get-started-lakehouses/"
    },
    {
     "id": "data-warehouses",
-    "title": "Get started with data warehouses in Microsoft Fabric"
+    "title": "Get started with data warehouses in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/get-started-data-warehouse/"
    },
    {
     "id": "real-time-intelligence",
-    "title": "Get started with Real-Time Intelligence in Microsoft Fabric"
+    "title": "Get started with Real-Time Intelligence in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/get-started-kusto-fabric/"
    }
-  ]
- },
- {
-  "id": "design-transform-data",
-  "title": "Design and transform analytics data in Microsoft Fabric",
-  "summary": "Pick data stores, model dimensions, and transform data.",
-  "modules": [
-   {
-    "id": "choose-data-stores",
-    "title": "Choose data stores in Microsoft Fabric"
-   },
-   {
-    "id": "dimensional-models",
-    "title": "Design dimensional models for analytics in Microsoft Fabric"
-   },
-   {
-    "id": "dataflows-gen2",
-    "title": "Transform data using Dataflows Gen2 in Microsoft Fabric"
-   },
-   {
-    "id": "notebooks",
-    "title": "Transform data using notebooks in Microsoft Fabric"
-   },
-   {
-    "id": "t-sql",
-    "title": "Transform data using T-SQL in Microsoft Fabric"
-   }
-  ]
+  ],
+  "url": "https://learn.microsoft.com/en-us/training/paths/explore-analytics-data-stores/"
  },
  {
   "id": "ingest-data",
@@ -60,21 +39,59 @@
   "modules": [
    {
     "id": "ingest-dataflows-gen2",
-    "title": "Ingest Data with Dataflows Gen2 in Microsoft Fabric"
+    "title": "Ingest Data with Dataflows Gen2 in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/use-dataflow-gen-2-fabric/"
    },
    {
     "id": "orchestrate-data-movement",
-    "title": "Orchestrate processes and data movement with Microsoft Fabric"
+    "title": "Orchestrate processes and data movement with Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/use-data-factory-pipelines-fabric/"
    },
    {
     "id": "apache-spark",
-    "title": "Use Apache Spark in Microsoft Fabric"
+    "title": "Use Apache Spark in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/use-apache-spark-work-files-lakehouse/"
    },
    {
     "id": "eventhouse-real-time",
-    "title": "Work with real-time data in an Eventhouse in Microsoft Fabric"
+    "title": "Work with real-time data in an Eventhouse in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/query-data-kql-database-microsoft-fabric/"
    }
-  ]
+  ],
+  "url": "https://learn.microsoft.com/en-us/training/paths/ingest-data-with-microsoft-fabric/"
+ },
+ {
+  "id": "design-transform-data",
+  "title": "Design and transform analytics data in Microsoft Fabric",
+  "summary": "Pick data stores, model dimensions, and transform data.",
+  "modules": [
+   {
+    "id": "choose-data-stores",
+    "title": "Choose data stores in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/choose-data-store-fabric/"
+   },
+   {
+    "id": "dimensional-models",
+    "title": "Design dimensional models for analytics in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-dimensional-models-fabric/"
+   },
+   {
+    "id": "dataflows-gen2",
+    "title": "Transform data using Dataflows Gen2 in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/fabric-transform-data-dataflows/"
+   },
+   {
+    "id": "notebooks",
+    "title": "Transform data using notebooks in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/fabric-transform-data-notebooks/"
+   },
+   {
+    "id": "t-sql",
+    "title": "Transform data using T-SQL in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/fabric-transform-data-tsql/"
+   }
+  ],
+  "url": "https://learn.microsoft.com/en-us/training/paths/design-transform-analytics-data/"
  },
  {
   "id": "semantic-models",
@@ -83,25 +100,31 @@
   "modules": [
    {
     "id": "dax-calculations",
-    "title": "Create DAX calculations in semantic models"
+    "title": "Create DAX calculations in semantic models",
+    "url": "https://learn.microsoft.com/en-us/training/modules/dax-power-bi-create-calculations/"
    },
    {
     "id": "models-for-scale",
-    "title": "Design semantic models for scale in Microsoft Fabric"
+    "title": "Design semantic models for scale in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-semantic-models-scale/"
    },
    {
     "id": "model-performance",
-    "title": "Optimize semantic model performance"
+    "title": "Optimize semantic model performance",
+    "url": "https://learn.microsoft.com/en-us/training/modules/optimize-semantic-model-performance/"
    },
    {
     "id": "model-security",
-    "title": "Enforce semantic model security"
+    "title": "Enforce semantic model security",
+    "url": "https://learn.microsoft.com/en-us/training/modules/enforce-semantic-model-security/"
    },
    {
     "id": "model-lifecycle",
-    "title": "Manage the semantic model development lifecycle"
+    "title": "Manage the semantic model development lifecycle",
+    "url": "https://learn.microsoft.com/en-us/training/modules/manage-semantic-model-lifecycle/"
    }
-  ]
+  ],
+  "url": "https://learn.microsoft.com/en-us/training/paths/design-manage-semantic-models-fabric/"
  },
  {
   "id": "ai-ready-data",
@@ -110,17 +133,21 @@
   "modules": [
    {
     "id": "semantic-layer-ai",
-    "title": "Prepare semantic models for AI in Power BI and Microsoft Fabric"
+    "title": "Prepare semantic models for AI in Power BI and Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/fabric-prepare-semantic-layer/"
    },
    {
     "id": "fabric-iq-fundamentals",
-    "title": "Understand Microsoft Fabric IQ fundamentals"
+    "title": "Understand Microsoft Fabric IQ fundamentals",
+    "url": "https://learn.microsoft.com/en-us/training/modules/understand-fabric-iq-fundamentals/"
    },
    {
     "id": "fabric-iq-ontology",
-    "title": "Create an ontology with Fabric IQ"
+    "title": "Create an ontology with Fabric IQ",
+    "url": "https://learn.microsoft.com/en-us/training/modules/create-ontology-with-fabric-iq/"
    }
-  ]
+  ],
+  "url": "https://learn.microsoft.com/en-us/training/paths/prepare-ai-ready-analytics-data/"
  },
  {
   "id": "secure-govern",
@@ -129,16 +156,20 @@
   "modules": [
    {
     "id": "secure-data-access",
-    "title": "Secure data access in Microsoft Fabric"
+    "title": "Secure data access in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/secure-data-access-in-fabric/"
    },
    {
     "id": "secure-warehouse",
-    "title": "Secure a Microsoft Fabric data warehouse"
+    "title": "Secure a Microsoft Fabric data warehouse",
+    "url": "https://learn.microsoft.com/en-us/training/modules/secure-data-warehouse-in-microsoft-fabric/"
    },
    {
     "id": "govern-analytics-data",
-    "title": "Govern analytics data in Microsoft Fabric"
+    "title": "Govern analytics data in Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/training/modules/fabric-govern-analytics-data/"
    }
-  ]
+  ],
+  "url": "https://learn.microsoft.com/en-us/training/paths/secure-govern-analytics-data/"
  }
 ]

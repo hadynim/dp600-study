@@ -66,8 +66,10 @@ function home(L,P,S){
 
 function pathView(p){
   const g=el('div','grid');
-  p.modules.forEach((m,k)=>{const a=rise(link(`#/module/${m.id}`,'tile'+(isDone(m.id)?' done':'')),k);a.append(el('h2','',m.title));g.append(a)});
-  page(backBtn('#/','Back to learning paths'),el('h1','',p.title),g);
+  p.modules.forEach((m,k)=>{const c=rise(el('div','tile'+(isDone(m.id)?' done':'')),k),a=el('div','actions');
+    a.append(link(`#/module/${m.id}`,'btn small','Study'));if(m.url)a.append(extBtn(m.url,'Microsoft Learn','btn small ghost'));
+    c.append(el('span','tag',`Module ${k+1}`),el('h2','',m.title),a);g.append(c)});
+  page(backBtn('#/','Back to learning paths'),el('h1','',p.title),...(p.url?[topActs(extBtn(p.url,'Open the path on Microsoft Learn'))]:[]),g);
 }
 
 const prog=(n,t)=>{const pr=el('div','prog'),ps=el('span');ps.style.width=`${t?n/t*100:0}%`;pr.append(ps);return pr};
@@ -168,7 +170,7 @@ function moduleView(p,m,d){
   const paint=()=>{const v=isDone(m.id);dn.className=v?'btn':'btn ghost';dn.textContent=v?'Done \u2713':'Mark as done'};
   dn.onclick=()=>{setDone(m.id,!isDone(m.id));paint()};paint();
   const a=el('div','actions');a.style.justifyContent='flex-start';a.append(dn);
-  page(backBtn(`#/path/${p.id}`,`Back to ${p.title}`),el('h1','',m.title),g,...(d?.quiz?.length&&d?.flashcards?.length?[a]:[]));
+  page(backBtn(`#/path/${p.id}`,`Back to ${p.title}`),el('h1','',m.title),...(m.url?[topActs(extBtn(m.url,'Open the module on Microsoft Learn'))]:[]),g,...(d?.quiz?.length&&d?.flashcards?.length?[a]:[]));
 }
 
 function flashView(m,cards){
