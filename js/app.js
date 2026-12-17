@@ -47,21 +47,29 @@ async function route(){
 }
 
 function home(L,P,S){
+  const secs=[],every=ids=>!!ids.length&&ids.every(isDone);
+  PATHS.forEach(p=>{const ids=p.modules.map(m=>m.id);secs.push({title:p.title,href:`#/path/${p.id}`,ids,units:ids.map(isDone)})});
+  if(L){const ids=L.flatMap(x=>x.items).map(i=>i.id);secs.push({title:'Hands-on labs',href:'#/labs',ids,units:ids.map(isDone)})}
+  if(P)secs.push({title:'Daily bonus tasks',href:'#/plan',ids:P.flatMap(d=>d.sections.flatMap(s=>s.items)).map(i=>i.id),
+    units:P.map(d=>every(d.sections.flatMap(s=>s.items).map(i=>i.id)))});
+  secs.push({title:'Exam Practice Questions',href:'#/practice',ids:PRACTICE.map(x=>x.id),units:PRACTICE.map(x=>isDone(x.id))});
+  if(S)secs.push({title:'Pluralsight',href:'#/ps',ids:[...S.courses.flatMap(c=>c.items),...PS_PRACTICE].map(x=>x.id),
+    units:[...S.courses.map(c=>every(c.items.map(i=>i.id))),...PS_PRACTICE.map(x=>isDone(x.id))]});
   const g=el('div','grid');
-  PATHS.forEach((p,k)=>{const n=p.modules.filter(m=>isDone(m.id)).length;
-    const a=rise(link(`#/path/${p.id}`,'tile'),k),pr=el('div','prog'),ps=el('span');
-    ps.style.width=`${n/p.modules.length*100}%`;pr.append(ps);
-    a.append(el('h2','',p.title),pr);g.append(a)});
-  if(L){const all=L.flatMap(x=>x.items),a=rise(link('#/labs','tile'),PATHS.length);
-    a.append(el('h2','','Hands-on labs'),prog(all.filter(x=>isDone(x.id)).length,all.length));g.append(a)}
-  if(P){const all=P.flatMap(d=>d.sections.flatMap(s=>s.items)),a=rise(link('#/plan','tile'),PATHS.length+1);
-    a.append(el('h2','','Daily bonus tasks'),prog(all.filter(x=>isDone(x.id)).length,all.length));g.append(a)}
-  {const a=rise(link('#/practice','tile'),PATHS.length+2);
-    a.append(el('h2','','Exam Practice Questions'),prog(PRACTICE.filter(x=>isDone(x.id)).length,PRACTICE.length));g.append(a)}
-  if(S){const all=[...S.courses.flatMap(c=>c.items),...PS_PRACTICE],a=rise(link('#/ps','tile'),PATHS.length+3);
-    a.append(el('h2','','Pluralsight'),prog(all.filter(x=>isDone(x.id)).length,all.length));g.append(a)}
+  secs.forEach((s,k)=>{const a=rise(link(s.href,'tile'),k);
+    a.append(el('h2','',s.title),prog(s.ids.filter(isDone).length,s.ids.length));g.append(a)});
   const ext=link(EXAM_PAGE,'','Open the exam page on Microsoft Learn');ext.target='_blank';ext.rel='noopener';
-  page(el('h1','','DP-600 learning paths'),el('p','muted','Choose a learning path, then a module.'),ext,g);
+  page(el('h1','','DP-600 learning paths'),el('p','muted','Choose a learning path, then a module.'),ext,summary(secs),g);
+}
+
+function summary(secs){
+  const done=secs.reduce((a,s)=>a+s.units.filter(Boolean).length,0),total=secs.reduce((a,s)=>a+s.units.length,0);
+  const c=el('div','tile summary'),hd=el('div','shead'),st=el('div','stats');
+  hd.append(el('h2','','Overall progress'),el('span','tag',`${done} of ${total} done \u00B7 ${total-done} left`));
+  secs.forEach(s=>{const n=s.units.filter(Boolean).length,t=s.units.length,a=link(s.href,'stat'+(t&&n===t?' full':''));
+    a.append(el('span','k',s.title),el('span','v',`${n}/${t}`),prog(n,t),el('span','rest',t-n?`${t-n} left`:'Complete \u2713'));
+    st.append(a)});
+  c.append(hd,prog(done,total),st);return rise(c);
 }
 
 function pathView(p){
