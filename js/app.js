@@ -24,6 +24,9 @@ async function route(){
   try{if(!PATHS.length)PATHS=await load('data/paths.json')}
   catch{page(el('p','',"Couldn't load data/paths.json. Serve the folder over http (for example: python -m http.server) instead of opening the file directly."));return}
   if(pg==='practice')return practiceView();
+  if(pg==='bank'){const B=await load('data/exams.json').catch(()=>null);
+    if(!B){page(backBtn('#/practice','Back'),el('h1','','Question bank 2'),el('p','muted',"Couldn't load data/exams.json."));return}
+    const e=B.exams.find(x=>x.id===id);return e?quizView(e.title,'#/bank',e.questions):bankView(B)}
   if(pg==='ps'){const S=await load('data/pluralsight.json').catch(()=>null);
     if(!S){page(backBtn('#/','Back'),el('h1','','Pluralsight'),el('p','muted',"Couldn't load data/pluralsight.json."));return}
     if(id==='practice')return psPracticeView(S);
@@ -199,7 +202,18 @@ function psPracticeView(S){
 }
 
 function practiceView(){
-  page(backBtn('#/','Back to learning paths'),el('h1','','Exam Practice Questions'),el('p','muted','Work through the bank in 3-day cycles. Each day covers one third of the 111 questions.'),topActs(extBtn(BANK,'Questions bank')),dayGrid(PRACTICE));
+  page(backBtn('#/','Back to learning paths'),el('h1','','Exam Practice Questions'),el('p','muted','Work through the bank in 3-day cycles. Each day covers one third of the 111 questions.'),
+    topActs(extBtn(BANK,'Question bank 1'),link('#/bank','btn ghost','Question bank 2')),dayGrid(PRACTICE));
+}
+
+function bankView(B){
+  const g=el('div','grid');
+  B.exams.forEach((e,k)=>{const a=rise(link(`#/bank/${e.id}`,'tile'),k),acts=el('div','actions');
+    acts.append(el('span','btn small','Start exam'));
+    a.append(el('span','tag',`Exam ${k+1}`),el('h2','',e.title),el('p','muted',`${e.questions.length} questions`),acts);
+    g.append(a)});
+  page(backBtn('#/practice','Back to exam practice questions'),el('h1','',B.title),
+    el('p','muted','Two 50-question exams with answers and explanations.'),g);
 }
 
 function moduleView(p,m,d){

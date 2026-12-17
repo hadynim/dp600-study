@@ -1,0 +1,1303 @@
+{
+ "title": "Question bank 2",
+ "exams": [
+  {
+   "id": "exam-1",
+   "title": "Exam 1",
+   "questions": [
+    {
+     "type": "single_mcq",
+     "q": "You have a Fabric tenant that contains a workspace that's assigned to a Fabric capacity. You need to create a solution that gives developers the option to publish custom Direct Lake semantic models using third-party tools. What should you do?",
+     "options": [
+      "In the Capacity settings, set the XMLA endpoint to Read Write.",
+      "Enable users to create items from the tenant settings.",
+      "Enable users to edit data models in the Power BI service from the tenant settings.",
+      "In the Tenant settings, set 'Allow XMLA Endpoints' and 'Analyze in Excel with on-premises semantic models' to Enabled.",
+      "In the Tenant settings, enable 'Publish to Web.'"
+     ],
+     "answer": 0,
+     "explain": "To use third-party tools in conjunction with the Microsoft Fabric environment, you have to enable the XMLA endpoint."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You're creating a semantic model in Microsoft Power BI Desktop, and you've developed changes to a semantic model in the TMDL format. Which file format should you use for the Power BI Desktop file?",
+     "options": [
+      ".pbip",
+      ".pbit",
+      ".pbix",
+      ".pbids"
+     ],
+     "answer": 1,
+     "explain": "The only format from the Power BI formats that supports the TMDL language format is Power BI Template (.pbit)."
+    },
+    {
+     "type": "multi_select",
+     "q": "In a Fabric Warehouse, you have a table named FactSales that has one billion rows. You run: CREATE TABLE mirror.FactSales AS CLONE OF dbo.FactSales; Select the statement or statements that are true.",
+     "options": [
+      "A replica of dbo.FactSales is created in the mirror schema by copying the metadata only.",
+      "Additional schema changes to dbo.FactSales will also apply to mirror.FactSales.",
+      "Additional data changes to dbo.FactSales will not apply to mirror.FactSales."
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explain": "Cloning a table by creating a metadata copy of an existing table does not alter the table and the underlying data structures. When data in the new cloned table is updated, inserted or deleted, the engine creates a new set of files to support that specific table, and the changes only apply to dbo.FactSales."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You have a lakehouse in Fabric that contains a table. This table is currently unpartitioned, and you plan to implement partitioning by a specific column by using a Copy activity from a pipeline. What do you need to do first?",
+     "options": [
+      "In the Destination tab, select the partition column.",
+      "In the Destination tab, set Mode to Append.",
+      "In the Destination tab, set Mode to Overwrite.",
+      "In the Source tab, select 'Enable partition discovery.'"
+     ],
+     "answer": 2,
+     "explain": "When you're working with tables in a lakehouse that don't have any partitions, the first thing you need to do is overwrite the table. This creates the new file structures you need for the underlying filesystem in a way that supports the partitioning implementation."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You're planning to implement the ingestion of a CSV file from an Azure Storage account. The implementation must support the Power Query (M) language and be executable from a pipeline. Which activity should you choose?",
+     "options": [
+      "Script",
+      "Dataflow",
+      "Notebook",
+      "Copy data"
+     ],
+     "answer": 1,
+     "explain": "The only activity from the list that supports the Power Query (M) language is the dataflow."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Workspace1 contains Lakehouse1 with a table named dbo.ClientCases. Workspace2 contains Lakehouse2 with a table named dbo.Clients. You need to write queries that reference both tables in the same SQL query, without making additional copies of the tables. What should you use?",
+     "options": [
+      "A shortcut",
+      "A view",
+      "A dataflow",
+      "A managed table"
+     ],
+     "answer": 0,
+     "explain": "To create a link to an existing table from a lakehouse, you must use a shortcut. The shortcut is merely a pointer to the data, which enables you to write queries against it and use it like any normal table. The shortcut does not copy data between the lakehouses."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You're working with Dataflow Gen2 to implement a solution designed to make sure the system ignores the spaces in the values when performing a join between two tables. What should you do?",
+     "options": [
+      "Use a lookup table.",
+      "Use fuzzy matching.",
+      "Use fuzzy grouping.",
+      "Use a reference table."
+     ],
+     "answer": 1,
+     "explain": "In the join operation from Dataflow Gen2, you can automatically skip the spaces in the join by using a fuzzy-matching method."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You're working in Dataflow Gen2, and you want to merge two queries into one. You need to ensure that the query returns all the rows that are present in both tables. Which type of join should you use?",
+     "options": [
+      "LEFT OUTER JOIN",
+      "LEFT ANTI JOIN",
+      "RIGHT OUTER JOIN",
+      "FULL OUTER JOIN",
+      "INNER JOIN"
+     ],
+     "answer": 3,
+     "explain": "When working with joins in any data platform, the way to get all the rows from both tables is to use the FULL OUTER JOIN."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A KQL database has a table DeviceLogs with 25 columns and 10 billion rows. Column c1 contains identifiers 1 to 15, equally distributed. You change 'DeviceLogs | project c1, c2, c3 | where c1 == 1' to 'DeviceLogs | where c1 == 1 | project c1, c2, c3'. How will the execution time be impacted?",
+     "options": [
+      "The execution time will not change.",
+      "The execution time will be shorter.",
+      "The query will fail.",
+      "The execution time will be longer."
+     ],
+     "answer": 1,
+     "explain": "When working with the Kusto Query Language (KQL), you must help the engine perform as well as it can. This change makes execution faster, as it helps the engine filter earlier in the stage of execution."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Model1 contains a single table named Orders with Order Date, Product Name and Quantity. A report page has a slicer for Product Name and a clustered column chart showing Quantity by Order Date. You need to let users choose between Quantity by Product Name and Quantity by Order Date in the chart, minimizing development effort. What should you do?",
+     "options": [
+      "Create a measure.",
+      "Create a field parameter.",
+      "Create a dynamic format string.",
+      "Create a calculation group."
+     ],
+     "answer": 1,
+     "explain": "Creating a field parameter is the easiest way to let users select between measures or columns in a report. You select the measures or columns you want to give to the end user, and Power BI creates the list for you and the new measure to use."
+    },
+    {
+     "type": "single_mcq",
+     "q": "User1 has the viewer role for a workspace containing Warehouse1. User1 must be able to share the warehouse with other users, following least privilege. Which permission should you assign?",
+     "options": [
+      "The member role in the workspace",
+      "The admin role in the workspace",
+      "The contributor role in the workspace",
+      "The db_owner role in the warehouse"
+     ],
+     "answer": 0,
+     "explain": "Of the four workspace roles, the member role gives the user the ability to share items from the workspace with other people."
+    },
+    {
+     "type": "multi_select",
+     "q": "Workspace1 contains a lakehouse and a user named User1. You need to ensure User1 can read all the data in the lakehouse but not any other items or data from the workspace. Which two actions should you perform?",
+     "options": [
+      "Share the lakehouse by using item permissions.",
+      "Select 'Read all Apache Spark data.'",
+      "Add User1 to the viewer role.",
+      "Add User1 to the contributor role.",
+      "Add User1 to the member role."
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "Item sharing avoids having to give access to the whole workspace. Share the lakehouse by using item permissions, and make sure the user can read the underlying data by using 'Read all Apache Spark data.'"
+    },
+    {
+     "type": "single_mcq",
+     "q": "Your task is to connect a Fabric workspace to a GitHub repository. What information do you need?",
+     "options": [
+      "A PAT and the URL for the repository",
+      "A SAS token and the branch name for the repository",
+      "An access key and the branch name for the repository",
+      "An access key and the URL for the repository"
+     ],
+     "answer": 0,
+     "explain": "When working with GitHub in Microsoft Fabric, you need a personal access token (PAT) and the URL for the repository. The PAT is created from the GitHub portal, and the URL is the full https string to the repository."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A workspace has a warehouse with dbo.FactSalesSmall and a lakehouse with a Delta table dbo.FactSalesConsolidated. Copy the data from dbo.FactSalesSmall to dbo.FactSalesConsolidated using a low-code solution. What should you do?",
+     "options": [
+      "Use a notebook to read the data from Table1 and insert the data into Table2.",
+      "Use a Dataflow Gen2 to read the data from FactSalesSmall and insert the data into FactSalesConsolidated.",
+      "Use a stored procedure to read the data from FactSalesConsolidated and insert the data into FactSalesSmall.",
+      "Use a notebook to read the data from FactSalesConsolidated and insert the data into FactSalesSmall."
+     ],
+     "answer": 1,
+     "explain": "The low-code solution from Microsoft Fabric for moving data is Dataflow Gen2. This is the only way to implement full UI data movement between a source and a destination."
+    },
+    {
+     "type": "multi_select",
+     "q": "In a Fabric workspace, you have a Dataflow Gen2 with complex business logic implemented. You need to persist the output to a lakehouse in the workspace. What two options do you have to configure the destination?",
+     "options": [
+      "Configure the default destination.",
+      "Configure the destination for the current flow.",
+      "Configure the destination as a new step in the flow pane.",
+      "Configure the destination using a notebook.",
+      "Configure the destination using a pipeline."
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "Dataflow Gen2 gives you two options for creating destinations: either create a default destination or create a destination for the current flow of data."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A workspace has several reports and a semantic model containing information about a future acquisition. You must make sure data from the items does not fall into the wrong hands, and future items in the workspace must inherit the settings. What should you do?",
+     "options": [
+      "Plan a configuration of tags.",
+      "Plan a configuration of sensitivity labels.",
+      "Plan a configuration of endorsement.",
+      "Split the report and semantic model into two workspaces."
+     ],
+     "answer": 1,
+     "explain": "Sensitivity labels let you make sure that a specific item and its downstream items are locked for (re)sharing. This implements a good governance practice for a solution in Fabric."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A solution needs a central data store frequently accessed for T-SQL and Spark queries. Engineers need semi-structured and unstructured data, and the store must support row-level security for T-SQL queries. Which type of data store is most appropriate?",
+     "options": [
+      "A data lake",
+      "An external Hive metastore",
+      "A warehouse",
+      "A lakehouse"
+     ],
+     "answer": 3,
+     "explain": "When working with both semi-structured and structured data, the best option in Microsoft Fabric is a lakehouse. It can handle both data structures, and it supports the T-SQL and Spark languages that you need to manipulate the data."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You're creating a report visual that displays a customer's average satisfaction score over the past 12 months. The data needs to update as soon as the source data changes and be as fast as possible. Which storage mode should you configure?",
+     "options": [
+      "DirectQuery",
+      "Direct Lake",
+      "Import",
+      "Live Connect"
+     ],
+     "answer": 1,
+     "explain": "You have two options for live updates of data in a semantic model: DirectQuery and Direct Lake. Direct Lake also makes live queries, but it uses the much faster logic from a mix of the xVelocity engine and the OneLake capabilities."
+    },
+    {
+     "type": "single_mcq",
+     "q": "An analytics team needs to implement row-level security (RLS) on a table in a semantic model to restrict data visibility based on the user accessing the report. Which DAX function is most often used to define RLS rules?",
+     "options": [
+      "FILTER",
+      "LOOKUPVALUE",
+      "USERPRINCIPALNAME",
+      "CALCULATE"
+     ],
+     "answer": 2,
+     "explain": "When you're implementing RLS in a semantic model, the USERPRINCIPALNAME function returns the current user's email, which you can then use for filtering in the report."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A Fabric data warehouse contains Stage.Customers, which receives incremental updates from a CRM system. You need a T-SQL query that returns the single most recent update for each customer. Which T-SQL function should you use?",
+     "options": [
+      "ROW_NUMBER",
+      "RANK",
+      "DENSE_RANK",
+      "GROUP BY"
+     ],
+     "answer": 0,
+     "explain": "You can use the ROW_NUMBER function in conjunction with the OVER (... PARTITION BY ...) window function to efficiently retrieve the latest row from a subset of data based on a specific order and bucket creation."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A data analyst needs to create and share semantic models with other data analysts within a Fabric workspace. The analyst needs full control over the models and reports and must use the least-privilege approach. Which workspace role provides the necessary permissions?",
+     "options": [
+      "Administrator",
+      "Member",
+      "Viewer",
+      "Contributor"
+     ],
+     "answer": 1,
+     "explain": "Of the four workspace roles, the member role gives access to all the reports and models in the workspace while adhering to the least-privilege approach."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Which of the following describes the purpose of a calculation group in a semantic model?",
+     "options": [
+      "To perform row-level security (RLS) by grouping users into roles",
+      "To create a composite model by grouping tables from different sources",
+      "To group multiple measures and apply a common calculation modifier to them",
+      "To create new columns in a table based on a single DAX expression"
+     ],
+     "answer": 2,
+     "explain": "Calculation groups are DAX methods that can apply reusable calculations against a set of measures (or all of them) from a semantic model."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A lakehouse table contains sales data, but some records have NULL values in the CustomerID column. What is the most effective low-code way to identify and resolve these missing values?",
+     "options": [
+      "Create a T-SQL view that filters out the NULL values.",
+      "Use a Python notebook to fill the NULL values with a default value.",
+      "Configure incremental refresh on the semantic model to ignore the bad data.",
+      "Use the data profiling tools in a Dataflow Gen2 to check column quality and fill in missing values."
+     ],
+     "answer": 3,
+     "explain": "You have two options for working with data quality of any table in Microsoft Fabric: the notebook and PySpark approach, and the data profiling option from a Dataflow Gen2. Here, you must select the low-code option, which is Dataflow Gen2."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Which of the following is the primary purpose of a deployment pipeline in Microsoft Fabric?",
+     "options": [
+      "To monitor the performance of report visuals and queries",
+      "To schedule a data refresh for a semantic model",
+      "To manage the continuous integration and continuous deployment (CI/CD) of analytics solutions",
+      "To create a copy of a workspace for backup purposes"
+     ],
+     "answer": 2,
+     "explain": "Deployment pipelines are built-in tools that support the process of CI/CD between workspaces and promote some or all of the items from development through test to production."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A data model will be used by various reports and must be easy to navigate and understand for business users. Which schema design is most appropriate?",
+     "options": [
+      "A snowflake schema",
+      "A flat schema",
+      "A star schema",
+      "A normalized schema"
+     ],
+     "answer": 2,
+     "explain": "Using a star schema is the optimal way to implement a semantic model."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You're creating a DAX measure that needs to calculate the total sales for the previous year, based on the user's selected date. Which DAX function is the most efficient and recommended for this time intelligence calculation?",
+     "options": [
+      "CALCULATE",
+      "TOTALYTD",
+      "PREVIOUSYEAR",
+      "DATEADD"
+     ],
+     "answer": 2,
+     "explain": "The PREVIOUSYEAR function gives you out-of-the-box functionality to move the calendar filter back to previous years."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A data analyst wants a measure that calculates total sales for the same period in the previous year, respecting any time filters the user applies. Which DAX should they use?",
+     "options": [
+      "CALCULATE(SUM('Sales'[SalesAmount]), SAMEPERIODLASTYEAR('Date'[Date]))",
+      "SAMEPERIODLASTYEAR(SUM('Sales'[SalesAmount]))",
+      "CALCULATE(SUM('Sales'[SalesAmount]), DATESYTD(DATEADD('Date'[Date], -1, YEAR)))",
+      "CALCULATE(TOTALYTD(SUM('Sales'[SalesAmount]), SAMEPERIODLASTYEAR('Date'[Date])))"
+     ],
+     "answer": 0,
+     "explain": "Here, we need to move the window of dates to the previous year and also respect the user's current filter context. To do that, we must use the SAMEPERIODLASTYEAR function."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A source table contains a column named Price with some empty string values that need to be replaced with 0. The engineer wants a low-code solution they can easily integrate into a data pipeline. What is the most appropriate action?",
+     "options": [
+      "Write a Spark notebook with PySpark to read the data and replace the values.",
+      "Add a dataflow to the data pipeline and use its transformation capabilities to replace the empty strings.",
+      "Use a T-SQL query with an UPDATE statement to replace the empty strings.",
+      "Use a COPY INTO command to load the data and handle the transformation."
+     ],
+     "answer": 1,
+     "explain": "You use a dataflow to implement a low-code data movement in Microsoft Fabric with the ability to transform the data on the fly."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A new semantic model must handle a very large dataset from a Fabric data warehouse and provide fast interactive performance for aggregations and queries. The warehouse refreshes nightly, so data freshness is not a major concern. Which storage mode should you choose?",
+     "options": [
+      "Import",
+      "DirectQuery",
+      "Direct Lake",
+      "Live Connect"
+     ],
+     "answer": 0,
+     "explain": "The Import mode enables the data analyst to schedule the import of data to the model. The data is updated once a day and data freshness is not a major concern, so Import mode is the way to go."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A team uses a single workspace named Analytics for development and testing. They need to transition to a Production workspace and ensure business users can deploy semantic models and reports from Analytics to Production in a controlled manner. Which tool should they use?",
+     "options": [
+      "A data pipeline",
+      "Git integration",
+      "A deployment pipeline",
+      "A notebook"
+     ],
+     "answer": 2,
+     "explain": "Using the built-in deployment pipelines fulfills the requirements. The deployment pipeline enables end users to deploy all or some of the items using an easy, approachable UI."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A dimensional model contains a Sales fact table and several dimension tables, including Supplier and Customer. To improve query performance and simplify the model, you want to combine the Supplier and Customer dimension tables into a single table. Which is the most appropriate way?",
+     "options": [
+      "Denormalize the data by creating a single, wide table that combines data from all dimension tables into the Sales fact table.",
+      "Create a conformed dimension by combining the tables and ensuring all columns are in a single, well-defined table.",
+      "Create a role-playing dimension by aliasing one of the tables.",
+      "Create a new view in the data warehouse by joining the Supplier and Customer tables."
+     ],
+     "answer": 2,
+     "explain": "The role-playing option in a semantic model can use the same table for more than one relationship between dimensions and facts. The downside is that only one relationship can be active, and you must implement the measures for the inactive one with the USERELATIONSHIP function."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A team must create a measure that calculates the number of days since the last order for each customer. They want a step-by-step approach to data transformation that is easy to debug. Which tool is best?",
+     "options": [
+      "A data pipeline with a lookup activity",
+      "A T-SQL script in the SQL query editor",
+      "A Dataflow Gen2 using Power Query",
+      "A Spark notebook with PySpark"
+     ],
+     "answer": 2,
+     "explain": "The dataflow option is the only one you can use to implement the requirement as a step-by-step solution for each transformation in the flow, with the step pane on the right-hand side and easy debugging using the mouse and the formula bar."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A user who has access to only one specific product category must only see the sales data for that category, following least privilege. Which is the most appropriate action?",
+     "options": [
+      "Create a new semantic model for each product category with a filtered Sales table.",
+      "Implement object-level security (OLS) on the Sales fact table.",
+      "Implement row-level security (RLS) on the Sales fact table to filter the rows.",
+      "Implement column-level security (CLS) on the Sales fact table to hide the SalesAmount column."
+     ],
+     "answer": 2,
+     "explain": "To ensure a forced filter on specific rows in a semantic model, use RLS. This forces a defined filter that cannot be changed by the end user."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A data engineer decides to use a MERGE statement to make the data loading process as efficient as possible. What's the primary purpose of a MERGE statement in this scenario?",
+     "options": [
+      "To join two or more tables together to produce a single results set",
+      "To perform a bulk load of new data from a single source file",
+      "To combine INSERT, UPDATE, and DELETE operations into a single statement",
+      "To create a new table from the results of a query"
+     ],
+     "answer": 2,
+     "explain": "The MERGE approach for data loading combines the INSERT, UPDATE, and DELETE operations into one statement."
+    },
+    {
+     "type": "single_mcq",
+     "q": "To make DAX code more readable and easier to debug, you want to store the results of an intermediate calculation in a temporary variable. Which DAX keyword should you use?",
+     "options": [
+      "VAR",
+      "SET",
+      "DEFINE",
+      "LET"
+     ],
+     "answer": 0,
+     "explain": "When working with DAX, you can create new internal variables by using VAR. This makes the code more readable and lets you reuse the variables with just one declaration of the DAX logic."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A dimensional model contains a fact table with measures such as SalesAmount and a Product dimension table with attributes like ProductCategory. Which best describes the relationship between the fact and dimension tables?",
+     "options": [
+      "The fact table contains the measures, and the dimension table contains the primary keys.",
+      "Both the fact table and the dimension table contain measures and attributes.",
+      "The fact table contains the primary keys, and the dimension table contains the measures.",
+      "The fact table contains the foreign keys and measures, and the dimension table contains the attributes and a primary key."
+     ],
+     "answer": 3,
+     "explain": "The fact table has foreign keys to one or more dimension tables. A foreign key is the pointer and identifier of the row from which the attributes can be collected in the dimension table. The dimension table contains both the primary key and the attributes."
+    },
+    {
+     "type": "single_mcq",
+     "q": "An analyst needs to apply simple transformations in a Fabric data warehouse, such as changing a column's data type, renaming columns, and removing duplicates, using a low-code approach that is easy to repeat. What is the most appropriate tool?",
+     "options": [
+      "A SQL notebook with Python code",
+      "A SQL query in the SQL query editor",
+      "The visual query editor in the Fabric data warehouse",
+      "A data pipeline with a copy activity"
+     ],
+     "answer": 2,
+     "explain": "The visual query editor gives you a UI approach to manipulating data. Behind the scenes the query is actually a Power Query that is translated into T-SQL when you save the query as a view in the warehouse."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A data engineer wants to enforce a rule that rejects any rows where the value in the ProductID column is NULL. Where can the engineer enforce this data quality rule?",
+     "options": [
+      "In the data source's properties",
+      "In a SQL WHERE clause in the target table",
+      "In the data destination's schema",
+      "In a data quality feature within Dataflow Gen2"
+     ],
+     "answer": 3,
+     "explain": "Within the Dataflow Gen2 item, we have the data quality option of controlling and viewing the metrics behind each column. We can also remove any rows that contain a NULL value by right-clicking columns and filtering the data."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A large semantic model has a Sales fact table partitioned by month. The team wants to keep the last three years of data and only refresh the current and previous month's data. Which two parameters must be configured?",
+     "options": [
+      "DateFrom and DateTo",
+      "RangeStart and RangeEnd",
+      "DateTimeFrom and DateTimeTo",
+      "RefreshInterval and HistoricalPeriod"
+     ],
+     "answer": 1,
+     "explain": "When working with incremental refresh on a semantic model in import mode, you must declare the RangeStart and RangeEnd parameters. These are locked names that the semantic model uses to read the data from the source."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A data analyst needs a DAX measure that calculates the sales for the previous month, respecting any filters on the Date table. Which DAX function should they use?",
+     "options": [
+      "SAMEPERIODLASTYEAR",
+      "PREVIOUSMONTH",
+      "TOTALMTD",
+      "DATEADD"
+     ],
+     "answer": 1,
+     "explain": "The PREVIOUSMONTH function enables the DAX measure to respect the current filters applied to the date table, and it helps with the movement of the window in which data is displayed."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A large dataset is split across a lakehouse and an external Azure SQL database. The analyst needs a semantic model that can query both sources directly without importing the data. Which feature should they use?",
+     "options": [
+      "A live connection",
+      "Import mode",
+      "DirectQuery mode",
+      "A composite model"
+     ],
+     "answer": 3,
+     "explain": "Only with a composite model can a developer and an analyst make use of two (or more) sources for a single table in the model."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A warehouse table contains sensitive financial data, including a Salary column. A specific group of users can see the table but must not see the Salary column. Which security measure should be implemented?",
+     "options": [
+      "Dynamic row-level security",
+      "Column-level security (CLS)",
+      "Object-level security (OLS)",
+      "Row-level security (RLS)"
+     ],
+     "answer": 1,
+     "explain": "The CLS option lets us force access or no access to specific columns in the model. This approach is feasible even though it's not available in out-of-the-box tools."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A team needs to analyze streaming log data from an application. The logs are high volume and semi-structured, and they require quick, ad hoc queries. Which is the most suitable approach in Microsoft Fabric?",
+     "options": [
+      "Ingesting the data into a data warehouse and querying it with T-SQL",
+      "Ingesting the data into a lakehouse and querying it with T-SQL",
+      "Ingesting the data into a KQL database and querying it with KQL",
+      "Storing the data in a Data Lake and querying it with a Spark notebook"
+     ],
+     "answer": 2,
+     "explain": "You can analyze log data and streaming data with the eventhouse, a KQL database, and the KQL language. The only services in Microsoft Fabric that can handle both semi-structured and structured streaming data are the KQL database and KQL."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A central data store is frequently accessed for T-SQL and Spark queries. Engineers need access to semi-structured and unstructured data, and the store must support row-level security for T-SQL queries. Which type of data store is most appropriate?",
+     "options": [
+      "A data lake",
+      "A lakehouse",
+      "A warehouse",
+      "A KQL database"
+     ],
+     "answer": 1,
+     "explain": "Spark queries are performed in a lakehouse for both semi-structured and structured data. This also lets you use both T-SQL and Spark queries. You implement RLS in the database for T-SQL through the SQL analytics endpoint."
+    },
+    {
+     "type": "multi_select",
+     "q": "Workspace1 contains Lakehouse1. Only members of GroupA may access sensitive columns, using built-in Fabric governance features and least privilege. Which two actions should you perform?",
+     "options": [
+      "Apply a sensitivity label to the sensitive columns in Lakehouse1.",
+      "Configure row-level security in Lakehouse1.",
+      "Configure column-level security in Lakehouse1.",
+      "Endorse Lakehouse1 as trusted content.",
+      "Use workspace-level access controls to restrict GroupA."
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explain": "Applying a sensitivity label and configuring column-level security meets the security requirements. You must implement column-level security in the SQL analytics endpoint as DENY SELECT or GRANT SELECT in a T-SQL statement with the needed columns."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You need to deploy updated semantic model changes to production using code-based CI/CD from a third-party tool. What should you do?",
+     "options": [
+      "Configure version control for Workspace1.",
+      "Deploy the semantic model using the XMLA endpoint.",
+      "Create a deployment pipeline between development and production.",
+      "Publish Model1 directly from Power BI Service.",
+      "Use .pbids files in the workspace."
+     ],
+     "answer": 1,
+     "explain": "When using a code-based CI/CD implementation from a third-party provider, you need to enable the XMLA endpoint. This enables a connection from a third-party tool to the semantic model, where XMLA commands can be executed."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You have data coming from multiple sources and need a Fabric storage method that supports both querying and file-based transformations. Which storage option should you choose?",
+     "options": [
+      "A lakehouse",
+      "A warehouse",
+      "An eventhouse",
+      "An SQL database"
+     ],
+     "answer": 0,
+     "explain": "The only file-based transformation in Microsoft Fabric is done through a lakehouse, which uses the underlying OneLake Delta Parquet storage format to store data for each table."
+    },
+    {
+     "type": "multi_select",
+     "q": "You want to analyze and query data using Fabric KQL and DAX. Which two capabilities should you ensure are supported?",
+     "options": [
+      "Semantic models supporting DAX",
+      "Lakehouse queries using SQL",
+      "Eventhouse queries using KQL",
+      "Dataflows supporting DAX",
+      "Warehouses supporting KQL"
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explain": "The semantic model is the only service that can use the DAX language to query the data. The eventhouse and the KQL database are the only services in Microsoft Fabric that use the KQL language."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You need to ingest real-time streaming data into your analytics solution while integrating with OneLake. Which component should you use?",
+     "options": [
+      "A lakehouse",
+      "A warehouse",
+      "An eventhouse",
+      "A dataflow",
+      "A semantic model"
+     ],
+     "answer": 2,
+     "explain": "The only service in Microsoft Fabric that handles real-time streaming data out of the box is the eventhouse with the underlying KQL database."
+    },
+    {
+     "type": "multi_select",
+     "q": "You're building a semantic model and want to support dynamic formatting and calculation flexibility. Which two features should you implement?",
+     "options": [
+      "Calculation groups",
+      "Dynamic format strings",
+      "Field parameters",
+      "Star schema relationships",
+      "Incremental refreshes"
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explain": "Inside calculation groups you can define specific format strings for each measure and the selected element from the calculation group. Field parameters enable the end user to select specific elements in a list of measures or dimension attributes."
+    }
+   ]
+  },
+  {
+   "id": "exam-2",
+   "title": "Exam 2",
+   "questions": [
+    {
+     "type": "single_mcq",
+     "q": "A lakehouse table named SalesTransactions contains millions of rows with TransactionDate, CustomerID and Amount. You need to create a view that filters out transactions with NULL amount values and calculates the total amount per customer per month. How should you complete the T-SQL statement?",
+     "options": [
+      "Use SELECT INTO with a HAVING statement to create the summary table.",
+      "Create a VIEW that uses a WHERE statement and GROUP BY.",
+      "Create a PROCEDURE that uses GROUP BY to return the results set.",
+      "Use MERGE with PARTITION BY to combine rows into a single dataset."
+     ],
+     "answer": 1,
+     "explain": "We use a VIEW because it lets us save a query we can reuse anytime without creating a new table. The WHERE clause removes transactions where the amount is NULL, and GROUP BY calculates the total per customer per month."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A data engineer needs to join Orders and Products in a lakehouse. Orders contains ProductID; Products contains ProductID and Category. What type of join should be used to include all orders, even if the product category is missing?",
+     "options": [
+      "An INNER JOIN",
+      "A LEFT OUTER JOIN",
+      "A RIGHT JOIN",
+      "A FULL OUTER JOIN"
+     ],
+     "answer": 1,
+     "explain": "The LEFT JOIN keeps every row from the left table (Orders) and fills in NULLs for missing matches from the right table (Products)."
+    },
+    {
+     "type": "multi_select",
+     "q": "You're designing a Dataflow Gen2 that ingests data from a CSV file and transforms it into a dimensional model. During transformation, you need to remove duplicate rows and ensure column types are consistent. Which two transformation steps should you apply?",
+     "options": [
+      "Remove duplicates from the source table.",
+      "Change column data types to match the dimensional model.",
+      "Merge queries by using fuzzy matching to enrich product names.",
+      "Fill missing values in numeric columns with zeros.",
+      "Trim leading and trailing spaces from text columns."
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "Removing duplicate rows ensures data integrity, and changing column types guarantees that the data matches the dimensional model for consistent analysis."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A pipeline ingests data from an external SQL database into a lakehouse. The Price column contains empty strings and NULL values. You want to replace the empty strings with 0 using a low-code solution, without affecting the NULL values. What should you use?",
+     "options": [
+      "A Spark notebook with PySpark",
+      "A Dataflow Gen2 transformation",
+      "A stored procedure in the warehouse",
+      "A T-SQL UPDATE statement in the pipeline"
+     ],
+     "answer": 1,
+     "explain": "A Dataflow Gen2 transformation provides a low-code, visual way to clean and transform data. It keeps the source data untouched while ensuring the ingested data is clean and ready for analysis."
+    },
+    {
+     "type": "multi_select",
+     "q": "A Dataflow Gen2 ingests product data from a CSV file with inconsistent formatting, including leading and trailing spaces in product names and numeric columns imported as text. You need to clean the data before loading it into a lakehouse. What two things should you do?",
+     "options": [
+      "Remove duplicates from the source table.",
+      "Trim leading and trailing spaces from text columns.",
+      "Fill missing values in numeric columns with zeros.",
+      "Merge queries using fuzzy matching.",
+      "Change column data types to match the dimensional model."
+     ],
+     "answer": [
+      1,
+      4
+     ],
+     "explain": "Trimming spaces fixes inconsistent text formatting so product names are standardized. Changing column types ensures numeric columns imported as text are converted to the correct type to match the dimensional model."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You're working with a KQL database that contains a table named MeterReadings. You need to calculate the difference in reading values between each row and its previous row, grouped by area. Which KQL function should you use?",
+     "options": [
+      "prev()",
+      "row_rank_min()",
+      "summarize()",
+      "window_session()"
+     ],
+     "answer": 0,
+     "explain": "The prev() function lets you access the value from the previous row within a specified partition, which in this case is grouped by area."
+    },
+    {
+     "type": "multi_select",
+     "q": "The TaxiTrips lakehouse table includes TaxiCompany and tripDistance. You want the top three taxi companies by total miles traveled, including ties. Which T-SQL statements do you need to calculate the total miles per company before limiting the results?",
+     "options": [
+      "TOP (3)",
+      "FETCH NEXT 3 ROWS ONLY",
+      "ORDER BY SUM(tripDistance) DESC",
+      "GROUP BY TaxiCompany"
+     ],
+     "answer": [
+      2,
+      3
+     ],
+     "explain": "GROUP BY TaxiCompany aggregates the trip distances for each taxi company, and ORDER BY SUM(tripDistance) DESC sorts the companies by total miles in descending order so we can identify the top performers."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A lakehouse table named ProductSales includes ProductID, SaleDate and Revenue. You need a view that returns the total revenue per product for the current year only. Which T-SQL clause should you use to filter the data?",
+     "options": [
+      "HAVING YEAR(SaleDate) = YEAR(GETDATE())",
+      "WHERE YEAR(SaleDate) = YEAR(GETDATE())",
+      "GROUP BY YEAR(SaleDate)",
+      "FILTER BY CURRENT_YEAR"
+     ],
+     "answer": 1,
+     "explain": "You use a WHERE clause to filter rows before aggregation. WHERE YEAR(SaleDate) = YEAR(GETDATE()) selects only sales that occurred in the current year."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A Fabric warehouse contains CustomerTransactions. You need a T-SQL statement that returns the total transaction amount per customer for the current year. Which combination of clauses should you use?",
+     "options": [
+      "GROUP BY CustomerID, WHERE YEAR(TransactionDate) = YEAR(GETDATE())",
+      "GROUP BY YEAR(TransactionDate), HAVING SUM(Amount) > 0",
+      "ORDER BY CustomerID, TOP (100)",
+      "PARTITION BY CustomerID, ROW_NUMBER()"
+     ],
+     "answer": 0,
+     "explain": "You use WHERE to filter rows to the current year, then GROUP BY CustomerID to calculate the total transaction amount per customer. This ensures the aggregation is done only on relevant rows."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You need a report showing the number of orders per region, including regions with no orders. The Orders table has OrderID, Region and OrderDate; the Regions table contains all possible regions. Which combination of clauses should you use?",
+     "options": [
+      "SELECT Region, COUNT(OrderID) FROM Orders GROUP BY Region",
+      "SELECT r.Region, COUNT(o.OrderID) AS OrderCount FROM Regions r LEFT JOIN Orders o ON r.Region = o.Region GROUP BY r.Region",
+      "SELECT Region FROM Orders WHERE OrderDate IS NOT NULL",
+      "SELECT DISTINCT Region FROM Orders"
+     ],
+     "answer": 1,
+     "explain": "A LEFT JOIN from Regions to Orders ensures all regions are included, even those with no orders. COUNT(o.OrderID) returns 0 for regions without any matching orders."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A KQL table named EnergyReadings contains Area, Timestamp and Energy. You need to calculate the difference in energy usage between each row and the previous row, separately for each area, sorted by timestamp. Which KQL statement should you use?",
+     "options": [
+      "extend Delta = Energy - prev(Energy) by Area",
+      "summarize Delta = sum(Energy) - sum(prev(Energy)) by Area",
+      "sort by Timestamp desc",
+      "project Area, Energy, Delta"
+     ],
+     "answer": 0,
+     "explain": "extend Delta = Energy - prev(Energy) by Area calculates the difference between each row and the previous row separately for each area, sorted by timestamp."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A lakehouse table named SalesData contains ProductID, SaleDate and Revenue. You need a reusable transformation that calculates monthly revenue per product and stores the results in a new table. Which Fabric item should you use for minimal code and easy scheduling?",
+     "options": [
+      "A Dataflow Gen2",
+      "A Spark notebook",
+      "A SQL stored procedure",
+      "A Copy activity in a pipeline"
+     ],
+     "answer": 0,
+     "explain": "A Dataflow Gen2 provides a low-code, visual way to transform data, aggregate revenue per product per month, and load the result into a new table. It's also reusable and easy to schedule in Fabric."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A data pipeline must load raw data, perform cleansing and transformation, then populate the dimensional model. Which Fabric item or items let you guarantee this sequence across different tasks?",
+     "options": [
+      "A Dataflow Gen2 with multiple transformations",
+      "Spark notebooks chained manually",
+      "A pipeline with activity dependencies",
+      "Dataflow triggers"
+     ],
+     "answer": 2,
+     "explain": "A pipeline with activity dependencies ensures each step runs in the correct order, and each task only starts after the previous one is finished."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You create a pipeline to ingest CSV files from Azure Storage. You need to add an activity that copies data into Lakehouse1 and supports Power Query M transformations. Which type of activity should you add?",
+     "options": [
+      "A Copy data",
+      "A script",
+      "A Dataflow Gen2",
+      "A notebook",
+      "A stored procedure"
+     ],
+     "answer": 2,
+     "explain": "A Dataflow Gen2 can copy data from sources like CSV files into a lakehouse and also apply Power Query M transformations during the process, making it suitable for both ingestion and cleaning in a single low-code activity."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You want to simplify time intelligence calculations such as year-to-date, previous-month and quarter comparisons across multiple measures. What is the best option without too many additional steps?",
+     "options": [
+      "Calculation groups",
+      "Field parameters",
+      "Composite models",
+      "Dynamic format strings",
+      "Aggregation tables"
+     ],
+     "answer": 0,
+     "explain": "Calculation groups allow us to define reusable logic for operations like year-to-date, previous month and quarter comparisons and apply it across multiple measures, reducing repetition and improving maintainability."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A dimensional model includes a fact table with measures such as SalesAmount and a Product dimension table with attributes like ProductCategory. Which statement best describes the relationship between the fact and dimension tables?",
+     "options": [
+      "The fact table contains primary keys and measures; the dimension table contains attributes.",
+      "The fact table contains foreign keys and measures; the dimension table contains attributes and a primary key.",
+      "Both tables contain measures and attributes.",
+      "The dimension table contains foreign keys; the fact table contains attributes.",
+      "The fact table contains calculated columns; the dimension table contains hierarchies."
+     ],
+     "answer": 1,
+     "explain": "In a dimensional model, the fact table stores numeric measures and foreign keys that link to dimension tables. The dimension table stores descriptive attributes and a primary key that matches the foreign keys in the fact table."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You need a data transformation solution optimized for performance, maintainability and reuse across multiple pipelines. Which approach should you follow?",
+     "options": [
+      "Using default settings and relying on automatic optimization",
+      "Applying best practices for transformation logic and modular design",
+      "Avoiding advanced features to keep the model simple",
+      "Focusing only on visual design and ignoring backend configuration",
+      "Using notebooks for all transformation logic, regardless of complexity"
+     ],
+     "answer": 1,
+     "explain": "Best practices and modular design make the solution performant, maintainable and reusable. Modular design breaks complex transformations into smaller, reusable components."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A semantic model for a retail company includes a Sales fact table and Date, Product and Store dimension tables. You want the model to be easy to navigate and perform well in Power BI. Which schema design should you use?",
+     "options": [
+      "Snowflake",
+      "Star",
+      "Flat",
+      "Hybrid",
+      "Normalized"
+     ],
+     "answer": 1,
+     "explain": "A star schema organizes the model with a central fact table connected directly to dimension tables. This design is intuitive and performs well because queries can access dimension attributes without multiple joins."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You're developing a semantic model that includes both Import and DirectQuery tables. You need to combine them in a single report while maintaining performance and flexibility. Which approach is best?",
+     "options": [
+      "Using a composite model",
+      "Using dual storage mode with an aggregation table",
+      "Using a calculation group",
+      "Using a field parameter",
+      "Using dual storage mode"
+     ],
+     "answer": 0,
+     "explain": "A composite model allows you to combine Import and DirectQuery tables in a single Power BI model, leveraging fast in-memory queries for imported data while still querying live data for DirectQuery tables."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You want report authors to dynamically switch among different dimensions (for example Region, Product, Customer) in visuals. Which feature should you implement?",
+     "options": [
+      "Calculation groups",
+      "Field parameters",
+      "Composite models",
+      "Dynamic format strings",
+      "Role-playing dimensions"
+     ],
+     "answer": 1,
+     "explain": "Field parameters allow report authors to dynamically switch between different dimensions in visuals without changing the underlying model."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A semantic model will be reused in multiple reports. You want to ensure consistent logic, centralized maintenance and no duplication. Which approach should you use?",
+     "options": [
+      "Creating a separate semantic model for each report",
+      "Using a single shared semantic model",
+      "Duplicating the model and customizing it per report",
+      "Deploying the model separately for each report",
+      "Using composite models with DirectQuery"
+     ],
+     "answer": 1,
+     "explain": "A single shared semantic model ensures consistent logic across reports, allows centralized maintenance and avoids duplicating calculations or tables."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A financial reporting model includes multiple measures, some with specific formatting such as currency or percentage. You want consistent formatting across all measures without duplicating measures or changing each one manually. What would you apply?",
+     "options": [
+      "Calculation groups",
+      "Dynamic format strings",
+      "Field parameters",
+      "Composite models",
+      "Aggregation tables"
+     ],
+     "answer": 1,
+     "explain": "Dynamic format strings allow you to apply consistent formatting across multiple measures without duplicating them or manually changing each one."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You need a measure that calculates the total sales for the same period in the previous year, respecting any filters applied in the report. Which DAX expression should you use?",
+     "options": [
+      "CALCULATE(SUM(Sales[Amount]), PREVIOUSYEAR(Date[Date]))",
+      "SAMEPERIODLASTYEAR(SUM(Sales[Amount]))",
+      "TOTALYTD(Sales[Amount], Date[Date])",
+      "CALCULATE(SUM(Sales[Amount]), SAMEPERIODLASTYEAR(Date[Date]))",
+      "DATEADD(Date[Date], -1, YEAR)"
+     ],
+     "answer": 3,
+     "explain": "This measure calculates total sales for the same period last year and keeps any filters applied in the report. CALCULATE applies the filter, and SAMEPERIODLASTYEAR moves the dates to the previous year."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A semantic model includes a Customer dimension table and a Sales fact table. Users with access to only one customer must only see the sales data for that customer. Which kind of security should you implement?",
+     "options": [
+      "Object-level security (OLS)",
+      "Row-level security (RLS)",
+      "Column-level security (CLS)",
+      "Calculation groups",
+      "Composite models"
+     ],
+     "answer": 1,
+     "explain": "RLS restricts access to specific rows in a table based on user permissions, providing row-by-row access control while allowing users to interact with the model normally for the data they are allowed to see."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You're designing a semantic model that includes both Import and DirectQuery tables. You want users to query both sources in the same report while maintaining performance. What should you use?",
+     "options": [
+      "A composite model and dual storage mode",
+      "Calculation groups and Import mode",
+      "Field parameters and Direct Lake",
+      "Aggregation tables and DirectQuery",
+      "A composite model and dynamic format strings"
+     ],
+     "answer": 0,
+     "explain": "A composite model allows you to combine Import and DirectQuery tables in the same model. Dual storage mode lets some tables use Import for fast in-memory queries while others use DirectQuery for live data."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Users must be able to analyze sales by fiscal year, fiscal quarter and fiscal month, and the fiscal calendar does not align with the calendar year. What should you do?",
+     "options": [
+      "Use a calculation group to define fiscal periods.",
+      "Create a custom fiscal calendar table and relate it to the fact table.",
+      "Use built-in time intelligence functions with the calendar table.",
+      "Add fiscal columns directly to the Sales table.",
+      "Use a calculation group with YTD, QTD and MTD to simulate fiscal periods."
+     ],
+     "answer": 1,
+     "explain": "A custom fiscal calendar table allows you to define fiscal year, quarter and month according to the company's fiscal calendar. By relating it to the Sales fact table, users can analyze sales by fiscal periods correctly."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A logistics model includes a Shipments fact table and Date, Customer and Carrier dimension tables. You want intuitive navigation and fast performance in Power BI. Which design principle should you apply?",
+     "options": [
+      "Use a snowflake schema to normalize all dimensions.",
+      "Use a star schema with clear relationships and surrogate keys.",
+      "Flatten all tables into a single wide table.",
+      "Use composite models with DirectQuery for all dimensions.",
+      "Create calculated columns in the fact table for all dimension attributes."
+     ],
+     "answer": 1,
+     "explain": "A star schema links a central fact table directly to dimension tables using surrogate keys. This provides intuitive navigation for report authors and fast query performance."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You want to ensure that relationships are stable and not affected by changes in business keys. What should you use to define relationships?",
+     "options": [
+      "Natural keys",
+      "Composite keys",
+      "Surrogate keys",
+      "Foreign keys in the fact table",
+      "Role-playing dimensions"
+     ],
+     "answer": 2,
+     "explain": "Surrogate keys are unique identifiers used in dimension tables. Using them keeps links between the fact table and dimension table stable, even if business keys from source systems change over time."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Users need to analyze sales by multiple date types, such as order date, ship date and invoice date. Which modeling approach is best practice?",
+     "options": [
+      "Role-playing dimensions",
+      "Duplicating the Date table for each date type",
+      "Using calculation groups to switch between date types",
+      "Using field parameters to select the date type in visuals",
+      "Using a composite model to combine multiple date tables"
+     ],
+     "answer": 0,
+     "explain": "Role-playing dimensions allow a single Date table to serve multiple purposes by creating separate relationships from the fact table for each role. This avoids duplicating tables and keeps the model efficient."
+    },
+    {
+     "type": "multi_select",
+     "q": "You're creating a semantic model for nontechnical users in many departments. It must be intuitive, easy to navigate and support consistent terminology. Which three design principles should you apply?",
+     "options": [
+      "Use friendly names for tables and columns.",
+      "Hide unused columns and tables.",
+      "Use technical naming conventions for consistency.",
+      "Create hierarchies for common drill paths.",
+      "Avoid relationships to simplify the model."
+     ],
+     "answer": [
+      0,
+      1,
+      3
+     ],
+     "explain": "Friendly names make terminology understandable and consistent. Hiding unused columns and tables reduces clutter. Hierarchies support natural drill-down paths and improve usability in reports."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You want to allow users to drill down from year to quarter to month in visuals. What should you implement?",
+     "options": [
+      "Field parameters",
+      "Calculation groups",
+      "Hierarchies",
+      "Composite models",
+      "Aggregation tables"
+     ],
+     "answer": 2,
+     "explain": "Implementing hierarchies in the Date dimension allows users to easily drill down from year to quarter to month in visuals."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You're optimizing a semantic model with a large Sales fact table used in multiple reports that must support fast performance for aggregations and filters. Which storage mode should you choose to maximize performance?",
+     "options": [
+      "DirectQuery",
+      "Import",
+      "Dual",
+      "Direct Lake",
+      "Live Connection"
+     ],
+     "answer": 1,
+     "explain": "Import mode loads the data into Power BI's in-memory engine to provide fast performance for aggregations, filters and visuals. This is ideal for large fact tables used across multiple reports."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A semantic model includes a large dataset refreshed daily. You want to reduce refresh time and improve performance by only refreshing recent data. What should you implement?",
+     "options": [
+      "Composite mode",
+      "Incremental refresh",
+      "Aggregation tables",
+      "Dual storage mode",
+      "Partitioning the fact table manually"
+     ],
+     "answer": 1,
+     "explain": "Incremental refresh updates only recent or changed data instead of refreshing the entire dataset, which reduces refresh time and improves performance for large tables."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Reports query a large Sales fact table frequently. You want fast performance for user queries, but the dataset is too large to load entirely into memory. Which storage mode is most suitable?",
+     "options": [
+      "Import",
+      "DirectQuery",
+      "Dual",
+      "Composite",
+      "Live Connection"
+     ],
+     "answer": 1,
+     "explain": "DirectQuery keeps the data in the source system and queries it on demand, allowing users to work with very large datasets without loading everything into memory."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Reports only need to display data from the last two years, but historical data must be retained. You want to reduce refresh time and limit processing to recent data. What would you implement?",
+     "options": [
+      "Aggregation tables",
+      "Incremental refresh",
+      "Calculation groups",
+      "Field parameters",
+      "Creation of a separate table for the last two years"
+     ],
+     "answer": 1,
+     "explain": "Incremental refresh allows you to refresh only the most recent data while keeping historical data intact, reducing refresh time and processing load without losing historical records."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A report that uses several complex DAX measures is slow to load and interact with. Which tool provided in Power BI should you use to identify which visuals or measures are causing performance issues?",
+     "options": [
+      "INFO.VIEW",
+      "The performance analyzer",
+      "Tabular Editor",
+      "Query Diagnostics",
+      "The SQL profiler"
+     ],
+     "answer": 1,
+     "explain": "The performance analyzer measures the performance of each visual and DAX measure in a report. It breaks down time spent querying data, rendering visuals and displaying results."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You're designing a semantic model that uses Direct Lake mode and want users to query large datasets with low latency without preloading data into memory. Which benefit does Direct Lake provide?",
+     "options": [
+      "Real-time streaming",
+      "Query folding",
+      "Direct access to Parquet files in OneLake",
+      "Automatic aggregation",
+      "Built-in incremental refresh"
+     ],
+     "answer": 2,
+     "explain": "Direct Lake lets Power BI read large datasets directly from Parquet files in OneLake without loading everything into memory, making queries fast and efficient even for very big tables."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You're configuring incremental refresh so that only the current and previous month are refreshed, while keeping three years of historical data. Which two parameters must you configure?",
+     "options": [
+      "DateFrom and DateTo",
+      "RangeStart and RangeEnd",
+      "RefreshWindow and RetentionPeriod",
+      "PartitionStart and PartitionEnd",
+      "HistoricalStart and HistoricalEnd"
+     ],
+     "answer": 1,
+     "explain": "RangeStart and RangeEnd define the filter on the Date column used by incremental refresh. Power BI uses these parameters to determine which rows to refresh while keeping historical data intact."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You're optimizing a semantic model with a large Sales fact table and multiple dimension tables. You want to reduce memory usage and improve query performance. Which strategy should you apply?",
+     "options": [
+      "Using Import mode for all tables",
+      "Removing unused columns from the model",
+      "Creating calculated columns for all measures",
+      "Using DirectQuery for dimensions",
+      "Reducing column cardinality to improve compression"
+     ],
+     "answer": 1,
+     "explain": "Removing unused columns reduces the size of the model and improves query performance because Power BI stores less data in memory."
+    },
+    {
+     "type": "multi_select",
+     "q": "A semantic model includes multiple calculated columns. Report performance is poor and refresh times are long. Which two actions should you consider?",
+     "options": [
+      "Replacing calculated columns with measures",
+      "Using Direct Lake mode for all tables",
+      "Removing unused columns from the model",
+      "Switching to Import mode",
+      "Using field parameters to reduce model size"
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explain": "Replacing calculated columns with measures reduces memory usage because measures are calculated on the fly rather than stored. Removing unused columns reduces model size, improving both query performance and refresh times."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You're configuring incremental refresh for a model with a TransactionDate column. Only the last 60 days should be refreshed, and historical data retained for 3 years. Which configuration should you apply?",
+     "options": [
+      "RangeStart = Today - 60 days, RangeEnd = Today.",
+      "Refresh policy: Keep data for 3 years, refresh the last 60 days.",
+      "Partition by year and month.",
+      "Use DirectQuery for recent data.",
+      "Use a composite model with Import and DirectQuery."
+     ],
+     "answer": 1,
+     "explain": "The refresh policy lets you define how much historical data to retain and which recent data to refresh. Keeping 3 years of history and refreshing the last 60 days preserves historical data while reducing refresh time."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A semantic model must be deployed across development, test and production environments, and all model changes must be versioned and tracked over time. Which approach should you use?",
+     "options": [
+      "Saving the semantic model as a .pbix file and manually uploading it to each workspace",
+      "Storing the semantic model in .pbip format and connecting it to Git for version control",
+      "Exporting the model as a .pbit template and sharing it with developers",
+      "Configuring deployment pipelines without source control",
+      "Publishing directly from Power BI Desktop to the production workspace"
+     ],
+     "answer": 1,
+     "explain": "Saving the model in .pbip format and connecting it to Git allows the team to track changes, manage versions and collaborate across environments, supporting proper source control and reproducibility."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You're managing a Fabric workspace with multiple developers and want semantic models and reports deployed consistently across development, test and production. What should you use?",
+     "options": [
+      "GitHub integration",
+      "Deployment pipelines",
+      "Workspace cloning",
+      "Manual export and import",
+      "Power BI apps"
+     ],
+     "answer": 1,
+     "explain": "Deployment pipelines let you promote semantic models and reports from development to test to production in a controlled, consistent way, reducing the risk of errors."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You want to reuse a semantic model across multiple reports in a shared workspace and ensure updates to the model are reflected automatically. Which approach should you use?",
+     "options": [
+      "Duplicating the model in each report",
+      "Using shared semantic models",
+      "Exporting the model as .pbids",
+      "Using field parameters to switch models",
+      "Creating a composite model for each report"
+     ],
+     "answer": 1,
+     "explain": "Shared semantic models allow multiple reports to connect to a single model, so any updates to the model are automatically reflected in all reports."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You're preparing a semantic model for deployment and want it to be modular, version controlled and compatible with external tools. Which file format should you use?",
+     "options": [
+      ".pbix",
+      ".pbip",
+      ".pbids",
+      ".xlsx"
+     ],
+     "answer": 1,
+     "explain": "The .pbip format is designed for modular, version-controlled semantic models. It can be stored in Git or other source control systems and is compatible with external tools for development and deployment."
+    },
+    {
+     "type": "single_mcq",
+     "q": "To guide report authors and ensure only trusted models are used in production dashboards, you need to highlight which models are certified. Which governance feature should you apply?",
+     "options": [
+      "Sensitivity labels",
+      "Endorsements",
+      "Workspace-level permission",
+      "Deployment pipelines",
+      "Git integration"
+     ],
+     "answer": 1,
+     "explain": "Endorsements allow you to mark semantic models as certified or promoted, which signals to report authors which models are trusted and recommended for production dashboards."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A semantic model contains sensitive financial information, including salary and bonus data. The data must be properly classified and protected, even when exported to Excel or accessed outside Power BI. Which governance feature should you apply?",
+     "options": [
+      "Sensitivity labels",
+      "Endorsement",
+      "Workspace-level permission",
+      "Deployment pipelines",
+      "Git integration"
+     ],
+     "answer": 0,
+     "explain": "Sensitivity labels classify and protect sensitive data. They travel with the data even when exported to Excel or accessed outside Power BI, ensuring compliance and security."
+    },
+    {
+     "type": "multi_select",
+     "q": "You want to automate the deployment of semantic models and reports from development to production and apply environment-specific rules during deployment. Which two features should you use?",
+     "options": [
+      "Deployment pipelines",
+      "Git integration",
+      "Workspace cloning",
+      "Parameter rules",
+      "Sensitivity labels"
+     ],
+     "answer": [
+      0,
+      3
+     ],
+     "explain": "Deployment pipelines provide a structured way to move content between environments. Parameter rules allow you to apply environment-specific settings, such as connection strings and data sources, during deployment."
+    },
+    {
+     "type": "multi_select",
+     "q": "A workspace requires that all changes to models be versioned and tracked over time, and that content be automatically deployed across development, test and production environments. What do you need to configure?",
+     "options": [
+      "Deployment pipelines",
+      "Git integration",
+      "Workspace cloning",
+      "Parameter rules",
+      "Sensitivity labels"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "Git integration lets the team track all changes, maintain version history and collaborate, so every update is stored and auditable. Deployment pipelines enable automatic promotion of content across environments consistently."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A semantic model contains a Sales fact table and a Customers dimension table. Sales managers must only see data for the region they are assigned to, based on their login identity. Which security feature should you implement?",
+     "options": [
+      "Column-level security (CLS)",
+      "Row-level security (RLS)",
+      "Object-level security (OLS)",
+      "Sensitivity labels",
+      "Workspace permissions"
+     ],
+     "answer": 1,
+     "explain": "RLS restricts access to data based on user identity, allowing sales managers to see only the rows relevant to their assigned region. It works dynamically with login credentials."
+    }
+   ]
+  }
+ ]
+}
