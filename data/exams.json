@@ -15,8 +15,8 @@
       "In the Tenant settings, set 'Allow XMLA Endpoints' and 'Analyze in Excel with on-premises semantic models' to Enabled.",
       "In the Tenant settings, enable 'Publish to Web.'"
      ],
-     "answer": 0,
-     "explain": "To use third-party tools in conjunction with the Microsoft Fabric environment, you have to enable the XMLA endpoint."
+     "answer": 3,
+     "explain": "The XMLA endpoint is enabled in the tenant settings, not the capacity settings. Turning on 'Allow XMLA Endpoints and Analyze in Excel with on-premises semantic models' is what lets third-party tools connect to and publish semantic models. Note: the printed answer key gives the capacity-settings option; this is corrected."
     },
     {
      "type": "single_mcq",
@@ -27,8 +27,8 @@
       ".pbix",
       ".pbids"
      ],
-     "answer": 1,
-     "explain": "The only format from the Power BI formats that supports the TMDL language format is Power BI Template (.pbit)."
+     "answer": 0,
+     "explain": "TMDL is the plain-text format used inside the Power BI Project (.pbip) folder, which is what makes a model work with source control and external tools. A .pbit is a binary template and does not expose TMDL. Note: the printed answer key gives .pbit; this is corrected."
     },
     {
      "type": "multi_select",
@@ -386,8 +386,8 @@
       "Create a role-playing dimension by aliasing one of the tables.",
       "Create a new view in the data warehouse by joining the Supplier and Customer tables."
      ],
-     "answer": 2,
-     "explain": "The role-playing option in a semantic model can use the same table for more than one relationship between dimensions and facts. The downside is that only one relationship can be active, and you must implement the measures for the inactive one with the USERELATIONSHIP function."
+     "answer": 1,
+     "explain": "Only this option actually merges the two dimensions into one well-defined table. A role-playing dimension reuses a single table for several roles, such as order date and ship date, which is a different pattern and does not combine two different dimensions. Note: the printed answer key gives role-playing; this is corrected. Strictly, a conformed dimension is one shared across fact tables, but this question's wording makes it the closest fit."
     },
     {
      "type": "single_mcq",

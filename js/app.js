@@ -26,7 +26,10 @@ async function route(){
   if(pg==='practice')return practiceView();
   if(pg==='bank'){const B=await load('data/exams.json').catch(()=>null);
     if(!B){page(backBtn('#/practice','Back'),el('h1','','Question bank 2'),el('p','muted',"Couldn't load data/exams.json."));return}
-    const e=B.exams.find(x=>x.id===id);return e?quizView(e.title,'#/bank',e.questions):bankView(B)}
+    const e=B.exams.find(x=>x.id===id);
+    return e?quizView(e.title,'#/bank',e.questions,(score,total,full)=>{if(!full)return;
+      const h=store.get('scores',{}),runs=h[e.id]||[];runs.unshift({d:Date.now(),s:score,t:total});
+      h[e.id]=runs.slice(0,8);store.set('scores',h);setDone(e.id,true)}):bankView(B)}
   if(pg==='ps'){const S=await load('data/pluralsight.json').catch(()=>null);
     if(!S){page(backBtn('#/','Back'),el('h1','','Pluralsight'),el('p','muted',"Couldn't load data/pluralsight.json."));return}
     if(id==='practice')return psPracticeView(S);
@@ -46,10 +49,11 @@ async function route(){
     if(sub==='quiz'&&d?.quiz?.length)return quizView(f.m.title,`#/module/${id}`,d.quiz);
     return moduleView(f.p,f.m,d);
   }
-  home(await load('data/labs.json').catch(()=>null),await load('data/plan.json').catch(()=>null),await load('data/pluralsight.json').catch(()=>null));
+  home(await load('data/labs.json').catch(()=>null),await load('data/plan.json').catch(()=>null),
+    await load('data/pluralsight.json').catch(()=>null),await load('data/exams.json').catch(()=>null));
 }
 
-function home(L,P,S){
+function home(L,P,S,B){
   const rest=[],every=ids=>!!ids.length&&ids.every(isDone);
   if(L){const ids=L.flatMap(x=>x.items).map(i=>i.id);rest.push({title:'Hands-on labs',href:'#/labs',ids,units:ids.map(isDone)})}
   if(P)rest.push({title:'Daily bonus tasks',href:'#/plan',ids:P.flatMap(d=>d.sections.flatMap(s=>s.items)).map(i=>i.id),
@@ -58,7 +62,8 @@ function home(L,P,S){
   if(S)rest.push({title:'Pluralsight',href:'#/ps',ids:[...S.courses.flatMap(c=>c.items),...PS_PRACTICE].map(x=>x.id),
     units:[...S.courses.map(c=>every(c.items.map(i=>i.id))),...PS_PRACTICE.map(x=>isDone(x.id))]});
   const mods=PATHS.flatMap(p=>p.modules.map(m=>m.id));
-  const secs=[{title:'Learning path modules',ids:mods,units:mods.map(isDone)},...rest];
+  const bank=B?[{title:'Question bank 2',href:'#/bank',ids:B.exams.map(e=>e.id),units:B.exams.map(e=>isDone(e.id))}]:[];
+  const secs=[{title:'Learning path modules',ids:mods,units:mods.map(isDone)},...rest,...bank];
   const g=el('div','grid'),tile=(s,k)=>{const a=rise(link(s.href,'tile'),k);
     a.append(el('h2','',s.title),prog(s.ids.filter(isDone).length,s.ids.length));g.append(a)};
   PATHS.forEach((p,k)=>tile({title:p.title,href:`#/path/${p.id}`,ids:p.modules.map(m=>m.id)},k));
@@ -206,14 +211,25 @@ function practiceView(){
     topActs(extBtn(BANK,'Question bank 1'),link('#/bank','btn ghost','Question bank 2')),dayGrid(PRACTICE));
 }
 
+const fmtDay=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'});
 function bankView(B){
-  const g=el('div','grid');
-  B.exams.forEach((e,k)=>{const a=rise(link(`#/bank/${e.id}`,'tile'),k),acts=el('div','actions');
-    acts.append(el('span','btn small','Start exam'));
-    a.append(el('span','tag',`Exam ${k+1}`),el('h2','',e.title),el('p','muted',`${e.questions.length} questions`),acts);
-    g.append(a)});
+  const g=el('div','grid'),hist=store.get('scores',{});
+  B.exams.forEach((e,k)=>{
+    const c=rise(el('div','tile'),k),acts=el('div','actions'),n=e.questions.length,runs=hist[e.id]||[];
+    c.append(el('span','tag',`Exam ${k+1}`),el('h2','',e.title),el('p','muted',`${n} questions`));
+    if(runs.length){
+      const best=Math.max(...runs.map(r=>r.s));
+      c.append(prog(best,n),el('p','muted',`Best ${best}/${n} (${Math.round(best/n*100)}%) \u00B7 ${runs.length} attempt${runs.length>1?'s':''}`));
+      const list=el('div','runs');
+      runs.slice(0,5).forEach(r=>{const row=el('div','run');
+        row.append(el('span','k',fmtDay(r.d)),el('span','v',`${r.s}/${r.t}`));list.append(row)});
+      c.append(list)}
+    const dn=btn('',()=>{setDone(e.id,!isDone(e.id));paint()},'btn small ghost');
+    const paint=()=>{const v=isDone(e.id);c.classList.toggle('done',v);dn.textContent=v?'Done \u2713':'Mark as done'};
+    acts.append(link(`#/bank/${e.id}`,'btn small',runs.length?'Retake exam':'Start exam'),dn);
+    c.append(acts);paint();g.append(c)});
   page(backBtn('#/practice','Back to exam practice questions'),el('h1','',B.title),
-    el('p','muted','Two 50-question exams with answers and explanations.'),g);
+    el('p','muted','Two 50-question exams with answers and explanations. Finishing an exam records your score and marks it done.'),g);
 }
 
 function moduleView(p,m,d){
@@ -289,7 +305,7 @@ function qMatch(q,box,finish){
   box.append(...rows,w);
 }
 
-function quizView(title,back,all){
+function quizView(title,back,all,report){
   const box=el('div','quiz'),bar=el('div','bar'),s=el('span'),top=el('div','qtop');
   bar.append(s);top.append(backBtn(back,'Back'),bar);
   let cur=all,missed=[],i=0,score=0;
@@ -307,6 +323,7 @@ function quizView(title,back,all){
       box.append(rise(big),rise(el('p','muted center',`correct out of ${cur.length}`),1),rise(a,2));
       if(calm)big.textContent=score;else{let t0;const tick=t=>{t0??=t;const p=Math.min((t-t0)/900,1);big.textContent=Math.round(score*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
       if(score/cur.length>=.7)confetti();
+      report&&report(score,cur.length,cur===all);
       return}
     const q=cur[i];
     box.append(rise(el('p','muted',`${title}, question ${i+1} of ${cur.length}`)),rise(el('h2','q',q.q),1));
