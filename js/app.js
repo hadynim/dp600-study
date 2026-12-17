@@ -47,17 +47,19 @@ async function route(){
 }
 
 function home(L,P,S){
-  const secs=[],every=ids=>!!ids.length&&ids.every(isDone);
-  PATHS.forEach(p=>{const ids=p.modules.map(m=>m.id);secs.push({title:p.title,href:`#/path/${p.id}`,ids,units:ids.map(isDone)})});
-  if(L){const ids=L.flatMap(x=>x.items).map(i=>i.id);secs.push({title:'Hands-on labs',href:'#/labs',ids,units:ids.map(isDone)})}
-  if(P)secs.push({title:'Daily bonus tasks',href:'#/plan',ids:P.flatMap(d=>d.sections.flatMap(s=>s.items)).map(i=>i.id),
+  const rest=[],every=ids=>!!ids.length&&ids.every(isDone);
+  if(L){const ids=L.flatMap(x=>x.items).map(i=>i.id);rest.push({title:'Hands-on labs',href:'#/labs',ids,units:ids.map(isDone)})}
+  if(P)rest.push({title:'Daily bonus tasks',href:'#/plan',ids:P.flatMap(d=>d.sections.flatMap(s=>s.items)).map(i=>i.id),
     units:P.map(d=>every(d.sections.flatMap(s=>s.items).map(i=>i.id)))});
-  secs.push({title:'Exam Practice Questions',href:'#/practice',ids:PRACTICE.map(x=>x.id),units:PRACTICE.map(x=>isDone(x.id))});
-  if(S)secs.push({title:'Pluralsight',href:'#/ps',ids:[...S.courses.flatMap(c=>c.items),...PS_PRACTICE].map(x=>x.id),
+  rest.push({title:'Exam Practice Questions',href:'#/practice',ids:PRACTICE.map(x=>x.id),units:PRACTICE.map(x=>isDone(x.id))});
+  if(S)rest.push({title:'Pluralsight',href:'#/ps',ids:[...S.courses.flatMap(c=>c.items),...PS_PRACTICE].map(x=>x.id),
     units:[...S.courses.map(c=>every(c.items.map(i=>i.id))),...PS_PRACTICE.map(x=>isDone(x.id))]});
-  const g=el('div','grid');
-  secs.forEach((s,k)=>{const a=rise(link(s.href,'tile'),k);
-    a.append(el('h2','',s.title),prog(s.ids.filter(isDone).length,s.ids.length));g.append(a)});
+  const mods=PATHS.flatMap(p=>p.modules.map(m=>m.id));
+  const secs=[{title:'Learning path modules',ids:mods,units:mods.map(isDone)},...rest];
+  const g=el('div','grid'),tile=(s,k)=>{const a=rise(link(s.href,'tile'),k);
+    a.append(el('h2','',s.title),prog(s.ids.filter(isDone).length,s.ids.length));g.append(a)};
+  PATHS.forEach((p,k)=>tile({title:p.title,href:`#/path/${p.id}`,ids:p.modules.map(m=>m.id)},k));
+  rest.forEach((s,k)=>tile(s,PATHS.length+k));
   const ext=link(EXAM_PAGE,'','Open the exam page on Microsoft Learn');ext.target='_blank';ext.rel='noopener';
   page(el('h1','','DP-600 learning paths'),el('p','muted','Choose a learning path, then a module.'),ext,summary(secs),g);
 }
@@ -66,7 +68,10 @@ function pace(secs){
   const c=el('div','pace'),hd=el('div','phead'),list=el('div','plist'),hint=el('p','muted',''),lab=el('label','plab');
   const inp=el('input');inp.type='number';inp.min='1';inp.step='1';inp.className='days';inp.placeholder='30';
   inp.setAttribute('aria-label','Days left to the deadline');
-  lab.append(inp,el('span','','days left'));
+  const step=d=>{const v=Math.max(1,(Math.floor(+inp.value)||0)+d);inp.value=v;store.set('daysLeft',String(v));draw()};
+  const mn=btn('\u2212',()=>step(-1),'step'),px=btn('+',()=>step(1),'step');
+  mn.setAttribute('aria-label','One day fewer');px.setAttribute('aria-label','One day more');
+  lab.append(mn,inp,px,el('span','','days left'));
   hd.append(el('h3','','Daily pace'),lab);
   const row=(title,left,d,cls='')=>{const r=el('div','prow'+cls+(left?'':' ok'));
     r.append(el('span','k',title),el('span','rest',left?`${left} left`:''),el('span','v',left?`${Math.ceil(left/d)} / day`:'Done \u2713'));
@@ -91,7 +96,7 @@ function summary(secs){
   hd.append(document.createTextNode('Overall progress'),el('span','tag',`${done} of ${total} done \u00B7 ${total-done} left`));
   hd.insertAdjacentHTML('beforeend','<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
   h.append(hd);
-  secs.forEach(s=>{const n=s.units.filter(Boolean).length,t=s.units.length,a=link(s.href,'stat'+(t&&n===t?' full':''));
+  secs.forEach(s=>{const n=s.units.filter(Boolean).length,t=s.units.length,c2='stat'+(t&&n===t?' full':''),a=s.href?link(s.href,c2):el('div',c2);
     a.append(el('span','k',s.title),el('span','v',`${n}/${t}`),prog(n,t),el('span','rest',t-n?`${t-n} left`:'Complete \u2713'));
     st.append(a)});
   in_.append(st,pace(secs));cw.append(in_);c.append(h,prog(done,total),cw);

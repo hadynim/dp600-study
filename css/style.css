@@ -117,8 +117,12 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .pace{margin-top:.9rem;padding:.9rem 1rem;border:2px dashed var(--line);border-radius:16px}
 .phead{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
 .pace h3{margin:0;font-size:1rem;font-weight:900}
-.plab{display:flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:800;color:var(--muted)}
-.days{width:4.6rem;font:inherit;font-weight:800;padding:.35rem .5rem;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--bg);color:var(--text);text-align:center}
+.plab{display:flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:800;color:var(--muted)}
+.days{width:3.6rem;font:inherit;font-weight:800;padding:.35rem .4rem;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--bg);color:var(--text);text-align:center;-moz-appearance:textfield;appearance:textfield}
+.days::-webkit-outer-spin-button,.days::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.step{width:34px;height:34px;padding:0;display:grid;place-items:center;font:inherit;font-weight:900;font-size:1.15rem;line-height:1;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--surface);color:var(--text);cursor:pointer;transition:transform .15s var(--spring),border-color .2s}
+.step:hover{border-color:var(--accent)}
+.step:active{transform:translateY(2px);border-bottom-width:2px}
 .days:focus{border-color:var(--accent)}
 .plist{display:grid;margin-top:.7rem}
 .prow{display:flex;align-items:baseline;gap:.6rem;padding:.4rem 0;font-size:.9rem;font-weight:700;border-top:2px solid var(--line)}
