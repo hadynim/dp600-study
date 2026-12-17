@@ -114,3 +114,18 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .stat .prog{height:6px}
 .stat .rest{font-size:.75rem;font-weight:700;color:var(--muted)}
 .stat.full .v,.stat.full .rest{color:var(--link)}
+.pace{margin-top:.9rem;padding:.9rem 1rem;border:2px dashed var(--line);border-radius:16px}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.pace h3{margin:0;font-size:1rem;font-weight:900}
+.plab{display:flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:800;color:var(--muted)}
+.days{width:4.6rem;font:inherit;font-weight:800;padding:.35rem .5rem;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--bg);color:var(--text);text-align:center}
+.days:focus{border-color:var(--accent)}
+.plist{display:grid;margin-top:.7rem}
+.prow{display:flex;align-items:baseline;gap:.6rem;padding:.4rem 0;font-size:.9rem;font-weight:700;border-top:2px solid var(--line)}
+.prow:first-child{border-top:0}
+.prow .k{flex:1;min-width:0}
+.prow .rest{font-size:.78rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.prow .v{font-weight:900;color:var(--link);white-space:nowrap}
+.prow.ok .v{color:var(--muted)}
+.prow.total{margin-top:.3rem;font-weight:900}
+.pace>.muted{margin:.6rem 0 0;font-size:.85rem}

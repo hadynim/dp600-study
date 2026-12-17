@@ -62,6 +62,28 @@ function home(L,P,S){
   page(el('h1','','DP-600 learning paths'),el('p','muted','Choose a learning path, then a module.'),ext,summary(secs),g);
 }
 
+function pace(secs){
+  const c=el('div','pace'),hd=el('div','phead'),list=el('div','plist'),hint=el('p','muted',''),lab=el('label','plab');
+  const inp=el('input');inp.type='number';inp.min='1';inp.step='1';inp.className='days';inp.placeholder='30';
+  inp.setAttribute('aria-label','Days left to the deadline');
+  lab.append(inp,el('span','','days left'));
+  hd.append(el('h3','','Daily pace'),lab);
+  const row=(title,left,d,cls='')=>{const r=el('div','prow'+cls+(left?'':' ok'));
+    r.append(el('span','k',title),el('span','rest',left?`${left} left`:''),el('span','v',left?`${Math.ceil(left/d)} / day`:'Done \u2713'));
+    return r};
+  const draw=()=>{
+    const d=Math.floor(+inp.value)||0;list.replaceChildren();
+    if(d<1){hint.textContent='Type the days left to your exam to see what you must finish each day.';hint.hidden=false;return}
+    hint.hidden=true;
+    let rem=0;
+    secs.forEach(s=>{const left=s.units.filter(x=>!x).length;rem+=left;list.append(row(s.title,left,d))});
+    list.append(row('All sections',rem,d,' total'));
+  };
+  inp.oninput=()=>{store.set('daysLeft',inp.value);draw()};
+  inp.value=store.get('daysLeft','')||'';
+  draw();c.append(hd,hint,list);return c;
+}
+
 function summary(secs){
   const done=secs.reduce((a,s)=>a+s.units.filter(Boolean).length,0),total=secs.reduce((a,s)=>a+s.units.length,0);
   const c=el('div','tile summary'),h=el('h2'),hd=el('button','sumhead'),st=el('div','stats'),cw=el('div','collapse'),in_=el('div');
@@ -72,7 +94,7 @@ function summary(secs){
   secs.forEach(s=>{const n=s.units.filter(Boolean).length,t=s.units.length,a=link(s.href,'stat'+(t&&n===t?' full':''));
     a.append(el('span','k',s.title),el('span','v',`${n}/${t}`),prog(n,t),el('span','rest',t-n?`${t-n} left`:'Complete \u2713'));
     st.append(a)});
-  in_.append(st);cw.append(in_);c.append(h,prog(done,total),cw);
+  in_.append(st,pace(secs));cw.append(in_);c.append(h,prog(done,total),cw);
   const open=v=>{c.dataset.open=v;hd.setAttribute('aria-expanded',v);store.set('sumOpen',v)};
   hd.onclick=()=>open(c.dataset.open!=='true');
   open(store.get('sumOpen',true)!==false);
