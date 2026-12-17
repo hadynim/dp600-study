@@ -64,12 +64,19 @@ function home(L,P,S){
 
 function summary(secs){
   const done=secs.reduce((a,s)=>a+s.units.filter(Boolean).length,0),total=secs.reduce((a,s)=>a+s.units.length,0);
-  const c=el('div','tile summary'),hd=el('div','shead'),st=el('div','stats');
-  hd.append(el('h2','','Overall progress'),el('span','tag',`${done} of ${total} done \u00B7 ${total-done} left`));
+  const c=el('div','tile summary'),h=el('h2'),hd=el('button','sumhead'),st=el('div','stats'),cw=el('div','collapse'),in_=el('div');
+  hd.type='button';cw.id='summary-body';hd.setAttribute('aria-controls','summary-body');
+  hd.append(document.createTextNode('Overall progress'),el('span','tag',`${done} of ${total} done \u00B7 ${total-done} left`));
+  hd.insertAdjacentHTML('beforeend','<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+  h.append(hd);
   secs.forEach(s=>{const n=s.units.filter(Boolean).length,t=s.units.length,a=link(s.href,'stat'+(t&&n===t?' full':''));
     a.append(el('span','k',s.title),el('span','v',`${n}/${t}`),prog(n,t),el('span','rest',t-n?`${t-n} left`:'Complete \u2713'));
     st.append(a)});
-  c.append(hd,prog(done,total),st);return rise(c);
+  in_.append(st);cw.append(in_);c.append(h,prog(done,total),cw);
+  const open=v=>{c.dataset.open=v;hd.setAttribute('aria-expanded',v);store.set('sumOpen',v)};
+  hd.onclick=()=>open(c.dataset.open!=='true');
+  open(store.get('sumOpen',true)!==false);
+  return rise(c);
 }
 
 function pathView(p){
