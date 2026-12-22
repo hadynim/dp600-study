@@ -77,7 +77,7 @@ function pace(secs){
   const inp=el('input');inp.type='number';inp.min='1';inp.step='1';inp.className='days';inp.placeholder='30';
   inp.setAttribute('aria-label','Days left to the deadline');
   const step=d=>{const v=Math.max(1,(Math.floor(+inp.value)||0)+d);inp.value=v;store.set('daysLeft',String(v));draw()};
-  const mn=btn('\u2212',()=>step(-1),'step'),px=btn('+',()=>step(1),'step');
+  const mn=btn('\u2212',()=>step(-1),'daystep'),px=btn('+',()=>step(1),'daystep');
   mn.setAttribute('aria-label','One day fewer');px.setAttribute('aria-label','One day more');
   lab.append(mn,inp,px,el('span','','days left'));
   hd.append(el('h3','','Daily pace'),lab);
