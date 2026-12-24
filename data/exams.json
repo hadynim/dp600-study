@@ -15,8 +15,8 @@
       "In the Tenant settings, set 'Allow XMLA Endpoints' and 'Analyze in Excel with on-premises semantic models' to Enabled.",
       "In the Tenant settings, enable 'Publish to Web.'"
      ],
-     "answer": 3,
-     "explain": "The XMLA endpoint is enabled in the tenant settings, not the capacity settings. Turning on 'Allow XMLA Endpoints and Analyze in Excel with on-premises semantic models' is what lets third-party tools connect to and publish semantic models. Note: the printed answer key gives the capacity-settings option; this is corrected."
+     "answer": 0,
+     "explain": "Third-party tools publish models through the XMLA endpoint, and writing needs the capacity's XMLA Endpoint setting to be Read Write (it defaults to read-only). The tenant setting 'Allow XMLA endpoints and Analyze in Excel with on-premises semantic models' must also be on, but it is on by default, so the capacity setting is the one you change."
     },
     {
      "type": "single_mcq",
@@ -42,7 +42,7 @@
       0,
       2
      ],
-     "explain": "Cloning a table by creating a metadata copy of an existing table does not alter the table and the underlying data structures. When data in the new cloned table is updated, inserted or deleted, the engine creates a new set of files to support that specific table, and the changes only apply to dbo.FactSales."
+     "explain": "A clone copies only the metadata and points at the same data files, so it is fast and uses no extra storage at first. After that the two tables are independent: data or schema changes to one do not appear in the other."
     },
     {
      "type": "single_mcq",
@@ -363,7 +363,7 @@
       "Live Connect"
      ],
      "answer": 0,
-     "explain": "The Import mode enables the data analyst to schedule the import of data to the model. The data is updated once a day and data freshness is not a major concern, so Import mode is the way to go."
+     "explain": "The Import mode enables the data analyst to schedule the import of data to the model. The data is updated once a day and data freshness is not a major concern, so Import mode is the way to go. Exam tip: this one is debatable. If a question stresses very large Fabric data, no import or copy, or near real-time freshness, choose Direct Lake."
     },
     {
      "type": "single_mcq",
@@ -507,7 +507,7 @@
       "A composite model"
      ],
      "answer": 3,
-     "explain": "Only with a composite model can a developer and an analyst make use of two (or more) sources for a single table in the model."
+     "explain": "A semantic model that uses DirectQuery to more than one source, or mixes storage modes, is a composite model. Plain DirectQuery mode covers a single source."
     },
     {
      "type": "single_mcq",
@@ -559,7 +559,7 @@
       0,
       2
      ],
-     "explain": "Applying a sensitivity label and configuring column-level security meets the security requirements. You must implement column-level security in the SQL analytics endpoint as DENY SELECT or GRANT SELECT in a T-SQL statement with the needed columns."
+     "explain": "Applying a sensitivity label and configuring column-level security meets the security requirements. You must implement column-level security in the SQL analytics endpoint as DENY SELECT or GRANT SELECT in a T-SQL statement with the needed columns. Note: the option's wording is loose. In Fabric, sensitivity labels apply to items, not to single columns. Column-level security is the control that actually blocks the column."
     },
     {
      "type": "single_mcq",
@@ -627,9 +627,9 @@
      ],
      "answer": [
       0,
-      2
+      1
      ],
-     "explain": "Inside calculation groups you can define specific format strings for each measure and the selected element from the calculation group. Field parameters enable the end user to select specific elements in a list of measures or dimension attributes."
+     "explain": "Dynamic format strings give dynamic formatting. Calculation groups give calculation flexibility, because one calculation item applies to many measures. Field parameters let users swap fields in a visual, which the question does not ask for. Note: the original key gave field parameters; this is corrected."
     }
    ]
   },
@@ -715,7 +715,7 @@
       "window_session()"
      ],
      "answer": 0,
-     "explain": "The prev() function lets you access the value from the previous row within a specified partition, which in this case is grouped by area."
+     "explain": "prev() reads a value from the previous row of a sorted (serialized) row set. It does not partition by itself, so sort by area and time first, then compare Area with prev(Area) to restart at each new area."
     },
     {
      "type": "multi_select",
@@ -770,15 +770,15 @@
     },
     {
      "type": "single_mcq",
-     "q": "A KQL table named EnergyReadings contains Area, Timestamp and Energy. You need to calculate the difference in energy usage between each row and the previous row, separately for each area, sorted by timestamp. Which KQL statement should you use?",
+     "q": "A KQL table named EnergyReadings contains Area, Timestamp and Energy. You need to calculate the difference in energy usage between each row and the previous row, separately for each area, sorted by timestamp. The rows are piped into your statement. Which KQL should you use?",
      "options": [
-      "extend Delta = Energy - prev(Energy) by Area",
+      "sort by Area asc, Timestamp asc | extend Delta = iff(Area == prev(Area), Energy - prev(Energy), real(null))",
       "summarize Delta = sum(Energy) - sum(prev(Energy)) by Area",
       "sort by Timestamp desc",
       "project Area, Energy, Delta"
      ],
      "answer": 0,
-     "explain": "extend Delta = Energy - prev(Energy) by Area calculates the difference between each row and the previous row separately for each area, sorted by timestamp."
+     "explain": "prev() needs sorted rows and has no 'by' clause, so you sort by Area and Timestamp, then use iff() to return null when the area changes. 'extend ... by' is not valid KQL. Note: the original option used that invalid syntax; this is corrected."
     },
     {
      "type": "single_mcq",
@@ -1134,8 +1134,8 @@
      "explain": "RangeStart and RangeEnd define the filter on the Date column used by incremental refresh. Power BI uses these parameters to determine which rows to refresh while keeping historical data intact."
     },
     {
-     "type": "single_mcq",
-     "q": "You're optimizing a semantic model with a large Sales fact table and multiple dimension tables. You want to reduce memory usage and improve query performance. Which strategy should you apply?",
+     "type": "multi_select",
+     "q": "You're optimizing a semantic model with a large Sales fact table and multiple dimension tables. You want to reduce memory usage and improve query performance. Which two strategies should you apply?",
      "options": [
       "Using Import mode for all tables",
       "Removing unused columns from the model",
@@ -1143,8 +1143,11 @@
       "Using DirectQuery for dimensions",
       "Reducing column cardinality to improve compression"
      ],
-     "answer": 1,
-     "explain": "Removing unused columns reduces the size of the model and improves query performance because Power BI stores less data in memory."
+     "answer": [
+      1,
+      4
+     ],
+     "explain": "Removing unused columns and reducing cardinality both shrink the in-memory model and speed up scans. Note: the original key accepted only the first; both are correct."
     },
     {
      "type": "multi_select",
@@ -1296,6 +1299,659 @@
      ],
      "answer": 1,
      "explain": "RLS restricts access to data based on user identity, allowing sales managers to see only the rows relevant to their assigned region. It works dynamically with login credentials."
+    }
+   ]
+  },
+  {
+   "id": "exam-3",
+   "title": "Exam 3: hard mock",
+   "questions": [
+    {
+     "type": "single_mcq",
+     "q": "A nightly job updates 12 Delta tables one after another. A Direct Lake model must show the new data only when all 12 are finished. What should you do?",
+     "options": [
+      "Set DirectLakeBehavior to Automatic",
+      "Turn off automatic updates for the model and refresh it as the last step of the job",
+      "Increase the capacity size",
+      "Switch the model to DirectQuery"
+     ],
+     "answer": 1,
+     "explain": "With 'Keep your Direct Lake data up to date' off, the model stays on its last framing until you refresh. That refresh copies only metadata, so it is quick."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You define row-level security roles on a semantic model. A user is assigned to the role that shows only Europe, but still sees every region. The user is a Contributor in the workspace. What should you do?",
+     "options": [
+      "Turn on large semantic model storage format",
+      "Change the user's workspace role to Viewer",
+      "Set the relationship to filter in both directions",
+      "Add the user to a second RLS role"
+     ],
+     "answer": 1,
+     "explain": "Semantic model RLS restricts only people without edit rights. Admins, Members and Contributors bypass it, so the user needs Viewer (or access through an app or sharing)."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You need the number of events per hour. What goes in the blank?",
+     "code": "Events\n| where Timestamp > ago(1d)\n| ____",
+     "options": [
+      "extend count() by bin(Timestamp, 1h)",
+      "group by hour(Timestamp) | count",
+      "summarize count() by bin(Timestamp, 1h)",
+      "summarize count() by ago(1h)"
+     ],
+     "answer": 2,
+     "explain": "summarize aggregates and bin() rounds each timestamp down to the hour."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You configured incremental refresh, but every refresh still reads the whole source table. What is the most likely cause?",
+     "options": [
+      "The date table is marked as a date table",
+      "The RangeStart and RangeEnd filter does not fold to the source",
+      "The model uses a star schema",
+      "The model has no calculation group"
+     ],
+     "answer": 1,
+     "explain": "Without query folding, the date filter runs after all rows are read. The parameters must be of type Date/Time."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You create a calculation item for year-to-date that must work with any measure. What goes in the blank?",
+     "code": "CALCULATE(____, DATESYTD('Date'[Date]))",
+     "options": [
+      "VALUES()",
+      "SELECTEDVALUE()",
+      "[Total Sales]",
+      "SELECTEDMEASURE()"
+     ],
+     "answer": 3,
+     "explain": "SELECTEDMEASURE() is a placeholder for whichever measure is in use. Naming one measure would make the item work for that measure only."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A Dataflow Gen2 must read from a SQL Server inside your company's private network. What do you need first?",
+     "options": [
+      "A OneLake shortcut",
+      "The XMLA endpoint",
+      "A private workspace",
+      "An on-premises data gateway"
+     ],
+     "answer": 3,
+     "explain": "Cloud services reach on-premises sources through an on-premises data gateway."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A table has 10 rows. The Email column is NULL in 3 of them. What do COUNT(*) and COUNT(Email) return?",
+     "options": [
+      "7 and 7",
+      "7 and 10",
+      "10 and 10",
+      "10 and 7"
+     ],
+     "answer": 3,
+     "explain": "COUNT(*) counts rows. COUNT(column) ignores NULLs."
+    },
+    {
+     "type": "build_list",
+     "q": "You load a star schema each night. Put the steps in order.",
+     "options": [
+      "Load raw data into staging tables",
+      "Load the fact table by looking up the surrogate keys",
+      "Clean and deduplicate the staging data",
+      "Load dimension tables and assign surrogate keys"
+     ],
+     "answer": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "explain": "Facts store dimension surrogate keys, so dimensions must be loaded first."
+    },
+    {
+     "type": "single_mcq",
+     "q": "An Import model on a Fabric capacity will grow well past 10 GB. What should you turn on?",
+     "options": [
+      "Auto date/time",
+      "Automatic aggregations",
+      "Large semantic model storage format",
+      "Query caching"
+     ],
+     "answer": 2,
+     "explain": "The large format lets a model grow beyond the 10 GB limit, up to what the capacity allows. It also helps XMLA write performance."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Parquet files are stored in Amazon S3. Spark users in Fabric must query them without copying the data. What should you create?",
+     "options": [
+      "A mirrored database",
+      "A OneLake shortcut",
+      "A Copy activity",
+      "A Dataflow Gen2"
+     ],
+     "answer": 1,
+     "explain": "A shortcut is a pointer to data in OneLake or external storage such as S3. Copy and dataflow move data. Mirroring replicates a database."
+    },
+    {
+     "type": "single_mcq",
+     "q": "When a customer moves city, old sales must still show the old city and new sales the new city. How should you design the Customer dimension?",
+     "options": [
+      "Role-playing dimension",
+      "Slowly changing dimension type 2",
+      "Slowly changing dimension type 1",
+      "Degenerate dimension"
+     ],
+     "answer": 1,
+     "explain": "Type 2 adds a new row with its own surrogate key and validity dates. Type 1 overwrites, so history is lost."
+    },
+    {
+     "type": "single_mcq",
+     "q": "In a visual by month, what does this measure return?",
+     "code": "CALCULATE(\n  [Total Sales],\n  OFFSET(-1, ALLSELECTED('Date'[YearMonth]), ORDERBY('Date'[YearMonth]))\n)",
+     "options": [
+      "Sales for the same month last year",
+      "Sales for the first month",
+      "Sales for the previous month in the visual",
+      "Running total of sales"
+     ],
+     "answer": 2,
+     "explain": "OFFSET(-1, ...) moves one row back in the ordered list. WINDOW returns a range of rows, and INDEX returns a row at a fixed position."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You want every new report to start with the same pages, theme, queries and measures, without including any data. Which file type should you distribute?",
+     "options": [
+      ".pbids",
+      ".rdl",
+      ".pbit",
+      ".pbix"
+     ],
+     "answer": 2,
+     "explain": "A .pbit template contains report layout, model definition and queries, but no data."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A user connects to a lakehouse SQL analytics endpoint and runs an UPDATE on a Delta table. It fails even though the user is a workspace Admin. Why?",
+     "options": [
+      "The SQL analytics endpoint is read-only for table data",
+      "The table needs a primary key",
+      "The table must be converted to CSV",
+      "The user needs the db_owner role"
+     ],
+     "answer": 0,
+     "explain": "You can create views, functions and procedures there, but you change lakehouse tables with Spark, dataflows or pipelines. Use a warehouse for T-SQL writes."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You need the three products with the highest revenue, and any product tied with third place. Which first line is correct?",
+     "code": "____\nFROM dbo.Sales\nGROUP BY ProductID\nORDER BY SUM(Revenue) DESC;",
+     "options": [
+      "SELECT TOP (3) PERCENT ProductID, SUM(Revenue) AS Rev",
+      "SELECT TOP (3) WITH TIES ProductID, SUM(Revenue) AS Rev",
+      "SELECT TOP (3) ProductID, SUM(Revenue) AS Rev",
+      "SELECT DISTINCT TOP (3) ProductID, SUM(Revenue) AS Rev"
+     ],
+     "answer": 1,
+     "explain": "WITH TIES also returns rows equal to the last one. It requires ORDER BY."
+    },
+    {
+     "type": "single_mcq",
+     "q": "What does this measure return for 2026?",
+     "code": "Test =\nVAR s = [Total Sales]\nRETURN CALCULATE(s, SAMEPERIODLASTYEAR('Date'[Date]))",
+     "options": [
+      "Blank in every case",
+      "Sales for 2026",
+      "The sum of 2025 and 2026",
+      "Sales for 2025"
+     ],
+     "answer": 1,
+     "explain": "A variable is calculated once, where it is defined. CALCULATE cannot change it afterwards. Use CALCULATE([Total Sales], SAMEPERIODLASTYEAR(...)) directly."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You need the most recent full row for each device in KQL. What goes in the blank?",
+     "code": "Readings\n| ____",
+     "options": [
+      "distinct DeviceId, Timestamp",
+      "top 1 by Timestamp",
+      "summarize arg_max(Timestamp, *) by DeviceId",
+      "summarize max(Timestamp) by DeviceId"
+     ],
+     "answer": 2,
+     "explain": "arg_max(Timestamp, *) returns every column from the row with the highest Timestamp in each group. max() returns only the timestamp."
+    },
+    {
+     "type": "matching",
+     "q": "Match each requirement to the feature.",
+     "options": [
+      "Track every change and roll back -> Git integration",
+      "Promote content from Dev to Test to Prod -> Deployment pipeline",
+      "Mark an item as trusted -> Endorsement",
+      "Classify and protect confidential data -> Sensitivity label"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": "Git gives history, pipelines give promotion, endorsement gives trust, and labels give protection."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A bank customer can own several accounts, and an account can have several owners. How should you model Customer and Account?",
+     "options": [
+      "Add a bridge table with one row per customer and account pair",
+      "Create a role-playing dimension",
+      "Merge both tables into the fact table",
+      "Create a calculation group"
+     ],
+     "answer": 0,
+     "explain": "A bridge table resolves a many-to-many relationship between dimensions into two one-to-many relationships."
+    },
+    {
+     "type": "single_mcq",
+     "q": "This query should list all customers, including those with no 2026 orders, but customers without orders are missing. How do you fix it?",
+     "code": "SELECT c.Name, o.OrderID\nFROM Customers c\nLEFT JOIN Orders o ON c.ID = o.CustomerID\nWHERE o.OrderYear = 2026;",
+     "options": [
+      "Change LEFT JOIN to INNER JOIN",
+      "Move the OrderYear condition from WHERE to the ON clause",
+      "Add DISTINCT",
+      "Change LEFT JOIN to CROSS JOIN"
+     ],
+     "answer": 1,
+     "explain": "For customers with no match, o.OrderYear is NULL, so the WHERE condition removes them. In the ON clause it only limits which orders match."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Which expression returns a running total of Amount by date?",
+     "options": [
+      "SUM(Amount) OVER (PARTITION BY OrderDate)",
+      "SUM(Amount) OVER (ORDER BY OrderDate ROWS UNBOUNDED PRECEDING)",
+      "SUM(Amount) GROUP BY OrderDate",
+      "LAG(Amount) OVER (ORDER BY OrderDate)"
+     ],
+     "answer": 1,
+     "explain": "ORDER BY with a frame from the start to the current row accumulates. PARTITION BY OrderDate gives a separate total for each date."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A KQL query filters a very large log table for the whole word 'error'. Which filter is usually fastest?",
+     "options": [
+      "where Message has 'error'",
+      "where Message contains 'error'",
+      "where Message matches regex 'error'",
+      "where tolower(Message) contains 'error'"
+     ],
+     "answer": 0,
+     "explain": "has uses the term index to match whole words. contains and regular expressions must scan text."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Which DAX query returns total sales for each year?",
+     "options": [
+      "EVALUATE SUMMARIZECOLUMNS('Date'[Year], \"Sales\", [Total Sales])",
+      "EVALUATE [Total Sales] BY 'Date'[Year]",
+      "SELECT 'Date'[Year], [Total Sales] GROUP BY 'Date'[Year]",
+      "SUMMARIZECOLUMNS('Date'[Year], \"Sales\", [Total Sales])"
+     ],
+     "answer": 0,
+     "explain": "A DAX query must start with EVALUATE (after an optional DEFINE) and return a table. The third option has no EVALUATE."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A team knows only T-SQL. They need full INSERT, UPDATE and DELETE support and transactions that span several tables. Which data store should they use?",
+     "options": [
+      "OneLake file shortcut",
+      "Lakehouse",
+      "Warehouse",
+      "Eventhouse"
+     ],
+     "answer": 2,
+     "explain": "A warehouse gives full T-SQL read and write with multi-table transactions. A lakehouse SQL analytics endpoint is read-only for table data."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A model uses Direct Lake on SQL analytics endpoint. After row-level security is added at the SQL endpoint, reports still work but are much slower. Why?",
+     "options": [
+      "V-Order was removed from the tables",
+      "Queries now fall back to DirectQuery",
+      "Framing was disabled",
+      "The model was converted to Import"
+     ],
+     "answer": 1,
+     "explain": "RLS defined at the SQL endpoint, non-materialized views and exceeded guardrails all cause fallback in this variant."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Which clause completes the query so that it returns only customers whose total sales exceed 10,000?",
+     "code": "SELECT CustomerID, SUM(Amount) AS Total\nFROM dbo.Sales\nGROUP BY CustomerID\n____;",
+     "options": [
+      "HAVING SUM(Amount) > 10000",
+      "QUALIFY Amount > 10000",
+      "ORDER BY SUM(Amount) > 10000",
+      "WHERE SUM(Amount) > 10000"
+     ],
+     "answer": 0,
+     "explain": "WHERE filters rows before grouping and cannot contain an aggregate. HAVING filters the groups."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Four products have sales of 100, 90, 90 and 80. You rank them by sales, highest first. What do RANK and DENSE_RANK return for the product with 80?",
+     "options": [
+      "RANK 3, DENSE_RANK 3",
+      "RANK 3, DENSE_RANK 4",
+      "RANK 4, DENSE_RANK 4",
+      "RANK 4, DENSE_RANK 3"
+     ],
+     "answer": 3,
+     "explain": "Both give 2 to the tied products. RANK then skips to 4. DENSE_RANK has no gaps, so it gives 3."
+    },
+    {
+     "type": "single_mcq",
+     "q": "In KQL you join Orders (left) to Customers (right) and must keep every order, even without a matching customer. Which join do you use?",
+     "options": [
+      "join with no kind specified",
+      "join kind=inner",
+      "join kind=leftanti",
+      "join kind=leftouter"
+     ],
+     "answer": 3,
+     "explain": "With no kind, KQL uses innerunique, which drops non-matching rows and removes duplicate left keys. leftanti returns only orders with no match."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A text column holds numbers and some invalid values such as 'N/A'. You must convert it to INT and get NULL for invalid values instead of an error. Which function?",
+     "options": [
+      "COALESCE",
+      "TRY_CAST",
+      "ISNULL",
+      "CAST"
+     ],
+     "answer": 1,
+     "explain": "CAST fails on the first invalid value. TRY_CAST returns NULL. ISNULL and COALESCE replace NULLs but do not convert safely."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A developer must create, edit and delete items in a workspace. They must not be able to share items or manage access. Following least privilege, which workspace role do you assign?",
+     "options": [
+      "Contributor",
+      "Admin",
+      "Viewer",
+      "Member"
+     ],
+     "answer": 0,
+     "explain": "Contributor can create and edit content. Sharing and adding people starts at Member. Viewer cannot edit."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A composite model has a DirectQuery fact table and an Import aggregation table. The Date dimension is related to both. Which storage mode should Date use?",
+     "options": [
+      "DirectQuery",
+      "Dual",
+      "Import",
+      "Direct Lake"
+     ],
+     "answer": 1,
+     "explain": "A Dual table acts as Import or DirectQuery depending on the query, so relationships to both tables perform well."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Devices send millions of semi-structured events per hour. Analysts filter by time and need results within seconds of arrival. Which store fits best?",
+     "options": [
+      "Warehouse",
+      "Import semantic model",
+      "Lakehouse",
+      "Eventhouse"
+     ],
+     "answer": 3,
+     "explain": "High-volume, time-based, streaming data is the eventhouse (KQL database) pattern."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A deployment pipeline moves a paginated report and an import model from Development to Test. In Test, the model must read from the Test database without manual edits after each deployment. What should you configure?",
+     "options": [
+      "A field parameter",
+      "An incremental refresh policy",
+      "A deployment rule for the data source in the Test stage",
+      "A Git branch for the Test workspace"
+     ],
+     "answer": 2,
+     "explain": "Deployment rules change data source or parameter values in the target stage at every deployment."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You need only the latest row for each customer. What goes in the blank?",
+     "code": "WITH r AS (\n  SELECT *, ____ AS rn\n  FROM stage.Customers\n)\nSELECT * FROM r WHERE rn = 1;",
+     "options": [
+      "ROW_NUMBER() OVER (ORDER BY ModifiedDate DESC)",
+      "ROW_NUMBER() OVER (PARTITION BY ModifiedDate ORDER BY CustomerID)",
+      "ROW_NUMBER() OVER (PARTITION BY CustomerID ORDER BY ModifiedDate DESC)",
+      "ROW_NUMBER() OVER (PARTITION BY CustomerID ORDER BY ModifiedDate ASC)"
+     ],
+     "answer": 2,
+     "explain": "PARTITION BY restarts the numbering for each customer. Descending order puts the newest row at 1."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You need an Azure SQL Database replicated into OneLake in near real time, with the least maintenance and no pipelines. What should you use?",
+     "options": [
+      "A scheduled Copy activity",
+      "Mirroring",
+      "An eventstream",
+      "A shortcut"
+     ],
+     "answer": 1,
+     "explain": "Mirroring continuously replicates supported databases into OneLake as Delta tables. Shortcuts point at files and tables in storage, not at a live SQL database."
+    },
+    {
+     "type": "single_mcq",
+     "q": "You want one place to find the streaming sources and Fabric events your organization can subscribe to. Where do you look?",
+     "options": [
+      "OneLake catalog",
+      "Real-Time hub",
+      "Monitoring hub",
+      "Deployment pipelines page"
+     ],
+     "answer": 1,
+     "explain": "Real-Time hub is the catalog for data in motion. OneLake catalog is for data items at rest."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Analysts need reusable T-SQL logic that takes a @Region parameter and can be used in a FROM clause. What should you create?",
+     "options": [
+      "A view",
+      "A stored procedure",
+      "An inline table-valued function",
+      "A clustered index"
+     ],
+     "answer": 2,
+     "explain": "A view takes no parameters, and a stored procedure cannot be used in FROM. An inline table-valued function does both."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Data in a KQL database must also be read by Spark and by a Direct Lake semantic model as Delta tables, without building a pipeline. What should you do?",
+     "options": [
+      "Change the caching policy",
+      "Create a materialized view",
+      "Export the tables to CSV every hour",
+      "Turn on OneLake availability for the KQL database"
+     ],
+     "answer": 3,
+     "explain": "OneLake availability exposes eventhouse data as Delta in OneLake, so other engines can read a single copy."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Your team edits a published semantic model with Tabular Editor through the XMLA endpoint. The model was authored in Power BI Desktop. What is a consequence?",
+     "options": [
+      "Row-level security is removed",
+      "The model can no longer be downloaded as a .pbix file",
+      "The model can no longer be refreshed",
+      "The model switches to DirectQuery"
+     ],
+     "answer": 1,
+     "explain": "Microsoft documents that a write through the XMLA endpoint prevents a Desktop-authored model from being downloaded back as .pbix. Keep the source in .pbip and Git."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Sales has OrderDate and ShipDate, both related to Date. The OrderDate relationship is active. How do you calculate sales by ship date?",
+     "options": [
+      "RELATED(Sales[ShipDate])",
+      "CALCULATE([Total Sales], TREATAS('Date'[Date]))",
+      "CALCULATE([Total Sales], CROSSFILTER('Date'[Date]))",
+      "CALCULATE([Total Sales], USERELATIONSHIP(Sales[ShipDate], 'Date'[Date]))"
+     ],
+     "answer": 3,
+     "explain": "Only one relationship between two tables can be active. USERELATIONSHIP activates the other one for a single calculation."
+    },
+    {
+     "type": "single_mcq",
+     "q": "An analyst joins and filters warehouse tables in the visual query editor and wants others to reuse the result with T-SQL, without copying data. What should they do?",
+     "options": [
+      "Save the result as a table",
+      "Save the query as a view",
+      "Download the result to Excel",
+      "Create a shortcut"
+     ],
+     "answer": 1,
+     "explain": "The visual query editor can save a query as a view when the steps fold to SQL. A view stores no data."
+    },
+    {
+     "type": "single_mcq",
+     "q": "An analyst with write permission on a semantic model can mark it as Promoted but not as Certified. Why?",
+     "options": [
+      "Certification needs a sensitivity label first",
+      "Certification is available only for reports",
+      "Certification requires a deployment pipeline",
+      "Certification is limited to people the Fabric administrator has authorized"
+     ],
+     "answer": 3,
+     "explain": "Anyone with write permission can promote. Certifying is enabled by an admin for selected people or groups."
+    },
+    {
+     "type": "build_list",
+     "q": "You need to implement row-level security in a Fabric warehouse. Put the steps in order.",
+     "options": [
+      "Query the table as a restricted user to confirm the filter",
+      "Create an inline table-valued function WITH SCHEMABINDING that returns 1 for allowed rows",
+      "Create a security policy that adds the function as a FILTER PREDICATE on the table, with STATE = ON"
+     ],
+     "answer": [
+      1,
+      2,
+      0
+     ],
+     "explain": "The predicate function must exist before the security policy can use it. Then you test."
+    },
+    {
+     "type": "single_mcq",
+     "q": "A semantic model must read Delta tables from two lakehouses and one warehouse, avoid copying data, and never fall back to DirectQuery. Which storage option do you choose?",
+     "options": [
+      "DirectQuery",
+      "Direct Lake on SQL analytics endpoint",
+      "Import",
+      "Direct Lake on OneLake"
+     ],
+     "answer": 3,
+     "explain": "Direct Lake on OneLake can use several Fabric items and has no DirectQuery fallback. The SQL endpoint variant uses a single source and can fall back."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Before you rename a measure in a shared semantic model, you must find every report that uses the model, including reports in other workspaces, and notify the owners. What should you use?",
+     "options": [
+      "Impact analysis",
+      "Performance analyzer",
+      "The Monitoring hub",
+      "Query diagnostics"
+     ],
+     "answer": 0,
+     "explain": "Impact analysis lists downstream items across workspaces and can notify their contacts."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Some report users must not see, or even discover, the Salary column in a semantic model. What should you implement?",
+     "options": [
+      "Row-level security",
+      "A sensitivity label",
+      "The Is hidden property on the column",
+      "Object-level security"
+     ],
+     "answer": 3,
+     "explain": "OLS removes the table or column for the role, including its name. Hiding a column only tidies the field list, and users can still query it."
+    },
+    {
+     "type": "single_mcq",
+     "q": "Which rewrite usually makes this measure faster with the same intent?",
+     "code": "CALCULATE(\n  [Total Sales],\n  FILTER('Product', 'Product'[Color] = \"Red\")\n)",
+     "options": [
+      "SUMX(FILTER(ALL(Sales), RELATED('Product'[Color]) = \"Red\"), [Total Sales])",
+      "CALCULATE([Total Sales], ALL('Product'))",
+      "CALCULATE([Total Sales], KEEPFILTERS('Product'[Color] = \"Red\"))",
+      "IF('Product'[Color] = \"Red\", [Total Sales])"
+     ],
+     "answer": 2,
+     "explain": "Filter columns, not whole tables. A column filter is cheap, while FILTER over a table iterates every row. KEEPFILTERS keeps the user's existing color selection."
+    },
+    {
+     "type": "single_mcq",
+     "q": "New report authors keep connecting to the wrong SQL server. You want to give them a small file that opens Power BI Desktop with the correct connection already set, with no report or model in it. Which file type?",
+     "options": [
+      ".pbids",
+      ".pbit",
+      ".pbip",
+      ".pbix"
+     ],
+     "answer": 0,
+     "explain": ".pbids holds only data source connection details. .pbit is a template with report, model and queries but no data."
+    },
+    {
+     "type": "single_mcq",
+     "q": "The Sales table has Quantity and UnitPrice, but no amount column. Which measure returns correct total revenue?",
+     "options": [
+      "SUMX(Sales, Sales[Quantity] * Sales[UnitPrice])",
+      "SUM(Sales[Quantity]) * SUM(Sales[UnitPrice])",
+      "SUM(Sales[Quantity] * Sales[UnitPrice])",
+      "AVERAGEX(Sales, Sales[Quantity]) * SUM(Sales[UnitPrice])"
+     ],
+     "answer": 0,
+     "explain": "SUMX multiplies row by row and then adds. SUM accepts only a single column."
+    },
+    {
+     "type": "single_mcq",
+     "q": "One Sales measure must show $, € or £ according to the country selected, and must stay numeric so charts still work. What should you use?",
+     "options": [
+      "A field parameter",
+      "A dynamic format string on the measure",
+      "The FORMAT function in the measure",
+      "One measure per currency"
+     ],
+     "answer": 1,
+     "explain": "A dynamic format string changes only the display. FORMAT returns text, which breaks charts and sorting."
+    },
+    {
+     "type": "single_mcq",
+     "q": "During development of a Direct Lake on SQL endpoint model, you want queries to fail with an error instead of silently using DirectQuery. What should you set?",
+     "options": [
+      "DirectLakeBehavior to Automatic",
+      "The XMLA endpoint to Read Only",
+      "DirectLakeBehavior to DirectQueryOnly",
+      "DirectLakeBehavior to DirectLakeOnly"
+     ],
+     "answer": 3,
+     "explain": "Automatic is the default and falls back silently. DirectLakeOnly returns an error, which exposes the problem."
+    },
+    {
+     "type": "single_mcq",
+     "q": "In a Fabric warehouse, members of AnalystRole may read EmployeeID and FullName from dbo.Employee but not Salary. Which statement implements this?",
+     "options": [
+      "GRANT SELECT ON dbo.Employee (EmployeeID, FullName) TO AnalystRole;",
+      "CREATE SECURITY POLICY HideSalary ON dbo.Employee;",
+      "GRANT SELECT ON dbo.Employee TO AnalystRole;",
+      "ALTER TABLE dbo.Employee ALTER COLUMN Salary ADD MASKED WITH (FUNCTION = 'default()');"
+     ],
+     "answer": 0,
+     "explain": "Column-level security in a warehouse is a GRANT SELECT with a column list. A security policy is for rows. Masking hides the value but still lets the column be queried."
     }
    ]
   }

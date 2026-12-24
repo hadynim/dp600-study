@@ -137,3 +137,10 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .run{display:flex;justify-content:space-between;gap:.6rem;padding:.25rem 0;font-size:.82rem;font-weight:700;color:var(--muted);border-top:2px solid var(--line)}
 .run:first-child{border-top:0}
 .run .v{color:var(--text);font-weight:900}
+
+.sprint{border-color:var(--accent)}
+.sprint .actions{justify-content:flex-start;flex-wrap:wrap}
+.code{margin:.75rem 0 1rem;padding:.9rem 1rem;border:2px solid var(--line);border-radius:14px;background:var(--surface);font:500 .9rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+.cheat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);margin:.5rem 0 0}
+.cheat dt,.cheat dd{margin:0;padding:.55rem .75rem .55rem 0;border-top:2px solid var(--line);overflow-wrap:anywhere}
+.cheat dt{color:var(--muted)}

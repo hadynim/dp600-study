@@ -1,0 +1,827 @@
+[
+ {
+  "id": "big-picture",
+  "title": "Fabric in five minutes",
+  "intro": "DP-600 is the exam for the Fabric Analytics Engineer. That person takes raw company data, cleans and shapes it, builds a trusted model on top, and keeps it secure. Microsoft Fabric is the single website where all of that happens.",
+  "sections": [
+   {
+    "title": "The journey of data",
+    "rows": [
+     [
+      "1. Get data",
+      "Pipelines, dataflows, shortcuts, mirroring and eventstreams bring it in."
+     ],
+     [
+      "2. Store it",
+      "OneLake holds everything. You reach it through a lakehouse, warehouse or eventhouse."
+     ],
+     [
+      "3. Transform it",
+      "SQL, dataflows or notebooks clean it into a star schema: facts (events, numbers) and dimensions (who, what, when)."
+     ],
+     [
+      "4. Model it",
+      "A semantic model adds relationships and DAX measures, so \"Total Sales\" means one thing everywhere."
+     ],
+     [
+      "5. Use and protect it",
+      "Reports read the model. Roles, RLS, labels, Git and deployment pipelines keep it safe."
+     ]
+    ]
+   },
+   {
+    "title": "Words you will see everywhere",
+    "rows": [
+     [
+      "Tenant",
+      "Your whole organization in Fabric."
+     ],
+     [
+      "Capacity",
+      "The compute you pay for, for example F64."
+     ],
+     [
+      "Workspace",
+      "A folder for a team's items, with its own roles."
+     ],
+     [
+      "Item",
+      "Anything in a workspace: lakehouse, report, pipeline and so on."
+     ],
+     [
+      "OneLake",
+      "One storage for the whole tenant, like OneDrive for data."
+     ],
+     [
+      "Delta table",
+      "Parquet files plus a transaction log. The common table format in Fabric."
+     ]
+    ]
+   },
+   {
+    "title": "Three languages",
+    "rows": [
+     [
+      "T-SQL",
+      "Query and change tables in a warehouse."
+     ],
+     [
+      "KQL",
+      "Query logs and streaming events in an eventhouse."
+     ],
+     [
+      "DAX",
+      "Calculate measures in a semantic model."
+     ]
+    ]
+   },
+   {
+    "title": "What the exam weighs",
+    "rows": [
+     [
+      "Prepare data",
+      "45-50%"
+     ],
+     [
+      "Maintain an analytics solution (security, lifecycle)",
+      "25-30%"
+     ],
+     [
+      "Semantic models",
+      "25-30%"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stores",
+  "title": "Which store, which ingestion tool",
+  "intro": "Most of these questions hide one keyword. Find it, then use this table.",
+  "sections": [
+   {
+    "title": "Store",
+    "rows": [
+     [
+      "Full T-SQL writes, multi-table transactions",
+      "Warehouse"
+     ],
+     [
+      "Spark, files, unstructured or semi-structured data",
+      "Lakehouse"
+     ],
+     [
+      "Streaming, logs, telemetry, time-based, KQL",
+      "Eventhouse"
+     ],
+     [
+      "An app that reads and writes single rows (OLTP)",
+      "SQL database in Fabric"
+     ],
+     [
+      "T-SQL on lakehouse tables",
+      "SQL analytics endpoint, read-only for table data"
+     ]
+    ]
+   },
+   {
+    "title": "Getting data in",
+    "rows": [
+     [
+      "No copy, data in OneLake, S3 or ADLS",
+      "Shortcut"
+     ],
+     [
+      "Near real-time replica of a database, no pipelines",
+      "Mirroring"
+     ],
+     [
+      "Bulk copy with no or few transformations",
+      "Copy activity in a pipeline"
+     ],
+     [
+      "Low code, Power Query, M",
+      "Dataflow Gen2"
+     ],
+     [
+      "Run steps in order, on a schedule, with dependencies",
+      "Pipeline"
+     ],
+     [
+      "Complex code, Python, large scale",
+      "Notebook"
+     ],
+     [
+      "Streaming source",
+      "Eventstream"
+     ],
+     [
+      "Source inside a private network",
+      "On-premises data gateway"
+     ],
+     [
+      "Eventhouse data for Spark or Direct Lake",
+      "Turn on OneLake availability"
+     ]
+    ]
+   },
+   {
+    "title": "Finding data",
+    "rows": [
+     [
+      "Data items at rest",
+      "OneLake catalog"
+     ],
+     [
+      "Streams and events",
+      "Real-Time hub"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sql",
+  "title": "T-SQL",
+  "intro": "Know what each clause does and in which order it runs.",
+  "sections": [
+   {
+    "title": "Order it runs",
+    "rows": [
+     [
+      "1",
+      "FROM and JOIN"
+     ],
+     [
+      "2",
+      "WHERE: filters rows, no aggregates allowed"
+     ],
+     [
+      "3",
+      "GROUP BY"
+     ],
+     [
+      "4",
+      "HAVING: filters groups"
+     ],
+     [
+      "5",
+      "SELECT, including window functions"
+     ],
+     [
+      "6",
+      "ORDER BY, then TOP"
+     ]
+    ]
+   },
+   {
+    "title": "Latest row per customer",
+    "code": "WITH r AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY CustomerID\n    ORDER BY ModifiedDate DESC) AS rn\n  FROM stage.Customers\n)\nSELECT * FROM r WHERE rn = 1;"
+   },
+   {
+    "title": "Running total and previous row",
+    "code": "SUM(Amount) OVER (ORDER BY OrderDate\n                  ROWS UNBOUNDED PRECEDING)\nLAG(Amount) OVER (ORDER BY OrderDate)"
+   },
+   {
+    "title": "Traps",
+    "rows": [
+     [
+      "`RANK` vs `DENSE_RANK`",
+      "For 100, 90, 90, 80: 1, 2, 2, 4 vs 1, 2, 2, 3"
+     ],
+     [
+      "Ties in the top 3",
+      "`TOP (3) WITH TIES`"
+     ],
+     [
+      "`LEFT JOIN` + `WHERE` on the right table",
+      "Acts like an inner join. Put the condition in `ON`."
+     ],
+     [
+      "`COUNT(*)` vs `COUNT(col)`",
+      "The second ignores NULLs"
+     ],
+     [
+      "Bad values during conversion",
+      "`TRY_CAST` returns NULL, `CAST` fails"
+     ],
+     [
+      "`UNION` vs `UNION ALL`",
+      "`UNION` removes duplicates and is slower"
+     ]
+    ]
+   },
+   {
+    "title": "Which object",
+    "rows": [
+     [
+      "Reusable query, no parameter",
+      "View"
+     ],
+     [
+      "Parameter, used in `FROM`",
+      "Inline table-valued function"
+     ],
+     [
+      "Changes data, several steps",
+      "Stored procedure"
+     ],
+     [
+      "Insert, update and delete in one statement",
+      "`MERGE`"
+     ]
+    ]
+   },
+   {
+    "title": "Star schema",
+    "rows": [
+     [
+      "Fact",
+      "Events and numbers, with foreign keys"
+     ],
+     [
+      "Dimension",
+      "Descriptions, with a surrogate key"
+     ],
+     [
+      "SCD type 1",
+      "Overwrite, no history"
+     ],
+     [
+      "SCD type 2",
+      "New row, keeps history"
+     ],
+     [
+      "Load order",
+      "Dimensions first, then facts"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kql",
+  "title": "KQL",
+  "intro": "Read it top to bottom. Each | passes its rows to the next line.",
+  "sections": [
+   {
+    "title": "The pattern to memorize",
+    "code": "Events\n| where Timestamp > ago(1d)      // filter first\n| where Level == \"Error\"\n| summarize Total = count() by bin(Timestamp, 1h), Device\n| order by Timestamp asc"
+   },
+   {
+    "title": "SQL to KQL",
+    "rows": [
+     [
+      "`WHERE`",
+      "`where`"
+     ],
+     [
+      "`SELECT` some columns",
+      "`project`"
+     ],
+     [
+      "Add a column",
+      "`extend`"
+     ],
+     [
+      "`GROUP BY`",
+      "`summarize ... by`"
+     ],
+     [
+      "`TOP 5 ... ORDER BY`",
+      "`top 5 by`"
+     ],
+     [
+      "`SELECT DISTINCT`",
+      "`distinct`"
+     ],
+     [
+      "Any few rows",
+      "`take 10`"
+     ]
+    ]
+   },
+   {
+    "title": "Functions that get tested",
+    "rows": [
+     [
+      "Group by time",
+      "`bin(Timestamp, 1h)`"
+     ],
+     [
+      "Full latest row per group",
+      "`summarize arg_max(Timestamp, *) by Id`"
+     ],
+     [
+      "Previous row",
+      "`sort`, then `prev()`"
+     ],
+     [
+      "Whole-word search, fast",
+      "`has`"
+     ],
+     [
+      "Substring search, slower",
+      "`contains`"
+     ],
+     [
+      "Exact match",
+      "`==` is case-sensitive, `=~` is not"
+     ],
+     [
+      "Join with no kind",
+      "`innerunique`, which removes duplicate left keys"
+     ],
+     [
+      "Name a value or a table",
+      "`let x = ...;`"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dax",
+  "title": "DAX",
+  "intro": "A measure is recalculated for every cell in a visual. The filters on that cell are its filter context. CALCULATE changes that context.",
+  "sections": [
+   {
+    "title": "Five patterns",
+    "code": "// change a filter\nCALCULATE([Sales], 'Product'[Color] = \"Red\")\n\n// row by row, then add\nSUMX(Sales, Sales[Qty] * Sales[Price])\n\n// percent of total\nDIVIDE([Sales],\n  CALCULATE([Sales], REMOVEFILTERS('Product')))\n\n// same period last year\nCALCULATE([Sales],\n  SAMEPERIODLASTYEAR('Date'[Date]))\n\n// previous row in the visual\nCALCULATE([Sales], OFFSET(-1,\n  ALLSELECTED('Date'[YearMonth]),\n  ORDERBY('Date'[YearMonth])))"
+   },
+   {
+    "title": "Window functions",
+    "rows": [
+     [
+      "`OFFSET`",
+      "One row, a relative number of steps away"
+     ],
+     [
+      "`INDEX`",
+      "One row, at a fixed position"
+     ],
+     [
+      "`WINDOW`",
+      "A range of rows: running total, moving average"
+     ]
+    ]
+   },
+   {
+    "title": "Traps",
+    "rows": [
+     [
+      "`VAR`",
+      "Calculated once, where defined. `CALCULATE` cannot change it later."
+     ],
+     [
+      "`SUM(a * b)`",
+      "Invalid. Use `SUMX`."
+     ],
+     [
+      "Slow `FILTER` over a table",
+      "Filter a column instead"
+     ],
+     [
+      "`/`",
+      "`DIVIDE` handles division by zero"
+     ],
+     [
+      "Second date relationship",
+      "`USERELATIONSHIP`"
+     ],
+     [
+      "A DAX query",
+      "Must start with `EVALUATE` (after an optional `DEFINE`)"
+     ]
+    ]
+   },
+   {
+    "title": "Which feature",
+    "rows": [
+     [
+      "One time calculation for many measures",
+      "Calculation group with `SELECTEDMEASURE()`"
+     ],
+     [
+      "User picks which field or measure the visual shows",
+      "Field parameter"
+     ],
+     [
+      "Display changes but the value stays numeric",
+      "Dynamic format string. `FORMAT` returns text."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "models",
+  "title": "Storage modes and Direct Lake",
+  "intro": "Expect several questions here. Learn the second table by heart.",
+  "sections": [
+   {
+    "title": "Storage mode",
+    "rows": [
+     [
+      "Import",
+      "Copy in memory. Fastest, but only as fresh as the last refresh."
+     ],
+     [
+      "DirectQuery",
+      "No copy. Always current, slower."
+     ],
+     [
+      "Dual",
+      "Acts as either. For dimensions shared by Import and DirectQuery tables."
+     ],
+     [
+      "Direct Lake",
+      "Reads Delta files in OneLake into memory on demand. Near Import speed, no copy."
+     ],
+     [
+      "Composite model",
+      "Mixes modes or sources"
+     ]
+    ]
+   },
+   {
+    "title": "Direct Lake: OneLake vs SQL endpoint",
+    "rows": [
+     [
+      "Number of sources",
+      "OneLake: several items. SQL: one."
+     ],
+     [
+      "DirectQuery fallback",
+      "OneLake: never. SQL: yes."
+     ],
+     [
+      "SQL views",
+      "OneLake: not supported. SQL: works, but falls back."
+     ],
+     [
+      "RLS set at the SQL endpoint",
+      "OneLake: not applied. SQL: applied, causes fallback."
+     ],
+     [
+      "Mix with Import tables",
+      "OneLake: yes. SQL: no."
+     ],
+     [
+      "Over the size limits",
+      "OneLake: refresh fails. SQL: falls back."
+     ],
+     [
+      "Recommended for new models",
+      "OneLake"
+     ]
+    ]
+   },
+   {
+    "title": "Direct Lake words",
+    "rows": [
+     [
+      "Framing",
+      "A refresh that copies only metadata and points the model at the latest table version"
+     ],
+     [
+      "Transcoding",
+      "Loading a column into memory on first use"
+     ],
+     [
+      "`Automatic`",
+      "Default. Falls back silently."
+     ],
+     [
+      "`DirectLakeOnly`",
+      "Error instead of fallback"
+     ],
+     [
+      "`DirectQueryOnly`",
+      "Always DirectQuery"
+     ],
+     [
+      "Show data only when the whole load is done",
+      "Turn off automatic updates, refresh at the end"
+     ]
+    ]
+   },
+   {
+    "title": "Design and speed",
+    "rows": [
+     [
+      "Many-to-many between dimensions",
+      "Bridge table"
+     ],
+     [
+      "Refresh only recent data",
+      "Incremental refresh: `RangeStart`, `RangeEnd`, Date/Time type, must fold"
+     ],
+     [
+      "Import model over 10 GB",
+      "Large semantic model storage format"
+     ],
+     [
+      "Find the slow visual",
+      "Performance analyzer"
+     ],
+     [
+      "Study a slow DAX query",
+      "DAX Studio"
+     ],
+     [
+      "Shrink the model",
+      "Remove unused columns, reduce unique values"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "security",
+  "title": "Security and governance",
+  "intro": "Ask two questions: what is being protected, and what is the smallest permission that works?",
+  "sections": [
+   {
+    "title": "Workspace roles",
+    "rows": [
+     [
+      "Viewer",
+      "Read. Can query with T-SQL, cannot read with Spark."
+     ],
+     [
+      "Contributor",
+      "Also create and edit items"
+     ],
+     [
+      "Member",
+      "Also share, and add people with the same or lower role"
+     ],
+     [
+      "Admin",
+      "Everything, including deleting the workspace and connecting Git"
+     ]
+    ]
+   },
+   {
+    "title": "Which control",
+    "rows": [
+     [
+      "One item only, not the workspace",
+      "Share the item"
+     ],
+     [
+      "Some rows",
+      "Row-level security (RLS)"
+     ],
+     [
+      "Some columns in a warehouse",
+      "Column-level security: `GRANT SELECT ON t (a, b)`"
+     ],
+     [
+      "Hide a table or column in a semantic model, even its name",
+      "Object-level security (OLS)"
+     ],
+     [
+      "Folders or tables in a lakehouse",
+      "OneLake security roles"
+     ],
+     [
+      "Value is masked, but the column can be queried",
+      "Dynamic data masking. Not true access control."
+     ],
+     [
+      "Current user in DAX",
+      "`USERPRINCIPALNAME()`"
+     ]
+    ]
+   },
+   {
+    "title": "Traps",
+    "rows": [
+     [
+      "RLS in a semantic model \"does not work\"",
+      "The user is Contributor or higher. RLS restricts only read users."
+     ],
+     [
+      "OneLake security roles \"do not work\"",
+      "Same cause: Admin, Member and Contributor keep full access."
+     ],
+     [
+      "RLS in a warehouse",
+      "Create the function first, then the security policy"
+     ]
+    ]
+   },
+   {
+    "title": "Governance",
+    "rows": [
+     [
+      "Classify and protect",
+      "Sensitivity label"
+     ],
+     [
+      "Recommended by its owner",
+      "Promoted"
+     ],
+     [
+      "Approved by authorized people",
+      "Certified"
+     ],
+     [
+      "What breaks if I change this?",
+      "Impact analysis"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lifecycle",
+  "title": "Lifecycle and file types",
+  "intro": "Small topic, easy points. It is mostly memorizing.",
+  "sections": [
+   {
+    "title": "File types",
+    "rows": [
+     [
+      "`.pbix`",
+      "Normal report file, may include data"
+     ],
+     [
+      "`.pbip`",
+      "Project folder of text files. For Git and TMDL."
+     ],
+     [
+      "`.pbit`",
+      "Template: report, model and queries, no data"
+     ],
+     [
+      "`.pbids`",
+      "Only the data source connection"
+     ]
+    ]
+   },
+   {
+    "title": "Which tool",
+    "rows": [
+     [
+      "History, branches, roll back",
+      "Git integration"
+     ],
+     [
+      "Dev to Test to Prod",
+      "Deployment pipeline"
+     ],
+     [
+      "Different source in each stage",
+      "Deployment rule"
+     ],
+     [
+      "Tabular Editor, third-party or code-based deployment",
+      "XMLA endpoint"
+     ],
+     [
+      "One model, many reports",
+      "Shared semantic model"
+     ]
+    ]
+   },
+   {
+    "title": "XMLA facts",
+    "rows": [
+     [
+      "To write",
+      "Capacity setting: XMLA Endpoint = Read Write. The default is read-only."
+     ],
+     [
+      "Tenant setting",
+      "Must be on, and is on by default"
+     ],
+     [
+      "After a write to a Desktop-authored model",
+      "It can no longer be downloaded as .pbix"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tactics",
+  "title": "Exam tactics",
+  "intro": "You have 100 minutes for roughly 40 to 60 questions.",
+  "sections": [
+   {
+    "title": "Your time",
+    "rows": [
+     [
+      "First pass",
+      "About 90 seconds per question. Not sure? Pick your best answer, mark it, move on."
+     ],
+     [
+      "Second pass",
+      "Return to the marked questions while time remains"
+     ],
+     [
+      "Before you leave a section",
+      "Read the warning. Some sections cannot be reopened."
+     ],
+     [
+      "Blank answers",
+      "Never leave one"
+     ]
+    ]
+   },
+   {
+    "title": "Microsoft Learn is available during the exam",
+    "rows": [
+     [
+      "Use it for",
+      "Exact syntax, limits and comparison tables"
+     ],
+     [
+      "Do not use it for",
+      "Every question. The clock keeps running."
+     ],
+     [
+      "Limit yourself to",
+      "About 5 lookups of 2 minutes, mostly in the second pass"
+     ],
+     [
+      "Practice search terms",
+      "\"Direct Lake overview\", \"roles in workspaces\", \"KQL join\""
+     ],
+     [
+      "Not available",
+      "Q&A, practice assessments, your profile, other websites"
+     ]
+    ]
+   },
+   {
+    "title": "Words that decide the answer",
+    "rows": [
+     [
+      "\"Least privilege\"",
+      "The smallest role that still works"
+     ],
+     [
+      "\"Minimize development effort\", \"low code\"",
+      "Dataflow Gen2 or a built-in feature"
+     ],
+     [
+      "\"Without copying\"",
+      "Shortcut or Direct Lake"
+     ],
+     [
+      "\"Near real-time\"",
+      "Eventstream, eventhouse, mirroring or Direct Lake"
+     ],
+     [
+      "\"History must be kept\"",
+      "SCD type 2"
+     ]
+    ]
+   }
+  ]
+ }
+]

@@ -24,6 +24,14 @@ async function route(){
   try{if(!PATHS.length)PATHS=await load('data/paths.json')}
   catch{page(el('p','',"Couldn't load data/paths.json. Serve the folder over http (for example: python -m http.server) instead of opening the file directly."));return}
   if(pg==='practice')return practiceView();
+  if(pg==='mistakes'){const M=Object.values(store.get('mistakes',{}));
+    if(M.length)return quizView('Mistakes deck','#/',M);
+    page(backBtn('#/','Back'),el('h1','','Mistakes deck'),el('p','muted','Nothing to review. Questions you answer wrong in any quiz or exam appear here, and leave when you get them right.'));return}
+  if(pg==='sprint'||pg==='cheats'){const D=await load(`data/${pg}.json`).catch(()=>null),t=pg==='sprint'?'7-day sprint':'Cheat sheets';
+    if(!D){page(backBtn('#/','Back'),el('h1','',t),el('p','muted',`Couldn't load data/${pg}.json.`));return}
+    const d=D.find(x=>x.id===id);
+    if(pg==='sprint')return d?planDayView(d,'#/sprint'):planView(D,'#/sprint',t,'Plan for about 8 hours a day. A quiz below 70% means: open that module on Microsoft Learn, read it, then retry.');
+    return d?cheatView(d):cheatsView(D)}
   if(pg==='bank'){const B=await load('data/exams.json').catch(()=>null);
     if(!B){page(backBtn('#/practice','Back'),el('h1','','Question bank 2'),el('p','muted',"Couldn't load data/exams.json."));return}
     const e=B.exams.find(x=>x.id===id);
@@ -50,10 +58,19 @@ async function route(){
     return moduleView(f.p,f.m,d);
   }
   home(await load('data/labs.json').catch(()=>null),await load('data/plan.json').catch(()=>null),
-    await load('data/pluralsight.json').catch(()=>null),await load('data/exams.json').catch(()=>null));
+    await load('data/pluralsight.json').catch(()=>null),await load('data/exams.json').catch(()=>null),
+    await load('data/sprint.json').catch(()=>null));
 }
 
-function home(L,P,S,B){
+function sprintCard(D){
+  const c=el('div','tile sprint'),a=el('div','actions'),items=D.flatMap(d=>d.sections.flatMap(s=>s.items));
+  const next=D.find(d=>d.sections.some(s=>s.items.some(i=>!isDone(i.id)))),n=Object.keys(store.get('mistakes',{})).length;
+  a.append(link(next?`#/sprint/${next.id}`:'#/sprint','btn small',next?'Continue':'Open'),link('#/sprint','btn small ghost','All days'),
+    link('#/cheats','btn small ghost','Cheat sheets'),link('#/mistakes','btn small ghost',`Mistakes (${n})`));
+  c.append(el('span','tag','7-day sprint'),el('h2','',next?next.title:'Sprint complete'),prog(items.filter(i=>isDone(i.id)).length,items.length),a);
+  return rise(c)}
+
+function home(L,P,S,B,D){
   const rest=[],every=ids=>!!ids.length&&ids.every(isDone);
   if(L){const ids=L.flatMap(x=>x.items).map(i=>i.id);rest.push({title:'Hands-on labs',href:'#/labs',ids,units:ids.map(isDone)})}
   if(P)rest.push({title:'Daily bonus tasks',href:'#/plan',ids:P.flatMap(d=>d.sections.flatMap(s=>s.items)).map(i=>i.id),
@@ -69,7 +86,7 @@ function home(L,P,S,B){
   PATHS.forEach((p,k)=>tile({title:p.title,href:`#/path/${p.id}`,ids:p.modules.map(m=>m.id)},k));
   rest.forEach((s,k)=>tile(s,PATHS.length+k));
   const ext=link(EXAM_PAGE,'','Open the exam page on Microsoft Learn');ext.target='_blank';ext.rel='noopener';
-  page(el('h1','','DP-600 learning paths'),el('p','muted','Choose a learning path, then a module.'),ext,summary(secs),g);
+  page(el('h1','','DP-600 learning paths'),el('p','muted','Choose a learning path, then a module.'),ext,...(D?[sprintCard(D)]:[]),summary(secs),g);
 }
 
 function pace(secs){
@@ -146,11 +163,11 @@ function labGroupView(g){
 const rich=(t,parent)=>{t.split('`').forEach((s,i)=>{if(s)parent.append(i%2?el('code','',s):document.createTextNode(s))});return parent};
 const dayStats=d=>{const it=d.sections.flatMap(s=>s.items);return[it.filter(x=>isDone(x.id)).length,it.length]};
 
-function planView(P){
+function planView(P,base='#/plan',title='Daily bonus tasks',note='\u26A0\uFE0F = highest risk. \uD83D\uDDA5\uFE0F = needs your Windows VM.'){
   const g=el('div','grid');
-  P.forEach((d,k)=>{const[n,t]=dayStats(d);const a=rise(link(`#/plan/${d.id}`,'tile'+(t&&n===t?' done':'')),Math.min(k,8));
+  P.forEach((d,k)=>{const[n,t]=dayStats(d);const a=rise(link(`${base}/${d.id}`,'tile'+(t&&n===t?' done':'')),Math.min(k,8));
     a.append(el('h2','',d.title),prog(n,t));g.append(a)});
-  page(backBtn('#/','Back to learning paths'),el('h1','','Daily bonus tasks'),el('p','muted','\u26A0\uFE0F = highest risk. \uD83D\uDDA5\uFE0F = needs your Windows VM.'),g);
+  page(backBtn('#/','Back to learning paths'),el('h1','',title),el('p','muted',note),g);
 }
 
 function checklist(s,k){
@@ -166,10 +183,25 @@ function checklist(s,k){
       paint();row.append(cb,txt);list.append(row)});
     hd.append(el('h2','',s.title),cnt);upd();c.append(hd,list);return c}
 
-function planDayView(d){
+function planDayView(d,base='#/plan'){
   const stack=el('div','stack');
   d.sections.forEach((s,k)=>stack.append(checklist(s,k)));
-  page(backBtn('#/plan','Back to daily bonus tasks'),el('h1','',d.title),stack);
+  page(backBtn(base,'Back to all days'),el('h1','',d.title),stack);
+}
+
+function cheatsView(D){
+  const g=el('div','grid');
+  D.forEach((c,k)=>{const a=rise(link(`#/cheats/${c.id}`,'tile'),k);a.append(el('h2','',c.title),el('p','muted',c.sections.map(s=>s.title).join(' \u00B7 ')));g.append(a)});
+  page(backBtn('#/','Back'),el('h1','','Cheat sheets'),el('p','muted','Cover the right column and say it aloud. That is how it sticks.'),g);
+}
+
+function cheatView(c){
+  const stack=el('div','stack');
+  c.sections.forEach((s,k)=>{const t=rise(el('div','tile sect'),k);t.append(el('h2','',s.title));
+    if(s.code)t.append(el('pre','code',s.code));
+    else{const dl=el('dl','cheat');s.rows.forEach(([a,b])=>dl.append(rich(a,el('dt')),rich(b,el('dd'))));t.append(dl)}
+    stack.append(t)});
+  page(backBtn('#/cheats','Back to cheat sheets'),el('h1','',c.title),el('p','muted',c.intro),stack);
 }
 
 const extBtn=(h,x,c='btn')=>{const a=link(h,c,x);a.target='_blank';a.rel='noopener';return a};
@@ -229,7 +261,7 @@ function bankView(B){
     acts.append(link(`#/bank/${e.id}`,'btn small',runs.length?'Retake exam':'Start exam'),dn);
     c.append(acts);paint();g.append(c)});
   page(backBtn('#/practice','Back to exam practice questions'),el('h1','',B.title),
-    el('p','muted','Two 50-question exams with answers and explanations. Finishing an exam records your score and marks it done.'),g);
+    el('p','muted','Practice exams with answers and explanations. Exam 3 is the hardest and covers gaps in the first two. Finishing an exam records your score and marks it done.'),g);
 }
 
 function moduleView(p,m,d){
@@ -327,11 +359,13 @@ function quizView(title,back,all,report){
       return}
     const q=cur[i];
     box.append(rise(el('p','muted',`${title}, question ${i+1} of ${cur.length}`)),rise(el('h2','q',q.q),1));
+    if(q.code)box.append(rise(el('pre','code',q.code),1));
     const type=q.type||'single_mcq';
     const hint={multi_select:`Choose ${Array.isArray(q.answer)?q.answer.length:2}.`,build_list:'Tap the steps in the correct order.',matching:'Match each item to its target.'}[type];
     if(hint)box.append(rise(el('p','tag',hint),1));
     const finish=(right,extra)=>{
       if(right)score++;else missed.push(q);
+      const M=store.get('mistakes',{});if(right)delete M[q.q];else M[q.q]=q;store.set('mistakes',M);
       const sh=el('div',`sheet ${right?'good':'wrong'}`),inn=el('div','in');
       inn.append(el('h3','',right?'Correct!':'Not quite'));
       if(extra)inn.append(el('p','',extra));

@@ -1,0 +1,610 @@
+[
+ {
+  "id": "sprint-1",
+  "title": "Day 1: Big picture, data stores, SQL basics",
+  "sections": [
+   {
+    "title": "First, about 1 hour",
+    "items": [
+     {
+      "id": "sprint-1-1-1",
+      "text": "Book the exam for Day 6, before midday. Day 7 stays free for a retake.",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/"
+     },
+     {
+      "id": "sprint-1-1-2",
+      "text": "Click through the exam sandbox to learn the screens",
+      "url": "https://aka.ms/examdemo"
+     },
+     {
+      "id": "sprint-1-1-3",
+      "text": "Start a Fabric trial. If it takes more than 30 minutes, skip it and carry on.",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial"
+     }
+    ]
+   },
+   {
+    "title": "Learn, about 4 hours",
+    "items": [
+     {
+      "id": "sprint-1-2-1",
+      "text": "Cheat sheet: Fabric in five minutes",
+      "url": "#/cheats/big-picture"
+     },
+     {
+      "id": "sprint-1-2-2",
+      "text": "Intro to Fabric: flashcards",
+      "url": "#/module/intro-end-to-end-analytics/flashcards"
+     },
+     {
+      "id": "sprint-1-2-3",
+      "text": "Intro to Fabric: quiz",
+      "url": "#/module/intro-end-to-end-analytics/quiz"
+     },
+     {
+      "id": "sprint-1-2-4",
+      "text": "Lakehouses: flashcards",
+      "url": "#/module/lakehouses/flashcards"
+     },
+     {
+      "id": "sprint-1-2-5",
+      "text": "Lakehouses: quiz",
+      "url": "#/module/lakehouses/quiz"
+     },
+     {
+      "id": "sprint-1-2-6",
+      "text": "Warehouses: flashcards",
+      "url": "#/module/data-warehouses/flashcards"
+     },
+     {
+      "id": "sprint-1-2-7",
+      "text": "Warehouses: quiz",
+      "url": "#/module/data-warehouses/quiz"
+     },
+     {
+      "id": "sprint-1-2-8",
+      "text": "Cheat sheet: which store, which ingestion tool",
+      "url": "#/cheats/stores"
+     },
+     {
+      "id": "sprint-1-2-9",
+      "text": "Choose data stores: flashcards",
+      "url": "#/module/choose-data-stores/flashcards"
+     },
+     {
+      "id": "sprint-1-2-10",
+      "text": "Choose data stores: quiz",
+      "url": "#/module/choose-data-stores/quiz"
+     },
+     {
+      "id": "sprint-1-2-11",
+      "text": "OneLake: flashcards",
+      "url": "#/module/discover-onelake/flashcards"
+     },
+     {
+      "id": "sprint-1-2-12",
+      "text": "OneLake: quiz",
+      "url": "#/module/discover-onelake/quiz"
+     }
+    ]
+   },
+   {
+    "title": "Practice, about 2 hours",
+    "items": [
+     {
+      "id": "sprint-1-3-1",
+      "text": "Cheat sheet: T-SQL",
+      "url": "#/cheats/sql"
+     },
+     {
+      "id": "sprint-1-3-2",
+      "text": "Write from memory: a `GROUP BY` with `HAVING`, and a `LEFT JOIN` that finds customers with no orders"
+     },
+     {
+      "id": "sprint-1-3-3",
+      "text": "Lab, if your trial works: lakehouse (30 min)",
+      "url": "https://learn.microsoft.com/training/modules/get-started-lakehouses/5-exercise-lakehouse/"
+     }
+    ]
+   },
+   {
+    "title": "Close the day",
+    "items": [
+     {
+      "id": "sprint-1-4-1",
+      "text": "Clear your mistakes deck",
+      "url": "#/mistakes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sprint-2",
+  "title": "Day 2: Prepare data (the biggest exam domain)",
+  "sections": [
+   {
+    "title": "Warm up, 20 minutes",
+    "items": [
+     {
+      "id": "sprint-2-1-1",
+      "text": "Clear your mistakes deck",
+      "url": "#/mistakes"
+     }
+    ]
+   },
+   {
+    "title": "Learn, about 5 hours",
+    "items": [
+     {
+      "id": "sprint-2-2-1",
+      "text": "T-SQL transforms: flashcards",
+      "url": "#/module/t-sql/flashcards"
+     },
+     {
+      "id": "sprint-2-2-2",
+      "text": "T-SQL transforms: quiz",
+      "url": "#/module/t-sql/quiz"
+     },
+     {
+      "id": "sprint-2-2-3",
+      "text": "Dimensional models: flashcards",
+      "url": "#/module/dimensional-models/flashcards"
+     },
+     {
+      "id": "sprint-2-2-4",
+      "text": "Dimensional models: quiz",
+      "url": "#/module/dimensional-models/quiz"
+     },
+     {
+      "id": "sprint-2-2-5",
+      "text": "Dataflows Gen2: flashcards",
+      "url": "#/module/dataflows-gen2/flashcards"
+     },
+     {
+      "id": "sprint-2-2-6",
+      "text": "Dataflows Gen2: quiz",
+      "url": "#/module/dataflows-gen2/quiz"
+     },
+     {
+      "id": "sprint-2-2-7",
+      "text": "Pipelines: flashcards",
+      "url": "#/module/orchestrate-data-movement/flashcards"
+     },
+     {
+      "id": "sprint-2-2-8",
+      "text": "Pipelines: quiz",
+      "url": "#/module/orchestrate-data-movement/quiz"
+     },
+     {
+      "id": "sprint-2-2-9",
+      "text": "Notebooks: quiz only",
+      "url": "#/module/notebooks/quiz"
+     },
+     {
+      "id": "sprint-2-2-10",
+      "text": "Ingest with Dataflows: quiz only",
+      "url": "#/module/ingest-dataflows-gen2/quiz"
+     }
+    ]
+   },
+   {
+    "title": "Practice, about 2 hours",
+    "items": [
+     {
+      "id": "sprint-2-3-1",
+      "text": "Write from memory: latest row per customer with `ROW_NUMBER`"
+     },
+     {
+      "id": "sprint-2-3-2",
+      "text": "Write from memory: a running total with `SUM() OVER`"
+     },
+     {
+      "id": "sprint-2-3-3",
+      "text": "Write from memory: a view, and an inline table-valued function with a parameter"
+     },
+     {
+      "id": "sprint-2-3-4",
+      "text": "Explain aloud: `RANK` vs `DENSE_RANK`, SCD type 1 vs type 2, fact vs dimension"
+     },
+     {
+      "id": "sprint-2-3-5",
+      "text": "Lab, if your trial works: transform with T-SQL (45 min)",
+      "url": "https://learn.microsoft.com/training/modules/fabric-transform-data-tsql/6-exercise/"
+     }
+    ]
+   },
+   {
+    "title": "Close the day",
+    "items": [
+     {
+      "id": "sprint-2-4-1",
+      "text": "Clear your mistakes deck",
+      "url": "#/mistakes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sprint-3",
+  "title": "Day 3: KQL, DAX, first mock",
+  "sections": [
+   {
+    "title": "Warm up, 20 minutes",
+    "items": [
+     {
+      "id": "sprint-3-1-1",
+      "text": "Clear your mistakes deck",
+      "url": "#/mistakes"
+     }
+    ]
+   },
+   {
+    "title": "KQL, about 3 hours",
+    "items": [
+     {
+      "id": "sprint-3-2-1",
+      "text": "Cheat sheet: KQL",
+      "url": "#/cheats/kql"
+     },
+     {
+      "id": "sprint-3-2-2",
+      "text": "Real-Time Intelligence: flashcards",
+      "url": "#/module/real-time-intelligence/flashcards"
+     },
+     {
+      "id": "sprint-3-2-3",
+      "text": "Real-Time Intelligence: quiz",
+      "url": "#/module/real-time-intelligence/quiz"
+     },
+     {
+      "id": "sprint-3-2-4",
+      "text": "Eventhouse: flashcards",
+      "url": "#/module/eventhouse-real-time/flashcards"
+     },
+     {
+      "id": "sprint-3-2-5",
+      "text": "Eventhouse: quiz",
+      "url": "#/module/eventhouse-real-time/quiz"
+     },
+     {
+      "id": "sprint-3-2-6",
+      "text": "Run the KQL tutorial queries on the free help cluster. No Fabric needed.",
+      "url": "https://learn.microsoft.com/en-us/kusto/query/tutorials/learn-common-operators"
+     }
+    ]
+   },
+   {
+    "title": "DAX, about 3 hours",
+    "items": [
+     {
+      "id": "sprint-3-3-1",
+      "text": "Cheat sheet: DAX",
+      "url": "#/cheats/dax"
+     },
+     {
+      "id": "sprint-3-3-2",
+      "text": "DAX calculations: flashcards",
+      "url": "#/module/dax-calculations/flashcards"
+     },
+     {
+      "id": "sprint-3-3-3",
+      "text": "DAX calculations: quiz",
+      "url": "#/module/dax-calculations/quiz"
+     },
+     {
+      "id": "sprint-3-3-4",
+      "text": "Run 5 queries in your browser: `CALCULATE`, `SUMX`, percent of total, last year, `OFFSET`",
+      "url": "https://dax.do/"
+     }
+    ]
+   },
+   {
+    "title": "First mock, 1 hour",
+    "items": [
+     {
+      "id": "sprint-3-4-1",
+      "text": "Exam 1. A low score is normal today. It shows what to fix.",
+      "url": "#/bank/exam-1"
+     },
+     {
+      "id": "sprint-3-4-2",
+      "text": "Clear your mistakes deck",
+      "url": "#/mistakes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sprint-4",
+  "title": "Day 4: Semantic models and Direct Lake",
+  "sections": [
+   {
+    "title": "Warm up, 20 minutes",
+    "items": [
+     {
+      "id": "sprint-4-1-1",
+      "text": "Clear your mistakes deck",
+      "url": "#/mistakes"
+     }
+    ]
+   },
+   {
+    "title": "Learn, about 5 hours",
+    "items": [
+     {
+      "id": "sprint-4-2-1",
+      "text": "Cheat sheet: storage modes and Direct Lake",
+      "url": "#/cheats/models"
+     },
+     {
+      "id": "sprint-4-2-2",
+      "text": "Models for scale: flashcards",
+      "url": "#/module/models-for-scale/flashcards"
+     },
+     {
+      "id": "sprint-4-2-3",
+      "text": "Models for scale: quiz",
+      "url": "#/module/models-for-scale/quiz"
+     },
+     {
+      "id": "sprint-4-2-4",
+      "text": "Model performance: flashcards",
+      "url": "#/module/model-performance/flashcards"
+     },
+     {
+      "id": "sprint-4-2-5",
+      "text": "Model performance: quiz",
+      "url": "#/module/model-performance/quiz"
+     },
+     {
+      "id": "sprint-4-2-6",
+      "text": "Read: Direct Lake overview, especially the comparison table",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview"
+     },
+     {
+      "id": "sprint-4-2-7",
+      "text": "Model security: flashcards",
+      "url": "#/module/model-security/flashcards"
+     },
+     {
+      "id": "sprint-4-2-8",
+      "text": "Model security: quiz",
+      "url": "#/module/model-security/quiz"
+     }
+    ]
+   },
+   {
+    "title": "Practice, about 2 hours",
+    "items": [
+     {
+      "id": "sprint-4-3-1",
+      "text": "Explain aloud: Import, DirectQuery, Dual, and both types of Direct Lake"
+     },
+     {
+      "id": "sprint-4-3-2",
+      "text": "Explain aloud: calculation group vs field parameter vs dynamic format string"
+     },
+     {
+      "id": "sprint-4-3-3",
+      "text": "Lab, if your trial works: model for scale",
+      "url": "https://learn.microsoft.com/training/modules/design-semantic-models-scale/6-exercise/"
+     }
+    ]
+   },
+   {
+    "title": "Second mock, 1 hour",
+    "items": [
+     {
+      "id": "sprint-4-4-1",
+      "text": "Exam 2",
+      "url": "#/bank/exam-2"
+     },
+     {
+      "id": "sprint-4-4-2",
+      "text": "Clear your mistakes deck",
+      "url": "#/mistakes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sprint-5",
+  "title": "Day 5: Security, lifecycle, readiness check",
+  "sections": [
+   {
+    "title": "Warm up, 20 minutes",
+    "items": [
+     {
+      "id": "sprint-5-1-1",
+      "text": "Clear your mistakes deck",
+      "url": "#/mistakes"
+     }
+    ]
+   },
+   {
+    "title": "Learn, about 4 hours",
+    "items": [
+     {
+      "id": "sprint-5-2-1",
+      "text": "Cheat sheet: security and governance",
+      "url": "#/cheats/security"
+     },
+     {
+      "id": "sprint-5-2-2",
+      "text": "Secure data access: flashcards",
+      "url": "#/module/secure-data-access/flashcards"
+     },
+     {
+      "id": "sprint-5-2-3",
+      "text": "Secure data access: quiz",
+      "url": "#/module/secure-data-access/quiz"
+     },
+     {
+      "id": "sprint-5-2-4",
+      "text": "Secure a warehouse: flashcards",
+      "url": "#/module/secure-warehouse/flashcards"
+     },
+     {
+      "id": "sprint-5-2-5",
+      "text": "Secure a warehouse: quiz",
+      "url": "#/module/secure-warehouse/quiz"
+     },
+     {
+      "id": "sprint-5-2-6",
+      "text": "Governance: flashcards",
+      "url": "#/module/govern-analytics-data/flashcards"
+     },
+     {
+      "id": "sprint-5-2-7",
+      "text": "Governance: quiz",
+      "url": "#/module/govern-analytics-data/quiz"
+     },
+     {
+      "id": "sprint-5-2-8",
+      "text": "Cheat sheet: lifecycle and file types",
+      "url": "#/cheats/lifecycle"
+     },
+     {
+      "id": "sprint-5-2-9",
+      "text": "Model lifecycle: flashcards",
+      "url": "#/module/model-lifecycle/flashcards"
+     },
+     {
+      "id": "sprint-5-2-10",
+      "text": "Model lifecycle: quiz",
+      "url": "#/module/model-lifecycle/quiz"
+     }
+    ]
+   },
+   {
+    "title": "Readiness check, about 3 hours",
+    "items": [
+     {
+      "id": "sprint-5-3-1",
+      "text": "Exam 3, hard mock. Set a 90-minute timer. Target 80%.",
+      "url": "#/bank/exam-3"
+     },
+     {
+      "id": "sprint-5-3-2",
+      "text": "Official Microsoft practice assessment. Target 80%.",
+      "url": "https://aka.ms/DP600-PA"
+     },
+     {
+      "id": "sprint-5-3-3",
+      "text": "For every wrong answer, say why the right one is right"
+     },
+     {
+      "id": "sprint-5-3-4",
+      "text": "Clear your mistakes deck",
+      "url": "#/mistakes"
+     }
+    ]
+   },
+   {
+    "title": "Set up, 20 minutes",
+    "items": [
+     {
+      "id": "sprint-5-4-1",
+      "text": "Check your ID, room, webcam and network with the exam provider's system test"
+     },
+     {
+      "id": "sprint-5-4-2",
+      "text": "Stop by 22:00 and sleep"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sprint-6",
+  "title": "Day 6: Exam day",
+  "sections": [
+   {
+    "title": "Morning, 90 minutes at most",
+    "items": [
+     {
+      "id": "sprint-6-1-1",
+      "text": "Cheat sheet: exam tactics",
+      "url": "#/cheats/tactics"
+     },
+     {
+      "id": "sprint-6-1-2",
+      "text": "Cheat sheet: storage modes and Direct Lake",
+      "url": "#/cheats/models"
+     },
+     {
+      "id": "sprint-6-1-3",
+      "text": "Cheat sheet: security and governance",
+      "url": "#/cheats/security"
+     },
+     {
+      "id": "sprint-6-1-4",
+      "text": "Clear your mistakes deck",
+      "url": "#/mistakes"
+     }
+    ]
+   },
+   {
+    "title": "Exam",
+    "items": [
+     {
+      "id": "sprint-6-2-1",
+      "text": "Sit the exam: 100 minutes, 700 to pass"
+     },
+     {
+      "id": "sprint-6-2-2",
+      "text": "Right after: write down every topic that felt weak. Topics only, never the questions."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sprint-7",
+  "title": "Day 7: Safety net",
+  "sections": [
+   {
+    "title": "If you passed",
+    "items": [
+     {
+      "id": "sprint-7-1-1",
+      "text": "Celebrate. You are done."
+     }
+    ]
+   },
+   {
+    "title": "If you did not pass",
+    "items": [
+     {
+      "id": "sprint-7-2-1",
+      "text": "Use the score report to pick your two weakest areas"
+     },
+     {
+      "id": "sprint-7-2-2",
+      "text": "Redo those cheat sheets, flashcards and quizzes",
+      "url": "#/cheats"
+     },
+     {
+      "id": "sprint-7-2-3",
+      "text": "Redo Exam 3",
+      "url": "#/bank/exam-3"
+     },
+     {
+      "id": "sprint-7-2-4",
+      "text": "Clear your mistakes deck",
+      "url": "#/mistakes"
+     },
+     {
+      "id": "sprint-7-2-5",
+      "text": "Retake. Microsoft allows it 24 hours after the first attempt.",
+      "url": "https://learn.microsoft.com/en-us/credentials/support/retake-policy"
+     }
+    ]
+   }
+  ]
+ }
+]
