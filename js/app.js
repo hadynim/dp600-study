@@ -18,11 +18,68 @@ const content=id=>load(`data/modules/${id}.json`).catch(()=>null);
 const findMod=id=>{for(const p of PATHS){const m=p.modules.find(x=>x.id===id);if(m)return{p,m}}};
 const page=(...n)=>{const w=el('div','wrap');w.append(...n);app.append(w)};
 
+// ---- glossary: technical words become clickable
+let GLOSS=[],TERM_RE=null;const TERM=new Map(),pop=el('div','pop');let popOwner=null,pinned=false,popT;
+pop.id='gloss-pop';pop.setAttribute('role','status');pop.hidden=true;document.body.append(pop);
+async function loadGloss(){
+  if(TERM_RE)return;
+  GLOSS=await load('data/glossary.json').catch(()=>[]);if(!GLOSS.length)return;
+  const keys=[];
+  GLOSS.forEach(g=>[g.t,...(g.a||[])].forEach(k=>{const cs=k[0]==='='||/^[A-Z_ ]+s?$/.test(k),w=k.replace(/^=/,'').replace(/\(\)$/,'');
+    TERM.set(w.toLowerCase(),{g,cs,w});keys.push(w)}));
+  const esc=x=>x.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&').replace(/ /g,'\\s+');
+  TERM_RE=new RegExp(`(?<![\\w.])(?:${keys.sort((a,b)=>b.length-a.length).map(esc).join('|')})(?:s)?(?![\\w])`,'gi')}
+function findTerm(m){
+  const k=m.replace(/\s+/g,' '),hit=TERM.get(k.toLowerCase())||TERM.get(k.toLowerCase().replace(/s$/,''));
+  return hit&&(!hit.cs||k===hit.w||k===hit.w+'s')?hit.g:null}
+function glossify(root,seen=new Set()){
+  if(!TERM_RE)return root;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+  while(w.nextNode())if(!w.currentNode.parentElement?.closest('a,button,select,.term'))nodes.push(w.currentNode);
+  nodes.forEach(n=>{const t=n.data,out=[];let at=0;
+    for(const m of t.matchAll(TERM_RE)){const g=findTerm(m[0]);if(!g||seen.has(g.t))continue;seen.add(g.t);
+      const sp=el('span','term',m[0]);sp.dataset.term=g.t;sp.tabIndex=0;sp.setAttribute('role','button');
+      out.push(t.slice(at,m.index),sp);at=m.index+m[0].length}
+    if(out.length)n.replaceWith(...out,t.slice(at))});
+  return root}
+function hidePop(){clearTimeout(popT);pop.hidden=true;popOwner=null;pinned=false}
+function showPop(t,pin){
+  const g=GLOSS.find(x=>x.t===t.dataset.term);if(!g)return;
+  clearTimeout(popT);pinned=pin;const inside=pop.contains(t);
+  const d=el('p','',g.d);glossify(d,new Set([g.t]));
+  pop.replaceChildren(el('strong','',g.t),d,el('span','tag',g.x?'Not in the exam outline. Just know the idea.':g.g));
+  pop.hidden=false;if(inside&&popOwner)return;
+  popOwner=t;const r=t.getBoundingClientRect(),b=pop.getBoundingClientRect();
+  pop.style.left=`${Math.max(12,Math.min(r.left,document.documentElement.clientWidth-b.width-12))}px`;
+  const below=r.bottom+8;pop.style.top=`${below+b.height>innerHeight-8?Math.max(8,r.top-b.height-8):below}px`}
+document.addEventListener('click',e=>{const t=e.target.closest?.('.term');
+  if(t){e.stopPropagation();e.preventDefault();if(t===popOwner&&pinned)hidePop();else showPop(t,true)}
+  else if(!pop.contains(e.target))hidePop()},true);
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||pinned)return;
+  const t=e.target.closest?.('.term');clearTimeout(popT);
+  if(t&&!pop.contains(t))popT=setTimeout(()=>showPop(t,false),180);
+  else if(!pop.contains(e.target)&&!pop.hidden)popT=setTimeout(hidePop,250)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')return hidePop();
+  const t=e.target.closest?.('.term');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();showPop(t,true)}},true);
+addEventListener('scroll',()=>{if(!pop.hidden)hidePop()},{passive:true});
+
+function glossaryView(){
+  const inp=el('input','search'),list=el('div','stack'),n=el('p','muted','');
+  inp.type='search';inp.placeholder='Search a word';inp.setAttribute('aria-label','Search the glossary');
+  const draw=()=>{const q=inp.value.trim().toLowerCase(),hit=GLOSS.filter(g=>!q||[g.t,...(g.a||[]),g.d].some(x=>x.toLowerCase().includes(q)));
+    n.textContent=`${hit.length} words`;
+    list.replaceChildren(...[...new Set(hit.map(g=>g.g))].map(k=>{const c=el('div','tile sect'),dl=el('dl','cheat');
+      hit.filter(g=>g.g===k).forEach(g=>dl.append(el('dt','',g.t),el('dd','',g.d)));c.append(el('h2','',k),dl);return c}))};
+  inp.oninput=draw;draw();page(backBtn('#/','Back'),el('h1','','Glossary'),inp,n,list)}
+
 async function route(){
-  onKey=null;app.replaceChildren();window.scrollTo(0,0);
+  onKey=null;hidePop();app.replaceChildren();window.scrollTo(0,0);
   const [,pg,id,sub]=location.hash.split('/');
   try{if(!PATHS.length)PATHS=await load('data/paths.json')}
   catch{page(el('p','',"Couldn't load data/paths.json. Serve the folder over http (for example: python -m http.server) instead of opening the file directly."));return}
+  await loadGloss();
+  if(pg==='glossary')return glossaryView();
   if(pg==='practice')return practiceView();
   if(pg==='mistakes'){const M=Object.values(store.get('mistakes',{}));
     if(M.length)return quizView('Mistakes deck','#/',M);
@@ -66,7 +123,7 @@ function sprintCard(D){
   const c=el('div','tile sprint'),a=el('div','actions'),items=D.flatMap(d=>d.sections.flatMap(s=>s.items));
   const next=D.find(d=>d.sections.some(s=>s.items.some(i=>!isDone(i.id)))),n=Object.keys(store.get('mistakes',{})).length;
   a.append(link(next?`#/sprint/${next.id}`:'#/sprint','btn small',next?'Continue':'Open'),link('#/sprint','btn small ghost','All days'),
-    link('#/cheats','btn small ghost','Cheat sheets'),link('#/mistakes','btn small ghost',`Mistakes (${n})`));
+    link('#/cheats','btn small ghost','Cheat sheets'),link('#/glossary','btn small ghost','Glossary'),link('#/mistakes','btn small ghost',`Mistakes (${n})`));
   c.append(el('span','tag','7-day sprint'),el('h2','',next?next.title:'Sprint complete'),prog(items.filter(i=>isDone(i.id)).length,items.length),a);
   return rise(c)}
 
@@ -199,9 +256,9 @@ function cheatView(c){
   const stack=el('div','stack');
   c.sections.forEach((s,k)=>{const t=rise(el('div','tile sect'),k);t.append(el('h2','',s.title));
     if(s.code)t.append(el('pre','code',s.code));
-    else{const dl=el('dl','cheat');s.rows.forEach(([a,b])=>dl.append(rich(a,el('dt')),rich(b,el('dd'))));t.append(dl)}
+    else{const dl=el('dl','cheat');s.rows.forEach(([a,b])=>dl.append(glossify(rich(a,el('dt'))),glossify(rich(b,el('dd')))));t.append(dl)}
     stack.append(t)});
-  page(backBtn('#/cheats','Back to cheat sheets'),el('h1','',c.title),el('p','muted',c.intro),stack);
+  page(backBtn('#/cheats','Back to cheat sheets'),el('h1','',c.title),glossify(el('p','muted',c.intro)),stack);
 }
 
 const extBtn=(h,x,c='btn')=>{const a=link(h,c,x);a.target='_blank';a.rel='noopener';return a};
@@ -279,20 +336,21 @@ function moduleView(p,m,d){
 
 function flashView(m,cards){
   let i=0,flipped=false,busy=false;const order=cards.map((_,k)=>k);
-  const scene=el('div','scene'),fl=el('button','flipper'),fr=el('span','face front'),bk=el('span','face back'),info=el('p','muted center');
-  fl.type='button';fl.append(fr,bk);scene.append(fl);
-  const draw=()=>{const c=cards[order[i]];fr.textContent=c.q;bk.textContent=c.a;info.textContent=`Card ${i+1} of ${cards.length}. Tap the card to flip it.`};
-  const flipIt=()=>{flipped=!flipped;fl.classList.toggle('flipped',flipped)};
+  const scene=el('div','scene'),fl=el('div','flipper'),fr=el('span','face front'),bk=el('span','face back'),info=el('p','muted center');
+  fl.tabIndex=0;fl.setAttribute('role','group');fl.setAttribute('aria-label','Flashcard, press Enter to flip');fl.append(fr,bk);scene.append(fl);
+  const draw=()=>{const c=cards[order[i]];fr.replaceChildren(glossify(el('span','',c.q)));bk.replaceChildren(glossify(el('span','',c.a)));sides();info.textContent=`Card ${i+1} of ${cards.length}. Tap the card to flip it. Tap an underlined word to see what it means.`};
+  const sides=()=>{fr.inert=flipped;bk.inert=!flipped};
+  const flipIt=()=>{flipped=!flipped;fl.classList.toggle('flipped',flipped);sides();hidePop()};
   const swap=async(d,change)=>{
     if(busy)return;busy=true;
     await anim(scene,[{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-36*d}px) scale(.96)`}],160);
-    change();fl.style.transition='none';flipped=false;fl.classList.remove('flipped');void fl.offsetWidth;fl.style.transition='';draw();
+    hidePop();change();fl.style.transition='none';flipped=false;fl.classList.remove('flipped');void fl.offsetWidth;fl.style.transition='';draw();
     await anim(scene,[{opacity:0,transform:`translateX(${36*d}px) scale(.96)`},{opacity:1,transform:'none'}],320);
     busy=false};
   const go=d=>swap(d,()=>{i=(i+d+cards.length)%cards.length});
   fl.onclick=flipIt;
   onKey=e=>{if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
-    else if(e.key===' '&&e.target===document.body){e.preventDefault();flipIt()}};
+    else if((e.key===' '&&(e.target===document.body||e.target===fl))||(e.key==='Enter'&&e.target===fl)){e.preventDefault();flipIt()}};
   const acts=el('div','actions');
   acts.append(btn('Previous',()=>go(-1),'btn ghost'),btn('Next',()=>go(1)),
     btn('Shuffle',()=>swap(1,()=>{order.sort(()=>Math.random()-.5);i=0}),'btn ghost'));
@@ -360,6 +418,7 @@ function quizView(title,back,all,report){
     const q=cur[i];
     box.append(rise(el('p','muted',`${title}, question ${i+1} of ${cur.length}`)),rise(el('h2','q',q.q),1));
     if(q.code)box.append(rise(el('pre','code',q.code),1));
+    const learn=()=>box.querySelectorAll('.q,.code').forEach(n=>glossify(n));if(!report)learn();
     const type=q.type||'single_mcq';
     const hint={multi_select:`Choose ${Array.isArray(q.answer)?q.answer.length:2}.`,build_list:'Tap the steps in the correct order.',matching:'Match each item to its target.'}[type];
     if(hint)box.append(rise(el('p','tag',hint),1));
@@ -368,8 +427,10 @@ function quizView(title,back,all,report){
       const M=store.get('mistakes',{});if(right)delete M[q.q];else M[q.q]=q;store.set('mistakes',M);
       const sh=el('div',`sheet ${right?'good':'wrong'}`),inn=el('div','in');
       inn.append(el('h3','',right?'Correct!':'Not quite'));
-      if(extra)inn.append(el('p','',extra));
-      inn.append(el('p','',q.explain||''),btn(i+1<cur.length?'Continue':'See score',()=>{i++;step()}));
+      if(extra)inn.append(glossify(el('p','',extra)));
+      learn();const used=new Set(),ex=glossify(el('p','',q.explain||''),used),words=glossify(el('span','',q.options.join(' \n ')),used).querySelectorAll('.term');
+      inn.append(ex);if(words.length){const w=el('p','words','Words in the answers: ');w.append(...words);inn.append(w)}
+      inn.append(btn(i+1<cur.length?'Continue':'See score',()=>{i++;step()}));
       sh.append(inn);box.append(sh);sh.scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'})};
     ({multi_select:qMulti,build_list:qBuild,matching:qMatch}[type]||qSingle)(q,box,finish);
   };
